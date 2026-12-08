@@ -7,7 +7,9 @@ const PENSION_RATES_REVIEWED = "2026-10-19";
 const SOURCES = [
   teacherPaySources.tpsMemberContributions2026,
   teacherPaySources.tpsEmployerContributions2026,
-  { label: "Teachers' Pension Scheme Regulations 2014 (CARE rules)", url: "https://www.legislation.gov.uk/uksi/2014/876" },
+  { label: "Teachers' Pension Scheme Regulations 2014 (CARE rules)", url: "https://www.legislation.gov.uk/uksi/2014/512" },
+  { label: "Teachers' Pensions — commutation calculations", url: "https://www.teacherspensions.co.uk/members/faqs/scheme-membership/contributions-and-calculations" },
+  { label: "HMRC — lump sum allowance", url: "https://www.gov.uk/tax-on-your-private-pension/lump-sum-allowance" },
   { label: "MoneyHelper — pensions guidance for teachers", url: "https://www.moneyhelper.org.uk/en/pensions-and-retirement" },
   { label: "NEU — Teachers' Pension Scheme advice", url: "https://neu.org.uk/advice/your-rights-work/pensions/teachers-pension-scheme" },
 ];
@@ -93,15 +95,15 @@ export const pensionPages: PageContent[] = [
         ["Annual pension at 67", "≈£45,900"],
         ["Total member contributions over the period", "≈£172,500"],
         ["Total employer contributions", "≈£477,800"],
-        ["Maximum tax-free lump sum available", "≈£246,000"],
-        ["Pension if maximum lump sum taken", "≈£25,200 a year"],
+        ["Maximum tax-free lump sum available", "≈£197,000"],
+        ["Pension if maximum lump sum taken", "≈£29,500 a year"],
       ]},
-      { kind: "callout", tone: "tip", title: "Model it with your own numbers", text: "The [teachers' pension calculator](/teacher-pension-calculator/) above runs your own salary, age and service through the same mechanics. Your annual benefit statement is the authoritative starting point for the pension you have already built." },
+      { kind: "callout", tone: "tip", title: "Model it with your own numbers", text: "The [teachers' pension calculator](/teacher-pension-calculator/) above runs your own salary, age and service through the same mechanics. This example counts future service only. Use your annual benefit statement to include pension already built." },
       { kind: "p", text: "Part-time careers build proportionally less but lose nothing else. A 0.6 FTE teacher on M4 across a 30-year career builds roughly **£29,000 a year** of pension on the same assumptions — and every one of those years counts fully towards qualifying service." },
 
       { kind: "h2", text: "The tax-free lump sum" },
-      { kind: "p", text: "You can exchange some annual pension for one-off tax-free cash at a rate of **£12 of cash for every £1 of annual pension given up**, capped at roughly 25% of the capital value of your benefits — about 5.36 times your annual pension in practice." },
-      { kind: "p", text: "Members with final salary service at NPA 60 also receive an **automatic lump sum of three times** that section's pension, separate from any commutation. The [lump sum calculator](/teacher-pension-lump-sum/) lets you test the trade-off and see the breakeven." },
+      { kind: "p", text: "You can exchange some annual pension for one-off tax-free cash at a rate of **£12 of cash for every £1 of annual pension given up**, capped at roughly 25% of the capital value of your benefits after the exchange. With no automatic lump sum, this is up to 30/7 (about 4.29) times the annual pension payable before commutation, subject to your remaining tax-free lump sum allowance." },
+      { kind: "p", text: "Members with final salary service at NPA 60 also receive an **automatic lump sum of three times** that section's pension, before any commutation. This automatic amount also counts towards the tax-free limits. The [lump sum calculator](/teacher-pension-lump-sum/) lets you test the trade-off and see the breakeven." },
 
       { kind: "h2", text: "What happens if you leave teaching" },
       { kind: "p", text: "Your pension does not disappear. It becomes **deferred**: it stops growing at CPI plus 1.6% and grows at CPI only, and you can claim it from your NPA (or earlier with reductions). You can also transfer it to another scheme, though transfers out of public service schemes have become far less attractive since the 2022 valuation changes." },
@@ -113,7 +115,7 @@ export const pensionPages: PageContent[] = [
     faq: [
       { question: "How does the teachers' pension work?", answer: "It is a career-average scheme. Each year you build 1/57th of your pensionable pay as guaranteed annual pension. Already-built benefits are revalued each year by CPI plus 1.6% while you are in service. You take it from your Normal Pension Age, or earlier with an actuarial reduction, and you can exchange pension for tax-free lump sum at 12:1." },
       { question: "How much do teachers pay into their pension?", answer: "The 2026/27 rates are 7.4% to 12% of pensionable pay. The rate uses annual salary rate for each eligible employment: M1 pays 7.4% (£2,521 a year), M6 pays 8.9% (£4,178), and U3 pays 9.9% (£5,231). The employer rate is 28.68%, including the administration levy." },
-      { question: "What pension do teachers actually get?", answer: "It depends on service and pay history. A teacher on M6 at 40 with 27 years to retirement is on track for roughly £45,900 a year at 67 on modest assumptions, plus a lump sum option worth up to about £246,000. Your annual benefit statement shows your own accrued figure." },
+      { question: "What pension do teachers actually get?", answer: "It depends on service and pay history. A teacher on M6 at 40 with 27 years to retirement is on track for roughly £45,900 a year at 67 on modest assumptions, plus a lump sum option worth up to about £197,000 if their tax-free allowance is available. Your annual benefit statement shows your own accrued figure." },
       { question: "Is the teachers' pension final salary or career average?", answer: "Service from 2015 is career average (CARE). Service before 2015 remains final salary: 1/80th accrual with a 3x automatic lump sum for the NPA-60 section, or 1/60th for the 2007 section. Many teachers have both, with the McCloud remedy affecting which years sit where." },
       { question: "Do teachers pay National Insurance on their pension contributions?", answer: "Yes. The TPS is a net-pay arrangement, not salary sacrifice. Contributions come out before income tax is calculated but National Insurance is charged on your full gross pay. That is why pension contributions save you income tax but not NI." },
       { question: "What happens to my teachers' pension if I leave teaching?", answer: "It becomes deferred. It stops growing at CPI plus 1.6% and grows at CPI only until you claim it from Normal Pension Age. You can take it earlier with actuarial reductions, or in limited cases transfer it. Staying in service is worth roughly 1.6% a year extra growth on everything you have built." },
@@ -145,7 +147,7 @@ export const pensionPages: PageContent[] = [
       "Your benefit statement's 'pension built so far' figure is the starting point — everything else is projection.",
       "Each further year adds 1/57th of that year's pensionable pay, revalued to retirement at CPI plus 1.6%.",
       "Retiring before your Normal Pension Age cuts the pension by roughly 5% per year early.",
-      "The maximum lump sum is about 5.36 times your annual pension; taking it reduces the pension by £1 for every £12 taken.",
+      "With no automatic lump sum, the scheme maximum is about 4.29 times the annual pension payable at retirement, subject to your remaining tax-free allowance.",
       "Projections use assumptions you control — 2% CPI and 2% pay growth are sensible neutral starting points.",
     ],
     blocks: [
@@ -169,16 +171,16 @@ export const pensionPages: PageContent[] = [
       { kind: "p", text: "Because revaluation (CPI + 1.6%) exceeds typical pay growth, the projected pension holds its real value even in flat-salary scenarios. Higher CPI assumptions raise the projected figure in money-of-the-day terms." },
 
       { kind: "h2", text: "Worked example: M6 teacher, age 40" },
-      { kind: "p", text: "A teacher on M6 (£46,940), age 40, with £12,000 already accrued, retiring at 67 with 2% pay growth and 2% CPI:" },
+      { kind: "p", text: "A teacher on M6 (£46,940), age 40, with £12,000 already accrued, retiring at 67 with 2% pay growth and 2% CPI. Contributions are illustrated at 2026/27 rates throughout:" },
       { kind: "table", caption: "Projection output for the example inputs", head: ["Output", "Value"], rows: [
         ["Years of further accrual", "27"],
-        ["Pension at 67", "≈£45,900 a year"],
-        ["Of which already accrued", "≈£23,300"],
-        ["Added by future service", "≈£22,600"],
-        ["Member contributions over the period", "≈£172,500"],
-        ["Employer contributions (28.68%)", "≈£477,800"],
+        ["Pension at 67", "≈£77,069 a year"],
+        ["Pension already built up at age 40", "£12,000"],
+        ["Added by future service and revaluation", "≈£65,069"],
+        ["Member contributions over the period", "≈£171,537"],
+        ["Employer contributions at 28.68% (illustrative)", "≈£475,819"],
       ]},
-      { kind: "p", text: "Retiring three years early at 64 applies an indicative reduction of about 14.5%, taking the pension to roughly £39,200 a year — a cut that lasts for life. The [early retirement guide](/teacher-early-retirement/) has the full reduction table." },
+      { kind: "p", text: "Retiring at 64 leaves 24 years of further accrual. The pension built by that age would be about £65,534 before an indicative 14.5% reduction, or £56,032 a year before any lump sum exchange. The [early retirement guide](/teacher-early-retirement/) has the full reduction table." },
 
       { kind: "h2", text: "Reading the results honestly" },
       { kind: "p", text: "Three caveats keep a projection honest. First, it assumes **continuous membership** — maternity leave, unpaid leave and career breaks change the path. Second, it uses **today's scheme rules**; contribution tiers, accrual rates and NPA have all changed before and will again. Third, the actuarial reductions shown are **indicative** — the scheme publishes the definitive factors and applies them at the point of retirement." },
@@ -757,7 +759,7 @@ export const pensionPages: PageContent[] = [
         ["TPS pension (30-year career, M-scale)", "≈£35,000"],
         ["State Pension (full, 2026/27 rate)", "£11,973"],
         ["Total guaranteed income", "≈£47,000"],
-        ["Plus optional lump sum (up to ~5.36x pension)", "up to ≈£187,000"],
+        ["Optional lump sum instead of part of the annual pension (no automatic cash)", "up to ≈£150,000, subject to available allowance"],
       ]},
       { kind: "p", text: "Against median UK household retirement income of roughly £27,000, a full-career teacher's guaranteed package is comfortably above average — before any [AVC pot](/teacher-avc-calculator/) or private savings." },
 
@@ -891,7 +893,7 @@ export const pensionPages: PageContent[] = [
     keyTakeaways: [
       "NPA-60 final salary service pays an automatic lump sum of 3x that section's pension — no election needed.",
       "Commutation exchanges £1 of annual pension for £12 of tax-free cash, capped at roughly 25% of capital value.",
-      "The maximum total lump sum works out at about 5.36 times your annual pension.",
+      "With no automatic cash, the scheme maximum is 30/7 (about 4.29) times your annual pension. Your remaining tax-free lump sum allowance may reduce this.",
       "The breakeven on commutation is roughly 12 years — take the cash and you are ahead until then.",
       "Lump sums are tax-free; the exchanged pension would have been taxable income, which improves the real-terms case.",
     ],
@@ -906,11 +908,11 @@ export const pensionPages: PageContent[] = [
       ]},
 
       { kind: "h2", text: "How commutation works" },
-      { kind: "p", text: "At retirement you may give up annual pension in exchange for tax-free cash at a fixed rate: **£12 of cash for every £1 of annual pension surrendered**. The exchange is permanent — the pension reduction lasts for life and the cash is fixed. HMRC caps tax-free lump sums at 25% of the capital value of your benefits, which at 12:1 commutation works out at approximately **5.36 times your annual pension**." },
-      { kind: "table", caption: "Commutation options on a £24,000 pension", head: ["Cash taken", "Pension given up", "Pension remaining"], rows: [
+      { kind: "p", text: "At retirement you may give up annual pension in exchange for tax-free cash at a fixed rate: **£12 of cash for every £1 of annual pension surrendered**. The exchange is permanent — the pension reduction lasts for life and the cash is fixed. The scheme caps total cash at 25% of the capital value after the exchange. With no automatic cash, the scheme limit is **30/7 times the annual pension** before commutation. The standard tax-free allowance is £268,275 across pensions; earlier withdrawals and protections may change what is available." },
+      { kind: "table", caption: "Commutation options on a £24,000 pension with no automatic cash and sufficient unused allowance", head: ["Cash taken", "Pension given up", "Pension remaining"], rows: [
         ["£0", "£0", "£24,000"],
-        ["£43,000 (25%)", "£3,583", "£20,417"],
-        ["£64,300 (max ≈5.36x)", "£5,358", "£18,642"],
+        ["£25,714 (25% of maximum)", "£2,143", "£21,857"],
+        ["£102,857 (maximum)", "£8,571", "£15,429"],
       ]},
 
       { kind: "h2", text: "The breakeven maths" },
@@ -932,24 +934,24 @@ export const pensionPages: PageContent[] = [
       { kind: "h2", text: "When keeping the pension wins" },
       { kind: "ul", items: [
         "**Longevity in the family** — retiring at 67 with parents alive into their 90s tilts hard toward keeping pension.",
-        "**A surviving partner** — a spouse or nominated partner's pension is calculated on your pension at death; commutation shrinks it.",
+        "**Survivor benefits** — check the survivor pension shown in your scheme quote rather than assuming it changes in step with your own pension.",
         "**No pressing use for the cash** — cash earning 4% while the pension 'earns' 8.3% (1/12) plus inflation linkage is a poor trade.",
-        "**Higher-rate tax in retirement** — if other income already pushes you to 40%, the surrendered pension was worth £15 of net income per £12, not £12.",
+        "**Higher-rate tax in retirement** — if other income already pushes you to 40%, the pension given up would have been taxed at your own marginal rate. Compare after-tax income before deciding.",
       ]},
 
       { kind: "h2", text: "The interaction with your tax position" },
-      { kind: "p", text: "The lump sum itself is tax-free, but what you do with it is not always: large cash sums sitting in savings generate taxable interest, and drawing an AVC pot in the same year can push you over thresholds. Spreading the [AVC tax-free cash](/teacher-avc-calculator/) and the TPS lump sum across tax years is a standard planning move worth discussing with an adviser." },
+      { kind: "p", text: "The lump sum itself is tax-free, but what you do with it is not always: large cash sums sitting in savings generate taxable interest, and drawing an AVC pot in the same year can push you over thresholds. Taking the payments in different tax years does not reset your lump sum allowance. Check the remaining amount across all your pension arrangements." },
 
       { kind: "h2", text: "How to elect" },
       { kind: "p", text: "You make the commutation election when you claim benefits, on the retirement application through My Pension Online. The scheme provides a formal quote showing exactly what each level of cash does to your pension — always request estimates at several take-up levels rather than deciding on projections alone, since the definitive factors can differ from the indicative ones used in calculators." },
     ],
     faq: [
-      { question: "Do teachers get a lump sum with their pension?", answer: "Members with NPA-60 final salary service receive an automatic lump sum of 3x that section's pension. Everyone can additionally commute pension for tax-free cash at £12 per £1, up to roughly 5.36 times the annual pension under the HMRC 25% cap." },
-      { question: "How much lump sum do teachers get?", answer: "It depends on service. An NPA-60 final salary pension of £10,000 carries an automatic £30,000 lump sum. Commutation on a £24,000 pension can add up to about £128,000 of tax-free cash at the maximum, reducing the pension to roughly £13,400." },
-      { question: "Is the teachers' pension lump sum tax free?", answer: "Yes, up to the HMRC lifetime allowance-style 25% cap on capital value. Cash taken within the cap is tax-free; the exchanged pension reduction is permanent." },
+      { question: "Do teachers get a lump sum with their pension?", answer: "Members with NPA-60 final salary service receive an automatic lump sum of 3x that section's pension. Eligible members can commute at £12 per £1 of pension; without automatic cash the scheme limit is about 4.29 times annual pension, subject to remaining allowance." },
+      { question: "How much lump sum do teachers get?", answer: "It depends on service. An NPA-60 final salary pension of £10,000 carries an automatic £30,000 lump sum. With no automatic cash and enough unused allowance, a £24,000 pension can be exchanged for up to about £102,857, leaving around £15,429 a year." },
+      { question: "Is the teachers' pension lump sum tax free?", answer: "Cash within both the scheme limit and your remaining lump sum allowance is normally tax-free. The pension reduction is permanent." },
       { question: "Should I take the maximum lump sum from my teachers' pension?", answer: "It depends on longevity, tax position, debts and family. The breakeven is about 12-15 years. Taking the maximum suits those clearing debt or bridging early retirement; keeping pension suits longer life expectancies and surviving partners." },
-      { question: "How is the teachers' pension lump sum calculated?", answer: "The automatic element is 3x the NPA-60 section's annual pension. Commutation exchanges pension at £12 cash per £1 of pension, limited so the total tax-free cash does not exceed about 25% of the capital value of your benefits — approximately 5.36x annual pension." },
-      { question: "Does taking the lump sum reduce my survivors' pension?", answer: "Yes. Survivor benefits are calculated on the pension you are receiving at death, so commutation reduces what a spouse or nominated partner would receive. This is one of the strongest arguments against maximum commutation for members with dependants." },
+      { question: "How is the teachers' pension lump sum calculated?", answer: "The automatic element is 3x the NPA-60 section's annual pension. Commutation exchanges pension at £12 cash per £1 of pension, subject to the scheme limit and your remaining lump sum allowance. The scheme limit is 30/7 times pension with no automatic cash; for 1/80th benefits with an automatic lump sum of three times pension, the maximum extra cash is 33/14 times pension." },
+      { question: "Does taking the lump sum reduce my survivors' pension?", answer: "Do not assume the survivor pension is the same proportion of the reduced monthly payment you receive. Survivor benefits have their own scheme rules; ask for the survivor amount in your retirement quote." },
       { question: "Can I take a lump sum and keep working?", answer: "Through flexible retirement, yes — drawing benefits while working at reduced pensionable pay. The lump sum options apply to the benefits you draw, and phased drawdown lets you take cash in stages across tax years." },
     ],
     sources: SOURCES,

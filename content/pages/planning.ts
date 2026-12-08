@@ -1,4 +1,10 @@
+import { mainRange, upperRange } from "@/data/teacher-pay-scales";
+import { gbp, pct } from "@/lib/format";
+import { calculateTakeHome } from "@/lib/payroll";
 import type { PageContent } from "../types";
+
+const planningPay = [mainRange.england[3], upperRange.england[2]]
+  .map((fteSalary) => calculateTakeHome({ fteSalary, studentLoan: "plan2" }));
 
 export const planningPages: PageContent[] = [
   // ---------------------------------------------------------------- PILLAR
@@ -38,15 +44,15 @@ export const planningPages: PageContent[] = [
       ]},
 
       { kind: "h2", text: "Know exactly what arrives in your bank account" },
-      { kind: "p", text: "Gross salary overstates your resources by more than most teachers realise. From the 2026/27 M4 point of £40,941, three layers come out before spending money exists: income tax above the £12,570 personal allowance, National Insurance at 8% between £12,570 and £50,270, and pension contributions tiered from 7.4% upward based on full-time-equivalent salary. A student loan can take another slice depending on plan. The stack looks like this." },
+      { kind: "p", text: "Gross salary overstates your resources by more than most teachers realise. From the 2026/27 M4 point of £40,941, three layers come out before spending money exists: income tax above the £12,570 personal allowance, National Insurance at 8% between £12,570 and £50,270, and pension contributions based on annualised actual pensionable earnings. Ordinary scheme contributions reduce taxable pay, not National Insurance or student-loan earnings. The examples below assume Plan 2." },
       { kind: "table", caption: "Deduction stack at two common pay points (2026/27, rest of England)", head: ["Item", "M4 (£40,941)", "U3 (£52,835)"], rows: [
-        ["Income tax (approx.)", "≈£5,674", "≈£10,106"],
-        ["National Insurance at 8%/2%", "≈£2,270", "≈£3,325"],
-        ["Pension contribution (tier)", "≈£3,521 (8.9%)", "≈£5,072 (9.9%)"],
-        ["Plan 2 student loan (if any)", "≈£1,122", "≈£2,193"],
-        ["Approximate monthly net", "≈£2,360", "≈£2,680"],
+        ["Income tax (approx.)", ...planningPay.map((result) => gbp(result.incomeTax))],
+        ["National Insurance at 8%/2%", ...planningPay.map((result) => gbp(result.nationalInsurance))],
+        ["Pension contribution (tier)", ...planningPay.map((result) => `${gbp(result.pensionContribution)} (${pct(result.pensionRate)})`)],
+        ["Plan 2 student loan", ...planningPay.map((result) => gbp(result.studentLoanRepayment))],
+        ["Approximate monthly net", ...planningPay.map((result) => gbp(result.netMonthly))],
       ]},
-      { kind: "p", text: "Run your own numbers in the [take-home pay calculator](/teacher-take-home-pay/) rather than relying on averages — tier cliffs and loan thresholds move individuals around far more than people expect. Part-time colleagues should use the [part-time version](/part-time-teacher-pay-calculator/) because TPS tiers assess full-time-equivalent salary, not actual pay." },
+      { kind: "p", text: "Run your own numbers in the [take-home pay calculator](/teacher-take-home-pay/) rather than relying on averages — tier cliffs and loan thresholds move individuals around far more than people expect. Part-time colleagues should use the [part-time version](/part-time-teacher-pay-calculator/) because the pension tier is based on actual pensionable pay, not full-time-equivalent salary." },
 
       { kind: "h2", text: "Treat the pension as your core investment" },
       { kind: "p", text: "Each year of membership banks 1/57th of pensionable pay as a guaranteed, inflation-linked annuity — and while you keep contributing, everything already banked grows at CPI plus 1.6%. No retail investment combines those guarantees. The arithmetic beats almost anything: a mid-career M6 teacher accruing roughly £823 a year of pension for a personal cost near £4,500 receives an employer top-up of 28.68% on top. Before directing spare cash anywhere else, confirm you are opted in, check whether past service includes final-salary segments via our [CARE versus final salary guide](/care-vs-final-salary-pension/), and model outcomes in the [pension calculator](/teacher-pension-calculator/)." },
@@ -56,7 +62,7 @@ export const planningPages: PageContent[] = [
       { kind: "ul", items: [
         "**Maternity.** One year's aggregated service unlocks the full [Burgundy Book maternity scheme](/teacher-maternity-pay/) — 18 weeks of enhanced pay worth thousands over statutory alone.",
         "**Illness.** Sick pay scales from 25 working days at full pay in year one to 100 plus 100 half-pay days after four years; see the [sick pay guide](/teacher-sick-pay/) for the April-to-March mechanics.",
-        "**Redundancy.** Statutory pay is age-weighted (0.5, 1, then 1.5 weeks per year of service) and capped at £780 a week; model scenarios in the [redundancy calculator](/teacher-redundancy-calculator/).",
+        "**Redundancy.** Statutory pay is age-weighted (0.5, 1, then 1.5 weeks per year of service) and capped at £751 a week in Great Britain or £783 in Northern Ireland for 2026/27; model scenarios in the [redundancy calculator](/teacher-redundancy-calculator/).",
         "**Career breaks and exits.** Resignation deadlines fall three times a year under Burgundy Book notice rules, and leaving costs pension growth more than salary.",
       ]},
 
@@ -84,7 +90,7 @@ export const planningPages: PageContent[] = [
       ]},
 
       { kind: "h2", text: "Can you build wealth on a teacher's salary?" },
-      { kind: "p", text: "The most common money questions teachers search are blunt: how much do teachers actually make, and can you build anything on it? The honest answer starts with the monthly figure, not the annual one. A mid-scale M4 teacher clears roughly £2,360 a month after all deductions, rising towards £2,700 at U3, and the stability of that number is itself an asset — twelve identical payments make automation (standing orders into savings on payday) unusually reliable compared with variable-income careers. Wealth then compounds through the scheme rather than speculation: the pension contributions you barely notice are, in employer-matching terms, a 28.68% instant return no portfolio offers. See what your salary is really worth per hour in the [true hourly rate guide](/teacher-true-hourly-rate/), and remember that teachers also access ordinary tools — lifetime ISAs, fee-free index funds, and specialist teacher-friendly mortgage lenders that accept pro-rata and supply income." },
+      { kind: "p", text: "Start with your monthly take-home pay rather than gross salary. Use the worked examples above as a baseline, then budget against your own deductions and household costs. The employer pension contribution funds a defined benefit; it is not an investment return or a personal pot. See the [true hourly rate guide](/teacher-true-hourly-rate/) to compare pay with the hours you work." },
 
       { kind: "h2", text: "When to get professional advice" },
       { kind: "p", text: "Most of this page needs no paid adviser — only documents and arithmetic. But three situations genuinely justify regulated advice, and recognising them early saves both money and mistakes." },
@@ -100,7 +106,7 @@ export const planningPages: PageContent[] = [
       { question: "When is the best time to resign from teaching?", answer: "Contractually you must hit one of three Burgundy Book notice dates — 30 November, 30 April or 31 August in most cases — with notice submitted up to three months earlier. Financially, avoid resigning mid-year unless you have modelled the income gap." },
       { question: "What happens to my pension if I leave teaching?", answer: "Benefits stay in the scheme and grow with CPI only, instead of CPI plus 1.6% while actively contributing. You can rejoin later and deferred benefits remain yours." },
       { question: "Do I need a financial adviser as a teacher?", answer: "Only for specific events: transfers involving final-salary service, divorce settlements, or senior salaries nearing tax taper territory. Routine budgeting, pension monitoring and scenario planning are all well served by free tools like ours plus the published documents cited at the foot of each guide." },
-      { question: "How much do teachers make a month after deductions?", answer: "It depends on scale, location and loans, but typical 2026/27 figures are roughly £2,360 net per month at M4 (£40,941) and around £2,680 at U3 (£52,835) outside London, after tax, National Insurance, pension contributions and any Plan 2 loan. Calculate your own exact figure rather than relying on averages — tier cliffs move individuals significantly." },
+      { question: "How much do teachers make a month after deductions?", answer: `In the rest of England, the 2026/27 examples above give around ${gbp(planningPay[0].netMonthly)} a month at M4 and ${gbp(planningPay[1].netMonthly)} at U3 after tax, National Insurance, pension and Plan 2 repayments. Your amount depends on your region, pay point and deductions.` },
       { question: "Can teachers be rich?", answer: "Teaching does not usually produce wealth quickly, but a full career can build valuable pension benefits and provides twelve stable monthly payments for disciplined saving. Your own pay scale, household costs and financial goals matter more than a generic rule of thumb." },
     ],
     sources: [
@@ -119,7 +125,7 @@ export const planningPages: PageContent[] = [
     title: "Teacher Redundancy Pay Calculator & Guide",
     metaTitle: "Teacher Redundancy Pay Calculator (UK 2026)",
     metaDescription:
-      "Calculate teacher redundancy pay: the statutory formula, age-weighted weeks, the £780 cap, worked examples at real salaries, and how enhancements above statute work.",
+      "Calculate teacher redundancy pay: the statutory formula, age-weighted weeks, the 2026/27 Great Britain and Northern Ireland limits, worked examples at real salaries, and how enhancements above statute work.",
     primaryKeyword: "teachers redundancy pay calculator",
     secondaryKeywords: [
       "teacher redundancy pay", "redundancy pay teachers", "teacher redundancy payments",
@@ -130,17 +136,17 @@ export const planningPages: PageContent[] = [
     ],
     calculator: "redundancy",
     intro:
-      "Teachers get **statutory redundancy pay** like any other employee: a formula based on age, length of service and weekly pay, with a 20-year service cap and a £780-a-week ceiling on the weekly figure. The formula rewards long service heavily — a 58-year-old with 20 years of service walks away with more than six months of capped salary — while an early-career teacher gets comparatively little. Use the calculator on this page for your own numbers, then read the guide below for how the formula works line by line, three worked examples at realistic salaries and service lengths, where enhancements above statutory minimums come from, and what to check before signing any settlement.",
+      "Teachers get **statutory redundancy pay** like any other employee: a formula based on age, length of service and weekly pay, with a 20-year service cap and a weekly ceiling of £751 in Great Britain or £783 in Northern Ireland from 6 April 2026. The formula rewards long service heavily — a 58-year-old with 20 years of service walks away with more than six months of capped salary — while an early-career teacher gets comparatively little. Use the calculator on this page for your own numbers, then read the guide below for how the formula works line by line, three worked examples at realistic salaries and service lengths, where enhancements above statutory minimums come from, and what to check before signing any settlement.",
     keyTakeaways: [
       "Statutory redundancy pays 0.5 week per year of service under age 22, 1 week for ages 22–40, and 1.5 weeks for 41+.",
-      "Service counts only up to 20 years, and weekly pay is capped at £780.",
+      "Service counts only up to 20 years, and, for 2026/27, weekly pay is capped at £751 in Great Britain or £783 in Northern Ireland.",
       "The calculation works backwards through your service using your age in each year, so older long-servers gain most.",
       "Many maintained-school staff receive enhancements under discretionary payment regulations — check your employer's scheme.",
       "Notice pay is separate from redundancy pay and follows your contractual notice period.",
     ],
     blocks: [
       { kind: "h2", text: "Use the calculator" },
-      { kind: "p", text: "Enter your age, total years of continuous local-authority teaching service, and your normal weekly pay (annual salary divided by 52 gives a good approximation). The tool reproduces the statutory formula exactly, including both caps. If your pay varies — part-time working, variable allowances — use your normal contractual weekly earnings rather than an average of unusual months, and keep payslips handy to evidence the figure if it is later disputed." },
+      { kind: "p", text: "Choose where you work and enter your age, eligible continuous service, and normal weekly pay (annual salary divided by 52 gives an approximation for stable pay). This tool applies the 2026/27 statutory caps. If you were dismissed before 6 April 2026, earlier limits apply. If your pay varies — part-time working, variable allowances — use your normal contractual weekly earnings rather than an average of unusual months, and keep payslips handy to evidence the figure if it is later disputed." },
 
       { kind: "h2", text: "How the statutory formula actually works" },
       { kind: "p", text: "Most people assume redundancy pay multiplies whole years of service by one rate. The real formula is more subtle: it walks **backwards through your years of service year by year**, asking how old you were during each of those years, and awards weeks per year accordingly." },
@@ -149,33 +155,33 @@ export const planningPages: PageContent[] = [
         ["22 to 40", "1.0"],
         ["41 and over", "1.5"],
       ]},
-      { kind: "p", text: "Two caps apply on top. Service beyond **20 years** contributes nothing further, and the weekly pay figure used in the multiplication cannot exceed **£780** regardless of salary. Both caps mean very senior teachers' entitlements plateau rather than grow indefinitely." },
+      { kind: "p", text: "Two caps apply on top. Service beyond **20 years** contributes nothing further, and the weekly pay figure used in the multiplication cannot exceed **£751 in Great Britain** or **£783 in Northern Ireland** under the 2026/27 limits. Both caps mean very senior teachers' entitlements plateau rather than grow indefinitely." },
       { kind: "callout", tone: "info", title: "Why the backwards walk matters", text: "Because the formula looks at your age during each past service year, an older worker's most recent years score 1.5 weeks each. The practical effect is that age-weighting systematically favours experienced staff: two teachers with identical service length receive different totals purely because of when those years were accumulated." },
 
       { kind: "h2", text: "Worked example 1: mid-career teacher" },
       { kind: "p", text: "Take a teacher aged 45 with exactly 10 years of service, earning £900 a week (roughly M6 outside London after the 2026 award). Counting backwards from age 45: four of their service years were spent aged 41–44, scoring 1.5 weeks each, and six years were spent aged 35–40, scoring one week each." },
-      { kind: "table", caption: "Age 45, 10 years' service, £900 weekly pay", head: ["Component", "Value"], rows: [
+      { kind: "table", caption: "Great Britain: age 45, 10 years' service, £900 weekly pay", head: ["Component", "Value"], rows: [
         ["Years at 1.5 weeks (aged 41–44)", "4 years → 6 weeks"],
         ["Years at 1 week (aged 35–40)", "6 years → 6 weeks"],
         ["Total weeks", "12 weeks"],
-        ["Capped weekly pay", "£780 (actual £900 exceeds cap)"],
-        ["Statutory redundancy pay", "£9,360"],
+        ["Capped weekly pay", "£751 (actual £900 exceeds cap)"],
+        ["Statutory redundancy pay", "£9,012"],
       ]},
-      { kind: "p", text: "Without the weekly cap this teacher would receive £10,800, so the cap costs them £1,440 here. At lower salaries the cap never bites: someone earning £700 a week keeps their full weekly figure." },
+      { kind: "p", text: "Without the weekly cap this teacher would receive £10,800, so the cap costs them £1,788 here. At lower salaries the cap never bites: someone earning £700 a week keeps their full weekly figure." },
 
       { kind: "h2", text: "Worked example 2: early-career teacher" },
       { kind: "p", text: "A teacher aged 30 with four years of service earns one week per service year — every year was spent between ages 26 and 29. On £700 a week the entitlement is simply 4 × £700 = **£2,800**. No caps engage. This is why redundancy lands hardest on early-career staff: modest totals coincide with the least savings, which is worth knowing before volunteering for restructuring rounds. Our [financial planning hub](/teacher-financial-planning/) covers building the buffer." },
 
       { kind: "h2", text: "Worked example 3: senior leader hitting both caps" },
-      { kind: "table", caption: "Age 58, 25 years' service, £1,000 weekly pay", head: ["Component", "Value"], rows: [
+      { kind: "table", caption: "Great Britain: age 58, 25 years' service, £1,000 weekly pay", head: ["Component", "Value"], rows: [
         ["Service counted", "20 years (cap applies)"],
         ["Years at 1.5 weeks (ages 41–57)", "17 years → 25.5 weeks"],
         ["Years at 1 week (ages 38–40)", "3 years → 3 weeks"],
         ["Total weeks", "28.5 weeks"],
-        ["Capped weekly pay", "£780"],
-        ["Statutory redundancy pay", "£22,230"],
+        ["Capped weekly pay", "£751"],
+        ["Statutory redundancy pay", "£21,403.50"],
       ]},
-      { kind: "p", text: "Five of this teacher's service years vanish entirely against the 20-year cap, and £220 of their actual weekly pay is ignored. Uncapped arithmetic would have paid £28,500; the statutory answer is £22,230." },
+      { kind: "p", text: "Five of this teacher's service years vanish entirely against the 20-year cap, and £249 of their actual weekly pay is ignored. Without the weekly pay cap (but still counting only 20 years), the calculation would have paid £28,500; the statutory answer is £21,403.50." },
 
       { kind: "h2", text: "The process around the payment" },
       { kind: "p", text: "The lump sum is only one part of a lawful redundancy. Employers must consult collectively when proposing 20 or more dismissals within 90 days, select fairly using published criteria, and consider suitable alternative roles — declining reasonable alternatives can forfeit the payment entirely. Teachers facing restructuring should watch for three markers of good process: written selection criteria circulated in advance, genuine offers of vacancies elsewhere in the trust or authority, and a right to appeal against selection with reasons given in writing. ACAS guidance sets the procedural floor; union reps handle everything beyond it." },
@@ -198,13 +204,13 @@ export const planningPages: PageContent[] = [
       { kind: "callout", tone: "warn", title: "Check the tax treatment", text: "Statutory redundancy pay is tax-free up to £30,000 of termination overall, but notice pay and holiday pay count as earnings. Enhanced packages can push total termination payments past the threshold, at which point tax applies to the excess. Get payroll's calculation in writing before signing anything." },
 
       { kind: "h2", text: "The tax treatment: what is tax-free and what is not" },
-      { kind: "p", text: "Redundancy money gets unusually generous tax treatment, which surprises most people comparing it with normal earnings. The first **£30,000 of termination pay** is entirely free of income tax, and genuine redundancy compensation does not attract National Insurance either. The exemption covers statutory redundancy pay plus any contractual enhancement combined — so a £9,360 statutory payment sits far below the threshold untouched, while an enhanced package of £35,000 would see only the final £5,000 taxed as additional earnings." },
+      { kind: "p", text: "Redundancy money gets unusually generous tax treatment, which surprises most people comparing it with normal earnings. The first **£30,000 of termination pay** is entirely free of income tax, and genuine redundancy compensation does not attract National Insurance either. The exemption covers statutory redundancy pay plus any contractual enhancement combined — so a £9,012 statutory payment sits far below the threshold untouched, while an enhanced package of £35,000 would see only the final £5,000 taxed as additional earnings." },
       { kind: "table", caption: "How each element of a termination package is taxed", head: ["Element", "Tax treatment"], rows: [
         ["Statutory redundancy pay", "Counts toward the £30,000 tax-free exemption; no National Insurance"],
         ["Enhancements above statute (ex-gratia)", "Also count toward the same £30,000 exemption"],
         ["Notice pay / PILON", "Normal earnings: income tax and National Insurance in full"],
         ["Untaken holiday pay", "Normal earnings: income tax and National Insurance in full"],
-        ["Anything above £30,000 total", "Income tax at your marginal rate; no National Insurance"],
+        ["Anything above £30,000 total", "Income tax at your marginal rate; no employee National Insurance on genuine redundancy compensation"],
       ]},
       { kind: "p", text: "Two practical warnings follow. First, because notice and holiday pay count as earnings, they do not benefit from the exemption — payroll must separate them out correctly, so check the payslip breakdown rather than one blended figure. Second, if you are a higher-rate taxpayer in the year of exit, tax on the exempt-excess can push you across bands unexpectedly; asking HMRC or payroll for a PAYE calculation before spending anything avoids an unexpected bill later." },
 
@@ -213,11 +219,11 @@ export const planningPages: PageContent[] = [
     ],
     faq: [
       { question: "Do teachers get redundancy pay?", answer: "Yes. Teachers employed by maintained schools qualify for statutory redundancy pay on the same formula as other employees, and many authorities add contractual enhancements. Academy trusts set their own terms." },
-      { question: "How much is teacher redundancy pay?", answer: "It depends on age, service and pay. The formula awards 0.5 week per year under age 22, 1 week for ages 22–40 and 1.5 weeks for 41+, subject to a 20-year service cap and £780 weekly pay cap. A 45-year-old with 10 years' service on £900 a week receives £9,360." },
-      { question: "Is there a government teacher redundancy calculator?", answer: "GOV.UK provides a general statutory redundancy calculator covering any employee, including teachers. This page's calculator reproduces the same statutory formula with the same caps." },
-      { question: "Does the £780 weekly cap apply to teachers?", answer: "Yes. Weekly pay above £780 counts only as £780 when calculating statutory redundancy, whatever your salary point. Enhanced local schemes may remove this cap." },
+      { question: "How much is teacher redundancy pay?", answer: "It depends on age, service and pay. The formula awards 0.5 week per year under age 22, 1 week for ages 22–40 and 1.5 weeks for 41+, subject to a 20-year service cap and the applicable weekly pay cap. In Great Britain, a 45-year-old with 10 years' service on £900 a week receives £9,012." },
+      { question: "Is there a government teacher redundancy calculator?", answer: "GOV.UK has a statutory redundancy calculator for Great Britain. Northern Ireland uses its own limits. This calculator supports both 2026/27 weekly caps." },
+      { question: "What is the statutory weekly pay cap for teachers?", answer: "For dismissals from 6 April 2026 in 2026/27, the weekly cap is £751 in Great Britain and £783 in Northern Ireland. Enhanced employer schemes may use a different cap or no cap." },
       { question: "How many years of service count for teacher redundancy pay?", answer: "All continuous service counts up to a maximum of 20 years. Service beyond two decades adds nothing further to the statutory calculation." },
-      { question: "Is teacher redundancy pay taxed?", answer: "Termination payments are free of income tax and National Insurance up to £30,000 combined. Notice pay and holiday pay are treated as normal earnings and count toward that limit." },
+      { question: "Is teacher redundancy pay taxed?", answer: "Termination payments are free of income tax and National Insurance up to £30,000 combined. Notice pay and holiday pay are taxed as earnings and do not use that exemption." },
       { question: "Do I get notice pay as well as redundancy pay?", answer: "Yes. Contractual notice is paid separately from the redundancy lump sum, and untaken holiday must also be settled with your final pay." },
       { question: "What happens to my pension if I'm made redundant?", answer: "Your Teachers' Pension Scheme benefits stay in the scheme as deferred benefits growing with CPI. Some employers offer early access or strain-cost packages as part of negotiated exits — take advice before accepting." },
       { question: "Can I get voluntary redundancy as a teacher?", answer: "If your school or trust opens a voluntary register, terms are set by the employer and frequently enhance statutory minimums to encourage uptake. Compare the offer carefully against your statutory entitlement first." },
@@ -225,12 +231,14 @@ export const planningPages: PageContent[] = [
       { question: "How do I work out my weekly pay for redundancy?", answer: "Divide your annual contractual salary by 52 for a close approximation, including regular pensionable allowances such as TLR payments. Your employer's scheme may define the figure precisely, so ask for their written calculation." },
     ],
     sources: [
-      { label: "GOV.UK — Redundancy pay and rights", url: "https://www.gov.uk/redundancy-your-rights" },
+      { label: "GOV.UK — Statutory redundancy pay (Great Britain)", url: "https://www.gov.uk/redundancy-your-rights/redundancy-pay" },
+      { label: "Department for the Economy — 2026 Northern Ireland redundancy limits", url: "https://www.economy-ni.gov.uk/news/minister-announces-increase-limits-unfair-dismissal-and-redundancy-payments" },
+      { label: "GOV.UK — Tax on termination payments", url: "https://www.gov.uk/termination-payments-and-tax-when-you-leave-a-job/what-you-pay-tax-and-national-insurance-on" },
       { label: "GOV.UK — Calculate your statutory redundancy pay", url: "https://www.gov.uk/calculate-your-redundancy-pay" },
       { label: "ACAS — Redundancy pay and procedures", url: "https://www.acas.org.uk/redundancy" },
       { label: "NASUWT — Redundancy (England, Northern Ireland and Wales)", url: "https://www.nasuwt.org.uk/advice/conditions-of-service/redundancy-england-northern-ireland-wales.html" },
     ],
-    updated: "2026-10-19",
+    updated: "2026-12-08",
   },
 
   // ------------------------------------------------------------ student loan

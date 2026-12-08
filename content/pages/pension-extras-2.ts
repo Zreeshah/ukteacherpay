@@ -84,8 +84,8 @@ export const pensionExtras2Pages: PageContent[] = [
       { kind: "p", text: "If Sarah waits until NPA (67) to take the remaining 60%, there is no reduction on that portion. Alternatively she could take a second phased retirement at 63, 64, or 65 with a smaller reduction." },
 
       { kind: "h2", text: "The lump sum option on phased retirement" },
-      { kind: "p", text: "You can commute part of the retired pension portion into a tax-free lump sum, using the same 12:1 factor as a full retirement. For every £1 of annual pension you give up, you receive £12 as a one-off payment. The maximum lump sum is approximately 5.36 times your annual pension on the retired portion." },
-      { kind: "p", text: "Using Sarah's example above: her reduced pension of £4,206 gives a maximum lump sum of about £22,544. Taking the full lump sum would reduce her ongoing pension from the retired portion to approximately £2,327 per year. The [lump sum calculator](/teacher-pension-lump-sum/) can model the trade-off." },
+      { kind: "p", text: "You can commute part of the retired pension portion into a tax-free lump sum, using the same 12:1 factor as a full retirement. For every £1 of annual pension you give up, you receive £12 as a one-off payment. With no automatic cash, the scheme limit is about 4.29 times the annual pension payable on the retired portion after any early reduction, subject to your remaining tax-free allowance." },
+      { kind: "p", text: "Using Sarah's example above: her reduced pension of £4,206 gives a maximum lump sum of about £18,026. Taking the full lump sum would reduce her ongoing pension from the retired portion to approximately £2,704 per year. The [lump sum calculator](/teacher-pension-lump-sum/) can model the trade-off." },
 
       { kind: "h2", text: "How to apply for phased retirement" },
       { kind: "ol", items: [
@@ -99,7 +99,7 @@ export const pensionExtras2Pages: PageContent[] = [
 
       { kind: "h2", text: "Tax implications of phased retirement" },
       { kind: "p", text: "Your pension income and your ongoing salary are both taxable. Because they are added together for income tax purposes, you may find that a large combined income pushes you into a higher tax bracket. Use the [teacher tax calculator](/teacher-tax-calculator/) to model your new position." },
-      { kind: "p", text: "The lump sum is tax-free provided it stays within the standard allowances. Since April 2024, the tax-free lump sum is capped at £268,275 across your lifetime — most teachers will not hit this, but it is worth checking if you have other pension pots." },
+      { kind: "p", text: "The lump sum is tax-free provided it stays within the standard allowances. The standard lump sum allowance is £268,275 across pensions. Previous withdrawals can reduce the remaining allowance, and individual protections may increase it." },
 
       { kind: "h2", text: "Phased retirement vs part-time working vs full early retirement" },
       { kind: "table", caption: "Comparing your options for winding down", head: ["Option", "Pension drawn?", "Still accruing?", "Employer agreement?"], rows: [
@@ -190,7 +190,7 @@ export const pensionExtras2Pages: PageContent[] = [
 
       { kind: "h2", text: "The lump sum option for deferred members" },
       { kind: "p", text: "When you draw your deferred pension — whether at NPA or earlier — you can exchange part of it for a tax-free lump sum at the standard 12:1 commutation rate. For every £1 of annual pension you give up, you receive £12 as a one-off payment." },
-      { kind: "p", text: "The maximum lump sum is approximately 5.36 times your annual pension. On £8,000 of deferred pension that works out at about £42,880 as a lump sum, reducing the ongoing pension to around £4,427 per year. The [lump sum calculator](/teacher-pension-lump-sum/) can model the exact trade-off." },
+      { kind: "p", text: "With no automatic cash, the scheme limit is about 4.29 times the annual pension payable after any early reduction. If £8,000 a year is payable, the maximum is about £34,286, leaving around £5,143 per year if your tax-free allowance is available. The [lump sum calculator](/teacher-pension-lump-sum/) can model the exact trade-off." },
 
       { kind: "h2", text: "What if you return to teaching?" },
       { kind: "p", text: "If you rejoin a TPS-eligible post, you re-enter the scheme as an active member. Your deferred benefits are linked back to your active record and resume receiving the higher CPI + 1.6% revaluation on everything — including the pension that was deferred during your absence." },

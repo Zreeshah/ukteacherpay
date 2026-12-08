@@ -24,17 +24,17 @@ export interface Band {
 /** England, Wales & Northern Ireland */
 export const rukBands: Band[] = [
   { upTo: 37700, rate: 0.2, label: "Basic rate" },
-  { upTo: 112570, rate: 0.4, label: "Higher rate" },
+  { upTo: 125140, rate: 0.4, label: "Higher rate" },
   { upTo: null, rate: 0.45, label: "Additional rate" },
 ];
 
 /** Scotland (Scottish rates apply to non-savings, non-dividend income) */
 export const scotlandBands: Band[] = [
-  { upTo: 2827, rate: 0.19, label: "Starter rate" },
-  { upTo: 14921, rate: 0.2, label: "Basic rate" },
+  { upTo: 3967, rate: 0.19, label: "Starter rate" },
+  { upTo: 16956, rate: 0.2, label: "Basic rate" },
   { upTo: 31092, rate: 0.21, label: "Intermediate rate" },
   { upTo: 62430, rate: 0.42, label: "Higher rate" },
-  { upTo: 112570, rate: 0.45, label: "Advanced rate" },
+  { upTo: 125140, rate: 0.45, label: "Advanced rate" },
   { upTo: null, rate: 0.48, label: "Top rate" },
 ];
 
@@ -93,6 +93,32 @@ export const tpsScheme = {
   normalPensionAgeNote:
     "Normal Pension Age in the career average (CARE) scheme is linked to your State Pension age.",
 };
+
+export type TeacherPensionRegion = "england-wales" | "scotland" | "northern-ireland";
+
+// SPPA Teachers Circular 2026/03 (whole-pound ranges; use the next
+// published band's lower bound to handle pensionable earnings with pence).
+const scottishTeacherTiers = [
+  { upTo: 36195.99, rate: 0.0735 },
+  { upTo: 48724.99, rate: 0.0888 },
+  { upTo: 57775.99, rate: 0.099 },
+  { upTo: 67975.99, rate: 0.1061 },
+  { upTo: 92693.99, rate: 0.1173 },
+  { upTo: null, rate: 0.1214 },
+];
+
+const niTeacherRates = [0.074, 0.0887, 0.099, 0.1052, 0.1165, 0.1206];
+const niTeacherTiers = tpsTiers.map(({ upTo }, i) => ({ upTo, rate: niTeacherRates[i] }));
+
+export const teacherPensionConfigs = {
+  "england-wales": { label: "Teachers’ Pension Scheme", tiers: tpsTiers, employerContribution: tpsScheme.employerContribution },
+  scotland: { label: "Scottish Teachers’ Pension Scheme", tiers: scottishTeacherTiers, employerContribution: 0.26 },
+  "northern-ireland": { label: "Northern Ireland Teachers’ Pension Scheme", tiers: niTeacherTiers, employerContribution: 0.291 },
+} satisfies Record<TeacherPensionRegion, {
+  label: string;
+  tiers: { upTo: number | null; rate: number }[];
+  employerContribution: number;
+}>;
 
 export const rateRows: { label: string; value: string }[] = [
   { label: "Personal Allowance", value: "£12,570" },

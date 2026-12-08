@@ -40,6 +40,26 @@ const { planningPages } = require(path.join(root, "content/pages/planning.ts"));
 const { pensionExtras2Pages } = require(path.join(root, "content/pages/pension-extras-2.ts"));
 const { calculatorPages } = require(path.join(root, "content/pages/calculators.ts"));
 
+const { calculatePensionCommutation, projectCarePension, statutoryRedundancy } = require(path.join(root, "lib/pension.ts"));
+
+const approx = (actual, expected, message) => assert.ok(Math.abs(actual - expected) < 0.005, message);
+const careProjection = projectCarePension({ currentSalary: 50000, fraction: 0.6, yearsToRetirement: 1 });
+approx(careProjection.totalContributions, 2220, "CARE member tier uses actual part-time earnings");
+const cash = calculatePensionCommutation({ annualPension: 20000 });
+approx(cash.taxFreeCash, 85714.285714, "maximum CARE lump sum");
+approx(cash.residualPension, 12857.142857, "pension remaining after max lump sum");
+approx(calculatePensionCommutation({ annualPension: 10000, automaticLumpSum: 30000 }).taxFreeCash, 53571.428571, "legacy automatic cash counts toward the maximum");
+approx(calculatePensionCommutation({ annualPension: 20000, availableLumpSumAllowance: 12000 }).taxFreeCash, 12000, "available allowance caps tax-free cash");
+for (const [jurisdiction, total] of [["great-britain", 22530], ["northern-ireland", 23490]]) {
+  assert.equal(statutoryRedundancy({ age: 65, yearsService: 20, weeklyPay: 1000, jurisdiction }).total, total, "2026 redundancy cap for " + jurisdiction);
+}
+const maternityEligibility = { annualSalary: 8000, burgundyBookApplies: false, hasOneYearTeachingService: false, has26WeeksCurrentEmployment: true };
+assert.equal(calculateMaternityPay({ ...maternityEligibility, averageWeeklyEarnings: 128.99 }).route, "ma-only");
+const maternityAtThreshold = calculateMaternityPay({ ...maternityEligibility, averageWeeklyEarnings: 129 });
+assert.equal(maternityAtThreshold.route, "smp-only");
+assert.equal(maternityAtThreshold.periods[0].weeklyAmount, 116.10);
+assert.equal(calculateMaternityPay({ ...maternityEligibility, burgundyBookApplies: true, hasOneYearTeachingService: true, averageWeeklyEarnings: 128.99 }).route, "burgundy-with-ma");
+
 const rateCases = [
   [36198.99, 0.074], [36199, 0.089], [48727.99, 0.089], [48728, 0.099],
   [57776.99, 0.099], [57777, 0.105], [76572.99, 0.105], [76573, 0.116],
@@ -48,6 +68,26 @@ const rateCases = [
 for (const [salary, expected] of rateCases) {
   assert.equal(tpsRate(salary), expected, `TPS tier at £${salary}`);
 }
+
+// Compare against published 2026/27 tax and pension cases, not the constants
+// under test. Tax is isolated by turning pensions off for these cases.
+for (const [fteSalary, expectedTax] of [[120000, 39432], [125140, 42516], [125141, 42516.45]]) {
+  const result = calculateTakeHome({ fteSalary, inPension: false });
+  assert.ok(Math.abs(result.incomeTax - expectedTax) < 0.005, `England income tax on £${fteSalary}`);
+}
+const scottishTax = calculateTakeHome({ fteSalary: 70000, regime: "scotland", inPension: false });
+assert.ok(Math.abs(scottishTax.incomeTax - 17382.05) < 0.005, "2026/27 Scottish lower bands");
+const scottishTop = calculateTakeHome({ fteSalary: 125140, regime: "scotland", inPension: false });
+assert.ok(!scottishTop.taxBands.some((band) => band.rate === 0.48), "Scottish top rate must not start early");
+const scottishPension = calculateTakeHome({ fteSalary: 70000, regime: "ruk", pensionRegion: "scotland" });
+assert.ok(Math.abs(scottishPension.pensionContribution - 8211) < 0.005);
+assert.equal(scottishPension.employerPension, 18200);
+assert.ok(scottishPension.taxBands.some((band) => band.rate === 0.4), "pension jurisdiction must not imply tax residence");
+assert.equal(tpsRate(67975.99, "scotland"), 0.1061);
+assert.equal(tpsRate(67976, "scotland"), 0.1173);
+const niPension = calculateTakeHome({ fteSalary: 70000, pensionRegion: "northern-ireland" });
+assert.ok(Math.abs(niPension.pensionContribution - 7364) < 0.005);
+assert.ok(Math.abs(niPension.employerPension - 20370) < 0.005);
 
 const partTime = calculateTakeHome({ fteSalary: 53586, fraction: 0.6 });
 assert.equal(partTime.grossAnnual, 32151.6, "part-time gross pay");

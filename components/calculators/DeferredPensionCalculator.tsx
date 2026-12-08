@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { earlyRetirementFactor } from "@/lib/pension";
+import { calculatePensionCommutation, earlyRetirementFactor } from "@/lib/pension";
 import { gbp, pct } from "@/lib/format";
 
 /**
@@ -56,10 +56,8 @@ export default function DeferredPensionCalculator() {
     const factor = earlyRetirementFactor(yearsEarly);
     const afterReduction = projectedAtDraw * factor;
 
-    // Lump sum option
-    const maxLump = afterReduction * 5.36;
-    const pensionGivenUp = maxLump / 12;
-    const pensionAfterLump = Math.max(0, afterReduction - pensionGivenUp);
+    const { taxFreeCash: maxLump, residualPension: pensionAfterLump } =
+      calculatePensionCommutation({ annualPension: afterReduction });
 
     return {
       currentValue: revalued,
@@ -176,7 +174,7 @@ export default function DeferredPensionCalculator() {
         </div>
 
         <p className="text-xs text-ink/55">
-          Deferred benefits are revalued by CPI each April. Actual CPI varies year to year — the figure above uses a fixed assumption. Not financial advice.
+          Deferred benefits are revalued by CPI each April. Actual CPI varies year to year — the figure above uses a fixed assumption. Lump-sum estimate assumes no automatic cash and the standard unused tax-free allowance. Not financial advice.
         </p>
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { earlyRetirementFactor } from "@/lib/pension";
+import { calculatePensionCommutation, earlyRetirementFactor } from "@/lib/pension";
 import { tpsScheme } from "@/data/tax-rates";
 import { gbp, pct } from "@/lib/format";
 
@@ -35,10 +35,8 @@ export default function PhasedRetirementCalculator() {
     const retiredPension = pension * retirePct;
     const reducedPension = retiredPension * factor;
 
-    // Lump sum option on retired portion (12:1 commutation)
-    const maxLump = retiredPension * 5.36;
-    const pensionGivenUp = maxLump / 12;
-    const pensionAfterLump = Math.max(0, reducedPension - pensionGivenUp * factor);
+    const { taxFreeCash: maxLump, residualPension: pensionAfterLump } =
+      calculatePensionCommutation({ annualPension: reducedPension });
 
     // Ongoing salary from working portion
     const ongoingSalary = fte * keepPct;
@@ -158,7 +156,7 @@ export default function PhasedRetirementCalculator() {
         </div>
 
         <p className="text-xs text-ink/55">
-          Indicative projection only. Actuarial reduction factors are approximate — the scheme publishes exact factors. Not financial advice.
+          Indicative projection only. Actuarial reduction factors are approximate — the scheme publishes exact factors. Lump-sum estimate assumes no automatic cash and the standard unused tax-free allowance. Not financial advice.
         </p>
       </div>
     </div>

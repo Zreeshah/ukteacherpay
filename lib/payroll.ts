@@ -4,8 +4,8 @@ import {
   rukBands,
   scotlandBands,
   studentLoanPlans,
-  tpsScheme,
-  tpsTiers,
+  teacherPensionConfigs,
+  type TeacherPensionRegion,
   type Band,
   type StudentLoanPlan,
   type TaxRegime,
@@ -21,6 +21,8 @@ export interface TakeHomeInput {
   /** Annual TLR payment actually awarded for the teacher's responsibility share. */
   tlr?: number;
   regime?: TaxRegime;
+  /** Pension scheme is based on employment, independently of tax residence. */
+  pensionRegion?: TeacherPensionRegion;
   /** Whether the member is in the Teachers' Pension Scheme */
   inPension?: boolean;
   studentLoan?: StudentLoanPlan;
@@ -59,14 +61,16 @@ export interface TakeHomeResult {
   grossMonthly: number;
   effectiveTaxRate: number;
   employerPension: number;
+  employerPensionRate: number;
 }
 
 /** TPS tier is set by annual salary rate for the eligible employment. */
-export function tpsRate(annualSalaryRate: number): number {
-  for (const tier of tpsTiers) {
+export function tpsRate(annualSalaryRate: number, pensionRegion: TeacherPensionRegion = "england-wales"): number {
+  const { tiers } = teacherPensionConfigs[pensionRegion];
+  for (const tier of tiers) {
     if (tier.upTo === null || annualSalaryRate <= tier.upTo) return tier.rate;
   }
-  return tpsTiers[tpsTiers.length - 1].rate;
+  return tiers[tiers.length - 1].rate;
 }
 
 export function personalAllowanceFor(grossAnnual: number): number {
@@ -126,6 +130,8 @@ export function calculateTakeHome(input: TakeHomeInput): TakeHomeResult {
   const tlr = Math.max(0, input.tlr ?? 0);
   const regime = input.regime ?? "ruk";
   const inPension = input.inPension ?? true;
+  const pensionRegion = input.pensionRegion ?? "england-wales";
+  const employerPensionRate = inPension ? teacherPensionConfigs[pensionRegion].employerContribution : 0;
   const avc = Math.max(0, input.avcAnnual ?? 0);
 
   // Salary and other allowances are pro-rated. TLR is the actual award and
@@ -135,7 +141,7 @@ export function calculateTakeHome(input: TakeHomeInput): TakeHomeResult {
   const pensionableEarnings = grossAnnual;
   // TPS tiers use the actual annual salary rate for this eligible employment,
   // not its full-time equivalent salary.
-  const rate = inPension ? tpsRate(pensionableEarnings) : 0;
+  const rate = inPension ? tpsRate(pensionableEarnings, pensionRegion) : 0;
   const pensionContribution = pensionableEarnings * rate;
 
   // Pension and AVC come out before income tax but after NI is assessed.
@@ -185,6 +191,7 @@ export function calculateTakeHome(input: TakeHomeInput): TakeHomeResult {
     netWeekly: netAnnual / 52,
     grossMonthly: grossAnnual / 12,
     effectiveTaxRate: grossAnnual > 0 ? totalDeductions / grossAnnual : 0,
-    employerPension: inPension ? pensionableEarnings * tpsScheme.employerContribution : 0,
+    employerPension: pensionableEarnings * employerPensionRate,
+    employerPensionRate,
   };
 }

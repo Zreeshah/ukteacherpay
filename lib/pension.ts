@@ -1,6 +1,46 @@
 import { tpsScheme } from "@/data/tax-rates";
 import { tpsRate } from "@/lib/payroll";
 
+export const TPS_COMMUTATION_FACTOR = 12;
+export const STANDARD_LUMP_SUM_ALLOWANCE = 268_275;
+
+/**
+ * Estimate the cash that can be taken tax-free. The scheme limit is 25% of
+ * 20 times the residual pension plus automatic and exchanged cash. Solving
+ * for extra cash gives (60 × pension − 9 × automatic cash) / 14.
+ * Use pensions and automatic cash payable at the selected retirement date,
+ * after any applicable actuarial reductions.
+ */
+export function calculatePensionCommutation({
+  annualPension,
+  automaticLumpSum = 0,
+  fraction = 1,
+  availableLumpSumAllowance = STANDARD_LUMP_SUM_ALLOWANCE,
+}: {
+  annualPension: number;
+  automaticLumpSum?: number;
+  fraction?: number;
+  availableLumpSumAllowance?: number;
+}) {
+  const pension = Math.max(0, annualPension);
+  const automatic = Math.max(0, automaticLumpSum);
+  const allowance = Math.max(0, availableLumpSumAllowance);
+  const maxExtra = Math.max(0, Math.min(
+    (60 * pension - 9 * automatic) / 14,
+    allowance - automatic,
+  ));
+  const extraCash = maxExtra * Math.max(0, Math.min(1, fraction));
+  const pensionGivenUp = extraCash / TPS_COMMUTATION_FACTOR;
+  return {
+    maxExtra,
+    extraCash,
+    pensionGivenUp,
+    residualPension: pension - pensionGivenUp,
+    totalCash: automatic + extraCash,
+    taxFreeCash: Math.min(allowance, automatic + extraCash),
+  };
+}
+
 export interface CareInput {
   currentSalary: number;
   yearsToRetirement: number;
@@ -55,7 +95,7 @@ export function projectCarePension(input: CareInput): CareResult {
     // Revalue the existing pot, then add this year's slice.
     accrued = accrued * (1 + revaluation) + earned;
 
-    const memberRate = tpsRate(salary);
+    const memberRate = tpsRate(pensionablePay);
     const memberContribution = pensionablePay * memberRate;
     totalContributions += memberContribution;
     employerContributions += pensionablePay * tpsScheme.employerContribution;
@@ -70,12 +110,7 @@ export function projectCarePension(input: CareInput): CareResult {
     salary = salary * (1 + salaryGrowth);
   }
 
-  // TPS commutation: give up £1 of annual pension for £12 of tax-free lump sum,
-  // capped by the HMRC 25%-of-capital-value rule. For 12:1 commutation that
-  // works out at approximately 5.36 x the annual pension.
-  const COMMUTATION_FACTOR = 12;
-  const maxLump = accrued * 5.36;
-  const pensionGivenUp = maxLump / COMMUTATION_FACTOR;
+  const lump = calculatePensionCommutation({ annualPension: accrued });
 
   return {
     accrualRate: tpsScheme.accrualRate,
@@ -84,8 +119,8 @@ export function projectCarePension(input: CareInput): CareResult {
     earnedFromNow: accrued - (input.accruedPension ?? 0),
     totalContributions,
     employerContributions,
-    maxLumpSum: maxLump,
-    reducedPensionWithMaxLumpSum: Math.max(0, accrued - pensionGivenUp),
+    maxLumpSum: lump.taxFreeCash,
+    reducedPensionWithMaxLumpSum: lump.residualPension,
     yearlyRows,
   };
 }
@@ -113,31 +148,41 @@ export function earlyRetirementFactor(yearsEarly: number): number {
   return earlyRetirementFactors[y] ?? 0.608;
 }
 
+/** Statutory weekly limits for dismissals on or after 6 April 2026 (2026/27). */
+export const STAT_REDUNDANCY_WEEKLY_CAPS = {
+  "great-britain": 751,
+  "northern-ireland": 783,
+} as const;
+
+export type RedundancyJurisdiction = keyof typeof STAT_REDUNDANCY_WEEKLY_CAPS;
+
 export interface RedundancyInput {
   age: number;
   yearsService: number;
   weeklyPay: number;
+  jurisdiction?: RedundancyJurisdiction;
+  applyWeeklyCap?: boolean;
+  applyServiceCap?: boolean;
 }
 
-/** Statutory redundancy pay — capped week and 20-year service limit. */
-export const STAT_WEEKLY_CAP = 780;
-
 export function statutoryRedundancy(input: RedundancyInput) {
-  const cappedWeekly = Math.min(input.weeklyPay, STAT_WEEKLY_CAP);
-  const service = Math.min(20, Math.floor(input.yearsService));
-  let weeks = 0;
-  // Work backwards from current age over each year of service.
-  for (let i = 0; i < service; i++) {
-    const ageInThatYear = input.age - 1 - i;
-    if (ageInThatYear >= 41) weeks += 1.5;
-    else if (ageInThatYear >= 22) weeks += 1;
-    else weeks += 0.5;
-  }
+  const age = Number.isFinite(input.age) ? Math.max(0, Math.floor(input.age)) : 0;
+  const weeklyPay = Number.isFinite(input.weeklyPay) ? Math.max(0, input.weeklyPay) : 0;
+  const yearsService = Number.isFinite(input.yearsService) ? Math.max(0, Math.floor(input.yearsService)) : 0;
+  const weeklyCap = STAT_REDUNDANCY_WEEKLY_CAPS[input.jurisdiction ?? "great-britain"];
+  const rate = input.applyWeeklyCap === false ? weeklyPay : Math.min(weeklyPay, weeklyCap);
+  const service = Math.min(input.applyServiceCap === false ? age : 20, age, yearsService);
+  // Work backwards from the last full year of service.
+  const over41Years = Math.max(0, Math.min(service, age - 41));
+  const years22Plus = Math.max(0, Math.min(service, age - 22));
+  const over41 = over41Years * 1.5;
+  const mid = years22Plus - over41Years;
+  const under22 = (service - years22Plus) * 0.5;
+  const weeks = under22 + mid + over41;
   return {
-    weeks,
-    cappedWeekly,
-    statutoryTotal: weeks * cappedWeekly,
-    uncappedTotal: weeks * input.weeklyPay,
+    weeks, under22, mid, over41,
+    rate,
+    total: weeks * rate,
     serviceCounted: service,
   };
 }

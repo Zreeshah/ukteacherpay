@@ -46,7 +46,7 @@ https://uk-teacherpaycalculator.co.uk/
 
 Deductions are applied in this order, verified against live payroll benchmarks:
 
-1. Pension — tiered on **full-time equivalent** salary, not actual part-time pay
+1. Pension — tiered on **annualised actual pensionable earnings**, using the scheme for the employment region
 2. Income tax — on `gross − pension − personal allowance`
 3. National Insurance — on **gross** pay (TPS is net-pay, not salary sacrifice)
 4. Student loan — on gross above the plan threshold

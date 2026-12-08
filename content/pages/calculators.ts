@@ -6,7 +6,7 @@ import type { PageContent } from "../types";
 
 const UPDATED = "2026-10-19";
 const gbp = (amount: number, digits = 0) => `£${amount.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-const loanPlans: StudentLoanPlan[] = ["plan1", "plan2", "plan4", "plan5", "postgrad"];
+const loanPlans: Exclude<StudentLoanPlan, "none">[] = ["plan1", "plan2", "plan4", "plan5", "postgrad"];
 const loanThresholdRows = loanPlans.map((plan) => [
   studentLoanPlans[plan].label,
   gbp(studentLoanPlans[plan].threshold),
@@ -15,6 +15,16 @@ const loanThresholdRows = loanPlans.map((plan) => [
 const m1Salary = mainRange.england[0];
 const m1TakeHome = calculateTakeHome({ fteSalary: m1Salary });
 const m4Salary = mainRange.england[3];
+const partTimeM4 = (fraction: number) => calculateTakeHome({ fteSalary: m4Salary, fraction });
+const partTimeM6 = calculateTakeHome({ fteSalary: mainRange.england[5], fraction: 0.6 });
+const partTimeM4Rows = [1, 0.8, 0.6, 0.5, 0.4].map((fraction) => {
+  const result = partTimeM4(fraction);
+  return [fraction.toFixed(1), gbp(result.grossAnnual), gbp(result.netMonthly)];
+});
+const jobShareRows = ["Teacher A", "Teacher B"].map((label) => {
+  const result = partTimeM4(0.5);
+  return [label, "0.5", gbp(result.grossAnnual), `${(result.pensionRate * 100).toFixed(1)}%`, gbp(result.netMonthly)];
+});
 const m4LoanRows = ["none", "plan1", "plan2", "plan4", "plan5", "postgrad"].map((plan) => {
   const repayment = plan === "none" ? 0 : studentLoanFor(m4Salary, plan as StudentLoanPlan);
   const label = plan === "none" ? "No loan" : plan === "postgrad" ? "Postgraduate Loan (on top of any plan)" : studentLoanPlans[plan as Exclude<StudentLoanPlan, "none">].label;
@@ -198,7 +208,7 @@ export const calculatorPages: PageContent[] = [
     keyTakeaways: [
       "Part-time pay is the full-time figure for your pay point multiplied by your FTE fraction.",
       "Your pension contribution tier uses annualised actual pensionable earnings for the eligible employment.",
-      "A 0.6 contract on M4 outside London pays £24,564 gross, roughly £1,626 a month after deductions.",
+      `A 0.6 contract on M4 outside London pays ${gbp(partTimeM4(0.6).grossAnnual)} gross, roughly ${gbp(partTimeM4(0.6).netMonthly)} a month after deductions (no student loan).`,
       "For England TLR1 and TLR2 from 1 September 2026, payment follows the responsibility share rather than automatically your FTE; SEN remains pro-rated.",
       "Directed time, meetings and non-contact time should all be pro-rated too, not just your teaching timetable.",
     ],
@@ -231,14 +241,8 @@ export const calculatorPages: PageContent[] = [
 
       { kind: "h2", text: "Part-time take-home pay at common fractions" },
       { kind: "p", text: "Gross is only half the answer — most people want the monthly net figure. The table below shows both for an M4 teacher in the rest of England, calculated through the standard deduction order: pension tier set from annualised actual pensionable earnings, income tax on gross minus pension minus the personal allowance, and National Insurance on the full gross." },
-      { kind: "table", caption: "M4 (£40,941 FTE) part-time pay, rest of England 2026/27 (calculated)", head: ["FTE", "Gross annual", "Monthly take-home"], rows: [
-        ["1.0", "£40,941", "£2,515"],
-        ["0.8", "£32,752", "£2,071"],
-        ["0.6", "£24,564", "£1,626"],
-        ["0.5", "£20,470", "£1,404"],
-        ["0.4", "£16,376", "£1,182"],
-      ]},
-      { kind: "p", text: "Notice that dropping from full time to 0.8 cuts gross by £8,188 but take-home by only about £5,332 a year. Fixed elements — the personal allowance and the NI threshold — do not shrink with your hours, so each part-time pound you give up costs you less net than gross. The same logic in reverse is why an allowance paid on top of salary produces a higher net gain than its headline amount suggests." },
+      { kind: "table", caption: "M4 (£40,941 FTE) part-time pay, rest of England 2026/27 (calculated)", head: ["FTE", "Gross annual", "Monthly take-home"], rows: partTimeM4Rows },
+      { kind: "p", text: `Dropping from full time to 0.8 cuts gross by about ${gbp(partTimeM4(1).grossAnnual - partTimeM4(0.8).grossAnnual)} but cuts take-home by about ${gbp(partTimeM4(1).netAnnual - partTimeM4(0.8).netAnnual)} a year in this example. The personal allowance and National Insurance thresholds do not shrink with your hours.` },
 
       { kind: "h2", text: "The pension tier trap for part-time teachers" },
       { kind: "p", text: "This is a common source of confusion on part-time payslips. Your Teachers' Pension contribution rate is determined by your **annualised actual pensionable earnings for that eligible employment**, not the full-time-equivalent pay point." },
@@ -261,10 +265,7 @@ export const calculatorPages: PageContent[] = [
       { kind: "h2", text: "Part-time pay and job sharing" },
     { kind: "p", text: "Job shares are the most common way schools offer fractions below 0.8. Two teachers share one full-time post, typically at 0.5 each, and each is paid strictly on their own fraction of the pay point attached to the post. The post has one pay point — say M4 — and each sharer earns half of it. There is no bonus or penalty for sharing: the STPCD treats a job share as a part-time post for each holder." },
     { kind: "p", text: "The important point for job-sharers is that Teachers’ Pensions assesses each eligible employment using annualised actual pensionable earnings. Two 0.5 sharers on an M4 post earning around £20,471 are each normally in the 7.4% tier, subject to pensionable allowances." },
-    { kind: "table", caption: "Job share example: M4 post (£40,941), rest of England 2026/27", head: ["Sharer", "Fraction", "Actual salary", "Pension tier", "Monthly take-home"], rows: [
-      ["Teacher A", "0.5", "£20,471", "7.4%", "£1,515"],
-      ["Teacher B", "0.5", "£20,471", "7.4%", "£1,515"],
-    ]},
+    { kind: "table", caption: "Job share example: M4 post (£40,941), rest of England 2026/27", head: ["Sharer", "Fraction", "Actual salary", "Pension tier", "Monthly take-home"], rows: jobShareRows },
 
     { kind: "h2", text: "How the September pay award works for part-time staff" },
     { kind: "p", text: "Part-time teachers receive the annual pay award in exactly the same way as full-time colleagues: the award lifts every point on every scale from 1 September, and your fraction is then applied to the new figure. A 0.6 teacher on M4 received the full 3.5% uplift on the full-time rate before pro-rating, so there is no second-class treatment in percentage terms. The net effect of that award at each pay point is tabulated in the [pay rise guide](/teacher-pay-rise/)." },
@@ -272,7 +273,7 @@ export const calculatorPages: PageContent[] = [
     { kind: "callout", tone: "tip", title: "Check your September payslip twice", text: "Part-time payslips contain two moving parts in autumn: the new award and the annualised actual-earnings pension tier assessment. If either is wrong the error compounds every month, so compare September's gross against the published scale times your fraction." },
 
     { kind: "h2", text: "Checking a part-time offer before you accept it" },
-    { kind: "p", text: "Before signing, convert the advertised fraction into two numbers: gross annual pay and expected monthly take-home. An advert offering 0.6 FTE on M6 sounds generous until you see it means £28,163 gross and roughly £1,803 net a month outside London. Run the fraction through the calculator above, then confirm the directed time budget attached to the post covers your actual duties — the most common complaint among part-time teachers is being paid for four days while carrying five days of responsibility." },
+    { kind: "p", text: `Before signing, convert the advertised fraction into two numbers: gross annual pay and expected monthly take-home. A 0.6 FTE role on M6 outside London means about ${gbp(partTimeM6.grossAnnual)} gross and ${gbp(partTimeM6.netMonthly)} net a month with no student loan. Run the fraction through the calculator above, then confirm the directed time budget attached to the post covers your actual duties — the most common complaint among part-time teachers is being paid for four days while carrying five days of responsibility.` },
 
     { kind: "h2", text: "Common part-time pay mistakes" },
       { kind: "ul", items: [
@@ -284,12 +285,12 @@ export const calculatorPages: PageContent[] = [
       ]},
     ],
     faq: [
-      { question: "How do I calculate 0.6 part-time teacher salary?", answer: "Multiply the full-time salary for your pay point by 0.6. On M4 in the rest of England that is £40,941 × 0.6 = £24,564 gross. After pension, tax and National Insurance that is roughly £1,626 a month." },
-      { question: "Do part-time teachers pay a lower pension rate?", answer: "No. The contribution tier uses annualised actual pensionable earnings for each employment. Part-time teachers may therefore pay a lower percentage as well as a lower cash amount." },
+      { question: "How do I calculate 0.6 part-time teacher salary?", answer: `Multiply the full-time salary for your pay point by 0.6. On M4 in the rest of England that is ${gbp(partTimeM4(0.6).grossAnnual)} gross. After pension, tax and National Insurance, that is about ${gbp(partTimeM4(0.6).netMonthly)} a month if there is no student loan.` },
+      { question: "Do part-time teachers pay a lower pension rate?", answer: "Sometimes. The contribution tier uses annualised actual pensionable earnings for each employment. A part-time teacher may therefore pay a lower percentage as well as a lower cash amount." },
       { question: "Is part-time teacher pay pro rata exactly?", answer: "Yes, gross salary is an exact fraction of the full-time rate. Take-home pay is not exactly proportional though, because the personal allowance and National Insurance thresholds are fixed amounts, so part-time teachers keep a slightly higher percentage of their gross pay." },
       { question: "Are TLR payments pro-rated for part-time teachers?", answer: "For England schools covered by the STPCD, not automatically. From 1 September 2026, a TLR1 or TLR2 payment is based on the proportion of the responsibility undertaken. A 0.6 teacher awarded the full responsibility can receive the full £5,000; a teacher doing 60% of it may receive £3,000. The agreement should be in writing. TLR3 is also not reduced for part-time hours; SEN remains pro-rated." },
       { question: "Does part-time work reduce my years of pension membership?", answer: "No. Ten years at 0.5 FTE still counts as ten years of scheme membership for qualifying purposes. It produces a smaller pension because you build 1/57th of your actual pay each year, but your membership length is unaffected." },
-      { question: "Is it worth going part-time as a teacher financially?", answer: "Take-home pay falls by less than your gross does, because fixed allowances like the £12,570 personal allowance and NI thresholds stay the same. Going from full time to 0.6 on M4 cuts gross by £16,376 but take-home by roughly £10,700 a year, so you keep about 65p of each lost gross pound. Pension accrual, however, scales down fully." },
+      { question: "Is it worth going part-time as a teacher financially?", answer: `In the M4 example above, moving to 0.6 FTE cuts gross pay by about ${gbp(partTimeM4(1).grossAnnual - partTimeM4(0.6).grossAnnual)} and take-home by about ${gbp(partTimeM4(1).netAnnual - partTimeM4(0.6).netAnnual)} per year. Pension accrual is based on actual pensionable pay.` },
     { question: "Do part-time teachers get PPA time?", answer: "Yes. The guaranteed 10% PPA entitlement is calculated on your own timetabled teaching time, so a 0.6 teacher receives 10% of their actual timetable, not 10% of a full-timer's. It should be timetabled, not added to your directed hours." },
     { question: "How many directed hours should a 0.6 teacher work?", answer: "A full-time teacher works 1,265 directed hours a year, so 0.6 FTE is 759 hours. That includes teaching, meetings, parents' evenings and INSET — not just your timetabled lessons." },
     ],

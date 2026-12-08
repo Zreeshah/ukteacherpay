@@ -478,8 +478,8 @@ export const policyPages: PageContent[] = [
     keyTakeaways: [
       "On Burgundy Book terms, teachers who meet the service and return conditions receive 4 weeks at full pay, 2 at 90%, 12 at half pay plus SMP or Maternity Allowance, then SMP or Maternity Allowance to week 39.",
       "The occupational-service test is one continuous year as a teacher with one or more local authorities, measured at the beginning of the 11th week before the expected week of childbirth.",
-      "SMP is a separate test: 26 weeks' continuous employment with the current employer by the end of the 15th week before the expected week of childbirth.",
-      "From 6 April 2026, the standard SMP rate is £194.32 a week, or 90% of average weekly earnings if lower, after the first six weeks.",
+      "SMP normally requires both 26 weeks' continuous employment with this employer by the end of the 15th week before the expected week of childbirth and qualifying average earnings of at least £129 a week in 2026/27.",
+      "For 2026/27, the standard SMP rate is £194.32 a week, or 90% of average weekly earnings if lower, after the first six weeks.",
       "To retain the enhanced half-pay element, Burgundy Book teachers normally need to return for the equivalent of 13 weeks. School holidays count.",
     ],
     blocks: [
@@ -488,12 +488,12 @@ export const policyPages: PageContent[] = [
       { kind: "callout", tone: "warn", title: "Check the terms that actually apply to you", text: "The Burgundy Book applies automatically in local-authority schools and is adopted by many academies. An academy policy, independent-school contract, agency-supply arrangement or a voluntary move into an academy can change how service is recognised. Use the calculator as a planning estimate, then confirm your written policy and service record with HR." },
 
       { kind: "h2", text: "Use the teacher maternity pay calculator first" },
-      { kind: "p", text: "Enter your **actual annual contractual salary**, not your full-time equivalent if you work part time. Then answer the two service questions separately. This is important: a teacher can qualify for occupational Burgundy Book pay but not SMP after a recent move, or qualify for SMP without meeting the year of local-authority teacher service. The calculator shows the relevant schedule rather than assuming one answer fits every teacher." },
+      { kind: "p", text: "Enter your **actual annual contractual salary**, not your full-time equivalent if you work part time. Then answer the two service questions separately. Enter your qualifying average weekly earnings if they differ from annual salary divided by 52. This is important: a teacher can qualify for occupational Burgundy Book pay but not SMP after a recent move, or qualify for SMP without meeting the year of local-authority teacher service. The calculator shows the relevant schedule rather than assuming one answer fits every teacher." },
       { kind: "ul", items: [
-        "**Full Burgundy Book plus SMP:** at least one year of qualifying local-authority teacher service and 26 weeks with the current employer.",
-        "**Burgundy Book plus Maternity Allowance:** at least one year of qualifying teacher service but fewer than 26 weeks with the current employer. Maternity Allowance depends on a separate National Insurance record, so enter it only once DWP has confirmed the award.",
-        "**SMP only:** 26 weeks with the current employer but less than one year of qualifying local-authority teacher service.",
-        "**Maternity Allowance route:** neither service test is met. This calculator deliberately does not guess a Maternity Allowance award.",
+        "**Full Burgundy Book plus SMP:** qualify under the Burgundy Book and meet the SMP service and earnings tests.",
+        "**Burgundy Book plus Maternity Allowance:** qualify under the Burgundy Book but not for SMP. Maternity Allowance is not automatic. Maternity Allowance depends on a separate National Insurance record, so enter it only once DWP has confirmed the award.",
+        "**SMP only:** meet the SMP service and earnings tests without qualifying for Burgundy Book pay.",
+        "**Maternity Allowance route:** neither occupational pay nor SMP applies. This calculator deliberately does not guess a Maternity Allowance award.",
       ]},
 
       { kind: "h2", text: "What the Burgundy Book pays, week by week" },
@@ -501,21 +501,21 @@ export const policyPages: PageContent[] = [
         ["1 – 4", "4 weeks", "100% of a week's pay, inclusive of SMP"],
         ["5 – 6", "2 weeks", "90% of a week's pay, inclusive of SMP"],
         ["7 – 18", "12 weeks", "Half pay plus SMP, not exceeding full pay"],
-        ["19 – 39", "21 weeks", "Statutory maternity pay only (£194.32/week)"],
+        ["19 – 39", "21 weeks", "SMP only (up to £194.32/week), or Maternity Allowance if awarded"],
         ["40 – 52", "13 weeks", "Unpaid"],
       ]},
       { kind: "p", text: "Maternity leave itself can run to 52 weeks — 26 weeks ordinary plus 26 weeks additional — regardless of service length. The pay simply runs out before the leave does, which is why budgeting for the unpaid stretch matters as much as knowing the headline entitlements." },
 
       { kind: "h2", text: "Who qualifies: the four categories" },
-      { kind: "p", text: "Entitlement depends on two clocks with different measurement points. The Burgundy Book occupational test is one year of continuous service **as a teacher** with one or more local authorities at the beginning of the 11th week before the expected week of childbirth (EWC). The SMP test is 26 weeks' continuous employment with the current employer by the end of the 15th week before the EWC. Do not use one date as a shortcut for both." },
-      { kind: "table", caption: "Eligibility categories and what each gets", head: ["Category", "Service position", "Entitlement"], rows: [
-        ["1", "26+ weeks with current employer AND 1 year+ across LAs", "Full Burgundy Book plus SMP"],
-        ["2", "Under 26 weeks current, but 1 year+ across LAs", "Burgundy Book with MA instead of SMP"],
-        ["3", "26+ weeks current, under 1 year teaching", "SMP only"],
-        ["4", "Under both thresholds", "Maternity Allowance only, if NI record qualifies"],
+      { kind: "p", text: "Entitlement depends on two clocks with different measurement points. The Burgundy Book occupational test is one year of continuous service **as a teacher** with one or more local authorities at the beginning of the 11th week before the expected week of childbirth (EWC). The SMP test is 26 weeks' continuous employment with the current employer by the end of the 15th week before the EWC. It also requires average weekly earnings of at least £129 during the statutory qualifying earnings period in 2026/27. Do not use one date as a shortcut for both schemes." },
+      { kind: "table", caption: "Eligibility categories and what each gets", head: ["Category", "Qualification", "Entitlement"], rows: [
+        ["1", "Qualifies for both Burgundy Book occupational pay and SMP", "Full Burgundy Book plus SMP"],
+        ["2", "Qualifies for Burgundy Book pay but not SMP", "Burgundy Book pay, plus Maternity Allowance if awarded"],
+        ["3", "Qualifies for SMP but not Burgundy Book pay", "SMP only"],
+        ["4", "Qualifies for neither occupational pay nor SMP", "Maternity Allowance only, if NI record qualifies"],
       ]},
       { kind: "p", text: "Continuity is about the actual service record, not simply the number of schools on your CV. A move between qualifying local-authority employments can preserve the occupational count where there is no break in service. A voluntary move into an academy may be treated differently from a TUPE transfer, depending on the trust policy. Agency supply workers normally need to test entitlement through the agency, and should not assume earlier permanent service creates an occupational entitlement there." },
-      { kind: "callout", tone: "tip", title: "Get the service record in writing", text: "Before relying on the enhanced rate, ask HR to confirm both dates: your continuous-service date for Burgundy Book purposes and your 26-week SMP qualifying date. This is especially valuable after a school move, TUPE transfer, fixed-term contract or change of employer." },
+      { kind: "callout", tone: "tip", title: "Get the service record in writing", text: "Before relying on the enhanced rate, ask HR to confirm both dates: your continuous-service date for Burgundy Book purposes and your SMP qualifying date and average weekly earnings. This is especially valuable after a school move, TUPE transfer, fixed-term contract or change of employer." },
 
       { kind: "h2", text: "Worked example: an M4 teacher" },
       { kind: "p", text: "Take a full-time teacher on M4 in the rest of England (£40,941 in 2026/27). A simple annual-salary ÷ 52 planning figure is about £787 a week. Payroll can use average earnings where salary has varied significantly in the 12 weeks before absence starts, so the calculator and table are budgeting tools, not a replacement for the employer's calculation." },
@@ -547,9 +547,9 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "If your employer has announced a future policy change, ask for the effective date and the written policy before budgeting around it. This page reports the scheme in force for the stated 2026/27 statutory rate, not an unconfirmed future entitlement." },
     ],
     faq: [
-      { question: "How much maternity pay do teachers get?", answer: "It depends on the separate Burgundy Book and SMP service tests. A teacher meeting both receives 4 weeks at full pay, 2 at 90%, 12 at half pay plus SMP, then SMP to week 39. Use the calculator with your actual salary and service history for a gross estimate." },
+      { question: "How much maternity pay do teachers get?", answer: "It depends on the separate Burgundy Book service test and the SMP service and earnings tests. A teacher meeting both receives 4 weeks at full pay, 2 at 90%, 12 at half pay plus SMP, then SMP to week 39. Use the calculator with your actual salary and service history for a gross estimate." },
       { question: "Do teachers get full maternity pay?", answer: "On the Burgundy Book route, the first four weeks are at 100% pay inclusive of SMP or Maternity Allowance. Pay then moves through 90% and half-pay-plus-SMP or MA phases before the statutory-only period. Your contract can provide different or better terms." },
-      { question: "How much service do I need for teacher maternity pay?", answer: "For Burgundy Book occupational pay, you need one continuous year as a teacher with one or more local authorities at the beginning of the 11th week before your expected week of childbirth. SMP has a different test: 26 weeks with the current employer by the end of the 15th week before that week." },
+      { question: "How much service do I need for teacher maternity pay?", answer: "For Burgundy Book occupational pay, you need one continuous year as a teacher with one or more local authorities at the beginning of the 11th week before your expected week of childbirth. SMP has a different test: 26 weeks with the current employer by the end of the 15th week before that week, plus at least £129 in qualifying average weekly earnings for 2026/27." },
       { question: "What happens to my maternity pay if I don't go back?", answer: "Your employer can reclaim the 12 weeks of half pay if you do not return for 13 weeks. You keep the first four weeks at full pay, the two weeks at 90%, and all statutory maternity pay." },
       { question: "When should I tell my school I'm pregnant?", answer: "For the full Burgundy Book scheme, notify your employer by the beginning of the 14th week before the expected week of childbirth, give your MATB1 and declare your intention to return. The statutory notification deadline is the end of the 15th week. Give notice as early as reasonably practicable if a deadline cannot be met." },
       { question: "Do supply teachers get maternity pay?", answer: "Supply teachers may qualify for statutory maternity pay through their agency if they meet the earnings and service tests, and Maternity Allowance otherwise. Occupational Burgundy Book pay rarely applies to agency supply." },
@@ -563,9 +563,10 @@ export const policyPages: PageContent[] = [
       { label: "NEU — The Burgundy Book maternity scheme for school teachers", url: "https://neu.org.uk/latest/library/burgundy-book-maternity-scheme-school-teachers" },
       { label: "GOV.UK — Statutory Maternity Pay and Leave", url: "https://www.gov.uk/maternity-pay-leave" },
       { label: "GOV.UK — Statutory Maternity Pay: pay", url: "https://www.gov.uk/maternity-pay-leave/pay" },
+      { label: "GOV.UK — Statutory Maternity Pay: eligibility", url: "https://www.gov.uk/maternity-pay-leave/eligibility" },
       { label: "Teachers' Pensions — Family leave and your pension", url: "https://www.teacherspensions.co.uk/members/working-life/life-events/family-leave.aspx" },
     ],
-    updated: "2026-10-10",
+    updated: "2026-12-08",
   },
 
   // ------------------------------------------------------------ sick pay
