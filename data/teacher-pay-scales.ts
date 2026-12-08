@@ -1,15 +1,4 @@
-// Teachers' pay scales — government-accepted advisory points for England from
-// September 2026. Source: STRB 36th Report (2026). The STPCD 2026 Pay Order is
-// due in October 2026, so do not describe these figures as "in force" until it
-// has been laid. The 3.5% award applies to every point except Rest-of-England
-// UQ1, which receives 5%.
-//
-// Wales negotiates via the IWPRB. Only use Wales figures that are separately
-// verified in the source ledger; never infer Welsh leadership points from England.
-// Scotland uses the separate SNCT scale. Northern Ireland uses its own scale.
-//
-// Academies and free schools may set their own pay scales; maintained-school
-// implementation is subject to the Pay Order.
+// Current published pay scales by jurisdiction; see the source ledger.
 
 export type Region =
   | "england"
@@ -42,15 +31,28 @@ export function availableScales(region: Region): ScaleId[] {
 }
 
 export function labelForScale(scale: ScaleId, region: Region): string {
-  return scale === "main" && region === "scotland" ? "Main Grade Scale" : scaleLabel[scale];
+  if (scale === "main" && region === "scotland") return "Main Grade Scale";
+  if (scale === "main" && region === "wales") return "Core Pay Scale (C1–C8)";
+  if (scale === "main" && region === "northern-ireland") return "Main Pay Scale (M2–M6)";
+  if (scale === "upper" && region === "northern-ireland") return "Upper Pay Scale (UPS 1–3)";
+  return scaleLabel[scale];
+}
+
+export function resolvePayScaleId(scale: ScaleId, region: Region): ScaleId {
+  // Wales absorbed its old upper range into the Core Pay Scale.
+  return region === "wales" && scale === "upper" ? "main" : scale;
 }
 
 // Old Scottish links used M1–M6 in order; M1 was the probationer/first
 // position and M6 the top. Translate by position, not an England equivalence.
 export function resolvePayPointId(scale: ScaleId, region: Region, id: string): string {
-  return region === "scotland" && scale === "main" && /^M[1-6]$/.test(id)
-    ? String(Number(id.slice(1)) - 1)
-    : id;
+  if (region === "scotland" && scale === "main" && /^M[1-6]$/.test(id)) return String(Number(id.slice(1)) - 1);
+  if (region === "northern-ireland" && scale === "main" && id === "M1") return "M2";
+  if (region === "wales" && scale === "main") {
+    if (/^M[2-6]$/.test(id)) return `C${Number(id.slice(1)) - 1}`;
+    if (/^U[1-3]$/.test(id)) return `C${Number(id.slice(1)) + 5}`;
+  }
+  return id;
 }
 
 export const regionLabel: Record<Region, string> = {
@@ -85,15 +87,22 @@ export const scaleLabel: Record<ScaleId, string> = {
   "scotland-head": "Depute Headteachers and Headteachers",
 };
 
-/** Main Pay Range — England M1..M6; Wales M2..M6 */
+/** Wales STPC(W)D 2026, section 13.2, effective 1 September 2026. */
+export const walesCoreRange = [34912, 37717, 40623, 43821, 48226, 49995, 51849, 53760];
+
+/** NI DE Circular 2026/07, effective 1 September 2025. */
+export const niPaySource = "https://www.education-ni.gov.uk/publications/circular-202607-teachers-pay-and-allowances-1-september-2025";
+export const niUnqualifiedSource = "https://www.education-ni.gov.uk/publications/de-circular-202307-engagement-unqualified-teachers-grant-aided-schools";
+
+/** Main Pay Range in England and NI; Wales uses the separate Core Pay Scale. */
 export const mainRange: Record<Region, number[]> = {
   england: [34069, 36042, 38400, 40941, 43529, 46940],
   fringe: [35602, 37647, 39979, 42513, 45070, 48479],
   "outer-london": [39196, 41246, 43403, 45673, 48438, 52241],
   "inner-london": [41729, 43713, 45787, 47961, 50666, 54131],
-  wales: [34912, 37717, 40623, 43821, 48226],
+  wales: [],
   scotland: scotlandTeacherSpines.main,
-  "northern-ireland": [32188, 34037, 36271, 38669, 41109, 44342],
+  "northern-ireland": [32916, 35185, 37809, 40700, 43830],
 };
 
 /** Upper Pay Range — points U1..U3 */
@@ -102,9 +111,9 @@ export const upperRange: Record<Region, number[]> = {
   fringe: [50625, 52442, 54328],
   "outer-london": [54047, 56047, 58120],
   "inner-london": [59650, 62581, 64684],
-  wales: [49995, 51849, 53760],
+  wales: [],
   scotland: [], // The separate Scottish Chartered Teacher spine is not an Upper Pay Range.
-  "northern-ireland": [46589, 48303, 50085],
+  "northern-ireland": [47390, 49104, 50876],
 };
 
 /** Unqualified Teacher Range — points 1..6 */
@@ -115,7 +124,7 @@ export const unqualifiedRange: Record<Region, number[]> = {
   "inner-london": [29336, 32018, 34702, 37068, 39747, 42429],
   wales: [23820, 26589, 29358, 32126, 34900, 37669],
   scotland: [],
-  "northern-ireland": [22478, 24698, 27239, 29480, 32023, 34565],
+  "northern-ireland": [], // Grant-aided schools cannot engage unqualified teachers (DE Circular 2023/07).,
 };
 
 export interface PayRange {
@@ -130,6 +139,7 @@ export const leadershipRange: Partial<Record<Region, PayRange>> = {
   "outer-london": { min: 57837, max: 153042 },
   "inner-london": { min: 63709, max: 158863 },
   wales: { min: 54524, max: 151434 },
+  "northern-ireland": { min: 51834, max: 143422 },
 };
 
 export const leadPractitionerRange: Partial<Record<Region, PayRange>> = {
@@ -143,9 +153,8 @@ export const leadPractitionerRange: Partial<Record<Region, PayRange>> = {
 export const LEADERSHIP_POINTS = 43;
 
 /**
- * Government-accepted 2026/27 advisory leadership points. England values are
- * transcribed from NEU joint-union advice; Wales values from NASUWT's published
- * advisory table. The school pay policy still determines the individual school
+ * Published leadership points by jurisdiction, including NI Circular 2026/07.
+ * The school pay policy still determines the individual school
  * range, but calculators must use published point values.
  */
 const leadershipPoints: Partial<Record<Region, number[]>> = {
@@ -154,6 +163,7 @@ const leadershipPoints: Partial<Record<Region, number[]>> = {
   "outer-london": [57837, 59182, 60545, 61955, 63393, 64871, 66509, 67940, 69529, 71207, 72940, 74530, 76288, 78074, 79912, 81928, 83715, 85715, 87736, 89801, 91921, 94088, 96314, 98602, 100945, 103335, 105791, 108311, 110884, 113539, 116247, 119021, 121880, 124786, 127778, 130834, 133988, 137197, 140432, 143839, 147322, 150901, 153042],
   "inner-london": [63709, 65057, 66434, 67832, 69278, 70754, 72390, 73824, 75409, 77086, 78820, 80411, 82164, 83960, 85790, 87811, 89596, 91594, 93612, 95683, 97799, 99975, 102193, 104485, 106824, 109215, 111668, 114189, 116772, 119421, 122125, 124902, 127759, 130666, 133661, 136716, 139871, 143074, 146313, 149719, 153209, 156785, 158863],
   wales: [54524, 55887, 57283, 58709, 60171, 61683, 63340, 64804, 66421, 68126, 69895, 71507, 73293, 75120, 76988, 79037, 80851, 82883, 84940, 87044, 89200, 91414, 93677, 96001, 98386, 100820, 103318, 105880, 108502, 111203, 113951, 116782, 119683, 122642, 125691, 128802, 132004, 135271, 138568, 142024, 145573, 149220, 151434],
+  "northern-ireland": [51834, 53104, 54403, 55728, 57089, 58491, 60038, 61398, 62903, 64490, 66135, 67635, 69300, 70998, 72738, 74642, 76331, 78223, 80136, 82096, 84099, 86160, 88269, 90427, 92648, 94913, 97238, 99622, 102064, 104574, 107133, 109768, 112467, 115221, 118058, 120954, 123934, 126971, 130040, 133259, 136559, 139951, 143422],
 };
 
 export function leadershipSpine(region: Region): number[] {
@@ -235,9 +245,12 @@ export function pointsForScale(scale: ScaleId, region: Region): PayPoint[] {
     case "scotland-head":
       return [];
     case "main":
-      return make(mainRange[region] ?? [], "M", region === "wales" ? 2 : 1);
-    case "upper":
-      return make(upperRange[region] ?? [], "U");
+      if (region === "wales") return make(walesCoreRange, "C");
+      return make(mainRange[region], "M", region === "northern-ireland" ? 2 : 1);
+    case "upper": {
+      const upperPoints = make(upperRange[region], "U");
+      return region === "northern-ireland" ? upperPoints.map((point, i) => ({ ...point, label: `UPS ${i + 1}` })) : upperPoints;
+    }
     case "unqualified":
       return make(unqualifiedRange[region] ?? [], "UQ");
     case "leadership":

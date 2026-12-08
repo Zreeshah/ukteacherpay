@@ -66,6 +66,20 @@ export const teacherPaySources = {
     status: "in force",
     sourceChecked: "2026-10-19",
   },
+  walesPayDocument2026: {
+    label: "Welsh Government — School Teachers’ Pay and Conditions (Wales) Document 2026",
+    url: "https://www.gov.wales/school-teachers-pay-and-conditions-wales-document-2026",
+    jurisdiction: "Wales maintained schools",
+    effectiveFrom: "2026-09-01",
+    status: "in force from 20 November 2026",
+  },
+  niPayDetermination2026: {
+    label: "Department of Education NI — DE Circular 2026/07",
+    url: "https://www.education-ni.gov.uk/publications/circular-202607-teachers-pay-and-allowances-1-september-2025",
+    jurisdiction: "Northern Ireland grant-aided schools",
+    effectiveFrom: "2025-09-01",
+    status: "latest published determination",
+  },
   niPayCirculars: {
     label: "Department of Education NI — pay circulars",
     url: "https://www.education-ni.gov.uk/articles/pay-circulars",
@@ -81,7 +95,7 @@ export const teacherPaySources = {
 } as const;
 
 export const teacherPayDataStatus = {
-  england2026: "Government accepted 3.5% award from 1 September 2026; published England points are advisory until the relevant Pay Order is in force.",
-  walesLeadership2026: "NASUWT publishes advisory 2026/27 Welsh leadership points. Use those point-by-point figures, never England's spine.",
+  england2026: "The England Order came into force on 6 November 2026 and applies pay retrospectively from 1 September.",
+  walesLeadership2026: "Use the point-by-point Welsh statutory leadership scale, never England's spine.",
   tps2026: "Member tiers apply from 1 April 2026 and use the annual salary rate for each eligible employment, including pro-rated pensionable earnings.",
 } as const;

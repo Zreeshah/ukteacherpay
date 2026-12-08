@@ -1,5 +1,4 @@
-import { teacherPaySources } from "@/data/teacher-pay-source-ledger";
-import { scotlandScaleSource, scotlandTeacherSpines } from "@/data/teacher-pay-scales";
+import { leadershipSpine, niPaySource, niUnqualifiedSource, pointsForScale, scotlandScaleSource, scotlandTeacherSpines } from "@/data/teacher-pay-scales";
 import { gbp, gbp2 } from "@/lib/format";
 import type { PageContent } from "../types";
 
@@ -32,12 +31,12 @@ export const payScalePages: PageContent[] = [
     ],
     calculator: "pay-scale",
     intro:
-      "Teacher pay scales for 2026/27 run from £34,069 at M1 to £52,835 at U3 outside London, and £41,729 to £64,684 in inner London. The England figures are government-accepted advisory points pending the October 2026 Pay Order; Scotland and Northern Ireland use separate scales. Pick your region below or calculate your take-home pay.",
+      "Teacher pay scales for 2026/27 run from £34,069 at M1 to £52,835 at U3 outside London, and £41,729 to £64,684 in inner London. England’s 2026 Order is in force with pay applying from 1 September 2026; Scotland and Northern Ireland use separate scales. Pick your region below or calculate your take-home pay.",
     keyTakeaways: [
-      "The government accepted a 3.5% September 2026 advisory award for all points other than Rest-of-England UQ1, which has a 5% increase; the Pay Order is due in October.",
+      "The government accepted a 3.5% September 2026 award for all points other than Rest-of-England UQ1, which has a 5% increase; the Order came into force on 6 November 2026.",
       "Classroom teacher pay in England runs from £34,069 (M1, rest of England) to £64,684 (U3, inner London).",
       "England has four pay bands: rest of England, London fringe, outer London and inner London — worth up to £7,660 more at M1.",
-      "Scotland uses the separate SNCT Main Grade Scale (£36,159 to £54,453) with no upper pay range; Northern Ireland runs lower at £32,188 to £44,342.",
+      "Scotland uses the separate SNCT Main Grade Scale (£36,159 to £54,453) with no upper pay range; Northern Ireland runs lower at £32,916 to £43,830.",
       "Academies can set their own pay scales, but many track the government-accepted advisory points.",
     ],
     blocks: [
@@ -55,26 +54,26 @@ export const payScalePages: PageContent[] = [
       { kind: "h2", text: "What changed for 2026/27" },
       { kind: "p", text: "The School Teachers' Review Body recommended, and the government accepted, a **3.5% pay award** applied to every point from 1 September 2026. Because the award was percentage-based, the cash value differs sharply by region: an inner London M1 rose far more in pounds than a rest-of-England M1, because the starting base was already higher." },
       { kind: "p", text: "For context across recent years, the pattern has been large awards in 2023 and 2024 followed by smaller ones, so a teacher who started in 2021 has seen their scale point rise materially faster than inflation over some stretches and fall behind over others. Our [teacher pay rise guide](/teacher-pay-rise/) tracks the full history and the arithmetic behind each award." },
-      { kind: "callout", tone: "info", title: "Use a Wales-specific table", text: "Wales negotiates through the Independent Welsh Pay Review Body and publishes distinct 2026/27 advisory points, including a main range labelled M2–M6. Use the [Wales pay-scale guide](/teacher-pay-scale-wales/) rather than England's table." },
+      { kind: "callout", tone: "info", title: "Use a Wales-specific table", text: "Wales negotiates through the Independent Welsh Pay Review Body and uses a statutory Core Pay Scale labelled C1–C8. Use the [Wales pay-scale guide](/teacher-pay-scale-wales/) rather than England's table." },
 
       { kind: "h2", text: "Main Pay Range 2026/27: England and Northern Ireland" },
       { kind: "p", text: "The main pay range is where nearly every qualified teacher starts. Progression is normally automatic, one point per year based on performance management, so most teachers reach M6 within six years." },
       { kind: "table", caption: "Main Pay Range (M1–M6) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
-        ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "£32,188"],
-        ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£34,037"],
-        ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£36,271"],
-        ["M4", "£40,941", "£42,513", "£45,673", "£47,961", "£38,669"],
-        ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£41,109"],
-        ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£44,342"],
+        ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "—"],
+        ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£32,916"],
+        ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£35,185"],
+        ["M4", "£40,941", "£42,513", "£45,673", "£47,961", "£37,809"],
+        ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£40,700"],
+        ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£43,830"],
       ]},
-      { kind: "p", text: "Scotland uses [SNCT points 0–5](/teacher-pay-scale-scotland/) and Wales uses its own [M2–M6 scale](/teacher-pay-scale-wales/); neither appears in this table. A full-time **M6 teacher salary is £46,940** in the rest of England — the figure most people mean by the top of the \"ordinary\" classroom scale. What that turns into after tax is covered in our take-home pay breakdowns." },
+      { kind: "p", text: "Scotland uses [SNCT points 0–5](/teacher-pay-scale-scotland/) and Wales uses its own [C1–C8 Core Pay Scale](/teacher-pay-scale-wales/); neither appears in this table. NI rates are effective 1 September 2025 and start at M2. A full-time **M6 teacher salary is £46,940** in the rest of England — the figure most people mean by the top of the \"ordinary\" classroom scale. What that turns into after tax is covered in our take-home pay breakdowns." },
 
       { kind: "h2", text: "Upper Pay Range 2026/27" },
       { kind: "p", text: "Teachers who demonstrate sustained high-quality teaching cross the threshold onto the upper pay range. There are only three points, and movement along them is performance-based rather than automatic." },
       { kind: "table", caption: "Upper Pay Range (U1–U3) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
-        ["U1", "£49,134", "£50,625", "£54,047", "£59,650", "£46,589"],
-        ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£48,303"],
-        ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,085"],
+        ["U1", "£49,134", "£50,625", "£54,047", "£59,650", "£47,390"],
+        ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£49,104"],
+        ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,876"],
       ]},
       { kind: "p", text: "Scotland has no upper pay range. The separate [SNCT Chartered Teacher spine](/teacher-pay-scale-scotland/) is protected for existing holders, not open to new entrants. The mechanics of crossing the threshold, and how schools justify refusing applications, are on the [upper pay range page](/upper-pay-range/)." },
 
@@ -120,7 +119,7 @@ export const payScalePages: PageContent[] = [
       { kind: "h2", text: "Common mistakes when reading the pay scale" },
       { kind: "ul", items: [
         "**Comparing gross salaries across regions without tax** — higher London pay is partly clawed back by rent, not tax; income tax is identical across the UK for the same salary.",
-        "**Assuming academies must use these figures** — they are government-accepted advisory points; maintained-school implementation awaits the 2026 Pay Order; academies can diverge, though most don't materially.",
+        "**Assuming academies must use these figures** — the 2026 Pay Order applies to maintained schools; academies can use different scales.",
         "**Reading old blog posts** — pre-September 2026 articles show 2025/26 numbers. Always check the effective date; the difference is 3.5%.",
         "**Ignoring the FTE rule** — part-time pay is quoted pro-rata; job ads sometimes show full-time equivalents.",
         "**Confusing Scotland's structure** — there is no UPS in Scotland and the chartered grade works differently.",
@@ -129,7 +128,7 @@ export const payScalePages: PageContent[] = [
     ],
     faq: [
       { question: "What are the teacher pay scales for 2026/27?", answer: "In England the main pay range runs from £34,069 (M1) to £46,940 (M6) in the rest of England, rising to £41,729–£54,131 in inner London. The upper pay range runs £49,134–£52,835 outside London. All advisory points rose 3.5% from September 2026, except Rest-of-England UQ1, which rose 5%; the 2026 Pay Order is due in October." },
-      { question: "What is an M6 teacher salary?", answer: "A full-time M6 teacher earns £46,940 in the rest of England, £48,479 on the London fringe, £52,241 in outer London and £54,131 in inner London for 2026/27. The top of Scotland's separate Main Grade Scale is point 5 (£54,453); Northern Ireland's top main-scale rate is £44,342." },
+      { question: "What is an M6 teacher salary?", answer: "A full-time M6 teacher earns £46,940 in the rest of England, £48,479 on the London fringe, £52,241 in outer London and £54,131 in inner London for 2026/27. The top of Scotland's separate Main Grade Scale is point 5 (£54,453); Northern Ireland's top main-scale rate is £43,830." },
       { question: "Do academies have to follow the teacher pay scale?", answer: "No. The STPCD ranges are statutory for maintained schools; academies and free schools can set their own pay policies. In practice most academies continue to track the statutory points, but some use them as reference points rather than fixed steps." },
       { question: "How often do teachers move up the pay scale?", answer: "Qualified teachers normally progress one main-range point per year for six years (M1 to M6), subject to passing appraisal. Movement onto and within the upper pay range is discretionary and performance-based, so many teachers stay longer on a single upper point." },
       { question: "Is the teacher pay scale the same in Scotland?", answer: "No. Scotland negotiates through the Scottish Negotiating Committee for Teachers. Its Main Grade Scale runs £36,159 to £54,453 across points 0–5 from 1 August 2026. There is no Upper Pay Range; the separate Chartered Teacher spine is protected for existing holders." },
@@ -181,7 +180,7 @@ export const payScalePages: PageContent[] = [
       "The rest-of-England main range now runs £34,069 (M1) to £46,940 (M6).",
       "Inner London tops out at £64,684 for U3 classroom teachers — £11,848 above the same point in the rest of England.",
       "The cash value of 3.5% grows with seniority: about £1,152 at M1 but £1,804 at U3 in the rest of England.",
-      "Wales publishes a separate 2026/27 advisory scale; Scotland and Northern Ireland run separate settlements.",
+      "Wales uses a statutory 2026/27 Core Pay Scale; Scotland and Northern Ireland run separate settlements.",
     ],
     blocks: [
       { kind: "h2", text: "What the 2026/27 award actually is" },
@@ -190,7 +189,7 @@ export const payScalePages: PageContent[] = [
       { kind: "callout", tone: "info", title: "The award date matters more than the announcement date", text: "Your entitlement runs from 1 September 2026 regardless of when your school implements it. Maintained schools must apply it from September; academies follow their own pay policies, though nearly all mirror the STPCD." },
 
       { kind: "h2", text: "Every confirmed main pay range point for 2026/27" },
-      { kind: "table", caption: "Main Pay Range 2026/27 — England and Wales", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London"], rows: [
+      { kind: "table", caption: "Main Pay Range 2026/27 — England", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London"], rows: [
         ["M1", "£34,069", "£35,602", "£39,196", "£41,729"],
         ["M2", "£36,042", "£37,647", "£41,246", "£43,713"],
         ["M3", "£38,400", "£39,979", "£43,403", "£45,787"],
@@ -221,7 +220,7 @@ export const payScalePages: PageContent[] = [
 
       { kind: "h2", text: "When does the 2026/27 pay rise hit your payslip?" },
       { kind: "ol", items: [
-        "**1 September 2026** — the intended implementation date in the government-accepted advisory award.",
+        "**1 September 2026** — the date England’s 2026 pay provisions take effect.",
         "**September or October payslip** — most local authority payroll cycles apply the new rates immediately; some lag one month and backdate automatically.",
         "**Backdating** — if implementation slips, you are owed the difference from September; it does not disappear.",
         "**Part-time staff** — the uplift applies to the scale point first, then your FTE fraction; the percentage gain is identical.",
@@ -230,11 +229,11 @@ export const payScalePages: PageContent[] = [
 
       { kind: "h2", text: "Scotland, Wales and NI: different settlements" },
       { kind: "ul", items: [
-        "**Wales** negotiates through the IWPRB and publishes separate advisory points; see the [Wales table](/teacher-pay-scale-wales/).",
+        "**Wales** negotiates through the IWPRB and uses the statutory Core Pay Scale C1–C8; see the [Wales table](/teacher-pay-scale-wales/).",
         "**Scotland** runs the SNCT negotiating machinery with its own spine: the main scale runs £36,159 to £54,453 across points 0–5 from 1 August 2026.",
-        "**Northern Ireland** remains lowest: £32,188 at the bottom of the main range rising to £44,342 at the top, with an upper range of £46,589 to £50,085.",
+        "**Northern Ireland** remains lowest: £32,916 at the bottom of the main range rising to £43,830 at the top, with an upper range of £47,390 to £50,876.",
       ]},
-      { kind: "p", text: "Because the devolved settlements are negotiated separately, the 3.5% headline is not guaranteed to match outside England and Wales. We keep dedicated pages for [Scotland](/teacher-pay-scale-scotland/) and [Northern Ireland](/ni-teacher-pay-scale/) so you can track each settlement separately." },
+      { kind: "p", text: "Because the devolved settlements are negotiated separately, England’s 3.5% headline does not set rates elsewhere. We keep dedicated pages for [Scotland](/teacher-pay-scale-scotland/) and [Northern Ireland](/ni-teacher-pay-scale/) so you can track each settlement separately." },
 
       { kind: "h2", text: "Common mistakes with the 26/27 figures" },
       { kind: "ul", items: [
@@ -250,9 +249,10 @@ export const payScalePages: PageContent[] = [
         ["Inner London", "£41,729", "≈£1,411"],
         ["Outer London", "£39,196", "≈£1,325"],
         ["London Fringe", "£35,602", "≈£1,204"],
-        ["Rest of England & Wales", "£34,069", "≈£1,152"],
+        ["Rest of England", "£34,069", "≈£1,152"],
+        ["Wales (C1)", "£34,912", "separate settlement"],
         ["Scotland (probationer)", "£36,159", "separate settlement"],
-        ["N. Ireland", "£32,188", "separate settlement"],
+        ["N. Ireland", "£32,916", "separate settlement"],
       ]},
       { kind: "callout", tone: "info", title: "Percentages preserve relativities by design", text: "Because everyone moves together, no region gains ground on another from the award itself. Regional gaps only shift when negotiating bodies settle different percentages — which is why devolved years matter." },
       { kind: "h2", text: "What the award does to your pension and protections" },
@@ -305,24 +305,24 @@ export const payScalePages: PageContent[] = [
       "The 2026/27 main pay range runs £34,069 (M1) to £46,940 (M6) in the rest of England.",
       "Each annual step is worth roughly £2,000 to £3,400 — far more than the annual cost-of-living award.",
       "Progression is normally automatic subject to appraisal, but schools have been able to withhold it since 2013.",
-      "An M6 teacher earns £54,131 in inner London versus £44,342 in Northern Ireland — nearly £10,000 apart.",
+      "An M6 teacher earns £54,131 in inner London versus £43,830 in Northern Ireland — £10,301 apart.",
       "Part-time teachers still progress a point each year; pay is the point multiplied by their FTE fraction.",
     ],
     blocks: [
       { kind: "h2", text: "What the main pay range is (and who sits on it)" },
-      { kind: "p", text: "The main pay range — six points labelled M1 to M6 — is the statutory salary structure for qualified classroom teachers who have not yet crossed the threshold onto the upper range. It replaced the old single spine in 2014 and applies across maintained schools in England and Wales. If you hold QTS and are not in a leadership or lead practitioner post, this is almost certainly your range." },
+      { kind: "p", text: "The main pay range — six points labelled M1 to M6 — is the statutory salary structure for qualified classroom teachers who have not yet crossed the threshold onto the upper range. It replaced the old single spine in 2014 and applies across maintained schools in England. If you hold QTS and are not in a leadership or lead practitioner post, this is almost certainly your range." },
       { kind: "p", text: "The [full UK pay scale](/teacher-pay-scale/) stacks five ranges side by side; the MPR is the entry ladder. Unqualified staff sit separately on the unqualified range." },
 
       { kind: "h2", text: "The 2026/27 main pay range by region" },
-      { kind: "table", caption: "Main Pay Range 2026/27 — every region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "Wales", "N. Ireland"], rows: [
-        ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "£34,069", "£32,188"],
-        ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£36,042", "£34,037"],
-        ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£38,400", "£36,271"],
-        ["M4", "£40,941", "£42,513", "£45,673", "£47,961", "£40,941", "£38,669"],
-        ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£43,529", "£41,109"],
-        ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£46,940", "£44,342"],
+      { kind: "table", caption: "Main Pay Range 2026/27 — every region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
+        ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "—"],
+        ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£32,916"],
+        ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£35,185"],
+        ["M4", "£40,941", "£42,513", "£45,673", "£47,961", "£37,809"],
+        ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£40,700"],
+        ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£43,830"],
       ]},
-      { kind: "p", text: "Scotland negotiates separately through the SNCT; its separate Main Grade Scale runs £36,159 to £54,453 across points 0–5. Wales also publishes a separate advisory scale; see the [Wales pay table](/teacher-pay-scale-wales/)." },
+      { kind: "p", text: "Scotland negotiates separately through the SNCT; its separate Main Grade Scale runs £36,159 to £54,453 across points 0–5. Wales uses the statutory Core Pay Scale C1–C8; see the [Wales pay table](/teacher-pay-scale-wales/)." },
 
       { kind: "h2", text: "What each step from M1 to M6 is worth" },
       { kind: "p", text: "This is where the main range quietly outperforms most careers' early earnings. Annual progression steps are worth two to three times the typical cost-of-living award:" },
@@ -341,8 +341,8 @@ export const payScalePages: PageContent[] = [
         "**Inner London:** £54,131",
         "**Outer London:** £52,241",
         "**London fringe:** £48,479",
-        "**Rest of England and Wales:** £46,940",
-        "**Northern Ireland:** £44,342",
+        "**Rest of England:** £46,940",
+        "**Northern Ireland:** £43,830",
       ]},
       { kind: "p", text: "M6 is also the launchpad: from here you apply to cross the threshold onto the [upper pay range](/upper-pay-range/), add a TLR worth up to £17,819, or move into the [leadership group](/leadership-pay-scale/)." },
 
@@ -449,11 +449,11 @@ export const payScalePages: PageContent[] = [
 
       { kind: "h2", text: "Upper pay range 2026/27 points by region" },
       { kind: "table", caption: "Upper Pay Range 2026/27 — England and Northern Ireland", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
-        ["U1", "£49,134", "£50,625", "£54,047", "£59,650", "£46,589"],
-        ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£48,303"],
-        ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,085"],
+        ["U1", "£49,134", "£50,625", "£54,047", "£59,650", "£47,390"],
+        ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£49,104"],
+        ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,876"],
       ]},
-      { kind: "p", text: "Wales currently matches the England figures. Scotland has no Upper Pay Range. Existing holders on the closed SNCT Chartered Teacher spine have protected pay." },
+      { kind: "p", text: "Wales uses a single Core Pay Scale C1–C8, not a separate Upper Pay Range. Scotland has no Upper Pay Range. Existing holders on the closed SNCT Chartered Teacher spine have protected pay." },
 
       { kind: "h2", text: "Crossing the threshold: M6 to U1" },
       { kind: "p", text: "Application happens through your school's threshold round, normally after your sixth year. The statutory bar is **sustained high-quality teaching** judged against your school's published criteria — typically two successful appraisal cycles plus evidence across teaching quality, outcomes and professional development." },
@@ -472,7 +472,7 @@ export const payScalePages: PageContent[] = [
         "**Outer London:** £58,120",
         "**London fringe:** £54,328",
         "**Rest of England:** £52,835",
-        "**Northern Ireland:** £50,085",
+        "**Northern Ireland:** £50,876",
       ]},
       { kind: "p", text: "Add a TLR 1 (£10,531–£17,819) or SEN allowance (£2,885–£5,690) and total pay can pass £70,000 while remaining a classroom role. The [leadership group](/leadership-pay-scale/) starts only slightly above U3, so many senior teachers out-earn junior leaders without leaving the classroom." },
 
@@ -515,10 +515,11 @@ export const payScalePages: PageContent[] = [
       { kind: "p", text: "Each year on U3 builds £52,835 ÷ 57 ≈ £927 of annual pension in the rest of England (derived under the 1/57th rule), against £823 at M6. Over a decade the difference compounds into thousands of pounds of guaranteed lifetime income — a reason upper-range progression disputes deserve the same seriousness as salary itself. The [pension calculator](/teacher-pension-calculator/) projects these effects directly." },
       { kind: "h2", text: "Upper-range style pay across the four nations" },
       { kind: "table", caption: "Experienced classroom ceilings compared, 2026/27", head: ["Nation", "Mechanism", "Ceiling"], rows: [
-        ["England & Wales", "Upper Pay Range", "£52,835 (U3)"],
+        ["Rest of England", "Upper Pay Range", "£52,835 (U3)"],
+        ["Wales", "Core Pay Scale", "£53,760 (C8)"],
         ["Inner London", "Upper Pay Range", "£64,684 (U3)"],
         ["Scotland", "Chartered Teacher (protected spine)", "£56,142–£66,759"],
-        ["Northern Ireland", "Upper range", "£50,085"],
+        ["Northern Ireland", "Upper range", "£50,876"],
       ]},
 
       { kind: "h2", text: "Appealing a threshold refusal, step by step" },
@@ -580,7 +581,7 @@ export const payScalePages: PageContent[] = [
     keyTakeaways: [
       "The 2026/27 unqualified range runs £23,732 (UQ1) to £36,494 (UQ6) in the rest of England.",
       "UQ6 (£36,494) pays more than M1 (£34,069) — experience without QTS can beat a newly qualified start.",
-      "Inner London runs £29,336 to £42,429; Northern Ireland trails at £22,478 to £34,565.",
+      "Inner London runs £29,336 to £42,429; Wales uses its own £23,820–£37,669 range.",
       "The range covers instructors, some trainees on employment-based routes and cover supervisors teaching whole classes.",
       "Six points allow meaningful progression, but schools decide placement and movement individually.",
     ],
@@ -596,13 +597,13 @@ export const payScalePages: PageContent[] = [
       { kind: "p", text: "Support staff roles that do not involve planning and delivering whole lessons are usually paid on local government scales instead — often lower. The [full UK pay scale](/teacher-pay-scale/) puts this range in context beside the main and upper ranges." },
 
       { kind: "h2", text: "Unqualified teacher pay scale 2026/27 by region" },
-      { kind: "table", caption: "Unqualified Teacher Range 2026/27 — every region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "Wales", "N. Ireland"], rows: [
-        ["UQ1", "£23,732", "£24,909", "£27,727", "£29,336", "£23,732", "£22,478"],
-        ["UQ2", "£26,075", "£27,589", "£30,412", "£32,018", "£26,075", "£24,698"],
-        ["UQ3", "£28,758", "£30,272", "£33,094", "£34,702", "£28,758", "£27,239"],
-        ["UQ4", "£31,124", "£32,636", "£35,465", "£37,068", "£31,124", "£29,480"],
-        ["UQ5", "£33,811", "£35,321", "£38,146", "£39,747", "£33,811", "£32,023"],
-        ["UQ6", "£36,494", "£38,004", "£40,831", "£42,429", "£36,494", "£34,565"],
+      { kind: "table", caption: "Unqualified Teacher Range 2026/27 — every region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London"], rows: [
+        ["UQ1", "£23,732", "£24,909", "£27,727", "£29,336"],
+        ["UQ2", "£26,075", "£27,589", "£30,412", "£32,018"],
+        ["UQ3", "£28,758", "£30,272", "£33,094", "£34,702"],
+        ["UQ4", "£31,124", "£32,636", "£35,465", "£37,068"],
+        ["UQ5", "£33,811", "£35,321", "£38,146", "£39,747"],
+        ["UQ6", "£36,494", "£38,004", "£40,831", "£42,429"],
       ]},
       { kind: "p", text: "Scotland has no separate unqualified range in the same form; provisional registrants are paid on the main Scottish scale. The figures above answer the standard \"what is the salary of an unqualified teacher\" question for each part of the UK." },
 
@@ -647,7 +648,7 @@ export const payScalePages: PageContent[] = [
       { kind: "h2", text: "Building the case for placement above UQ1" },
       { kind: "p", text: "Schools weigh industry expertise, prior teaching experience and qualifications when placing unqualified staff. Come prepared: a portfolio of relevant delivery experience, references evidencing work with young people, and any partial teacher-training credits. The difference between UQ2 (£26,075) and UQ4 (£31,124) is nearly £5,000 — worth an hour of preparation at interview stage. Once placed, keep appraisal evidence flowing exactly as qualified colleagues do, because progression reviews follow parallel processes. And if you intend to train formally, ask about employment-based routes early: some schools fund QTS pathways for instructors they already value, converting your position onto the [main pay range](/main-pay-range/) at protected parity." },
       { kind: "h2", text: "Where unqualified pay sits across the four nations" },
-      { kind: "p", text: "England and Wales share the figures above. Northern Ireland runs its lower equivalent from £22,478 to £34,565, while Scotland handles non-provisionally-registered staff through its own arrangements rather than a mirrored six-point range. The [regional pay map](/teacher-pay-map/) ranks every nation side by side." },
+      { kind: "p", text: "Wales uses separate statutory rates. Northern Ireland’s grant-aided schools cannot engage unqualified teachers. Scotland has separate arrangements. The [regional pay map](/teacher-pay-map/) ranks every nation side by side." },
 
       { kind: "h2", text: "Payroll errors unqualified staff should hunt for" },
       { kind: "ul", items: [
@@ -667,7 +668,7 @@ export const payScalePages: PageContent[] = [
       { question: "What is the salary of an unqualified teacher in 2026/27?", answer: "Between £23,732 (UQ1) and £36,494 (UQ6) in the rest of England, £27,727–£40,831 in outer London and £29,336–£42,429 in inner London. Where you start within the six points depends on the school's assessment of your experience." },
       { question: "Can an unqualified teacher earn more than a qualified one?", answer: "At the start of careers, yes: UQ6 pays £36,494 against £34,069 for a first-year qualified teacher in the rest of England. But the qualified ceiling is far higher — upper range teachers reach £52,835 and beyond." },
       { question: "Do unqualified teachers get annual pay rises?", answer: "Not automatically in the way qualified teachers do. Schools set initial placement and then review progression annually under their pay policy. Movement up the six points depends on appraisal rather than simple length of service." },
-      { question: "Is the unqualified teacher pay scale different in Wales?", answer: "Yes. Wales's 2026/27 advisory unqualified range is £23,820 to £37,669. Scotland uses its own structure and Northern Ireland's equivalent range is lower, at £22,478 to £34,565." },
+      { question: "Is the unqualified teacher pay scale different in Wales?", answer: "Yes. Wales's statutory 2026/27 unqualified range is £23,820 to £37,669. Northern Ireland’s grant-aided schools cannot engage unqualified teachers." },
       { question: "Are unqualified teachers in the Teachers' Pension Scheme?", answer: "When employed as teachers on the unqualified range, yes — membership applies just as for qualified staff. Cover supervisors or teaching assistants paid on support-staff scales are instead usually enrolled in the Local Government Pension Scheme." },
       { question: "What happens to my pay when I gain QTS?", answer: "Your school must transfer you to the main pay range at a point at least equal to your previous salary. An UQ6 teacher therefore normally lands on M2 or M3 rather than absorbing a cut down to M1." },
       { question: "How much does an unqualified teacher earn in inner London?", answer: "Between £29,336 (UQ1) and £42,429 (UQ6) for 2026/27. Outer London runs £27,727 to £40,831, and the fringe £24,909 to £38,004 — always check which band the school's postcode falls into." },
@@ -1047,7 +1048,7 @@ export const payScalePages: PageContent[] = [
       { kind: "p", text: "The same three narratives recur in fringe mailbag correspondence. First, the stalled U2 teacher whose outer-London neighbour crossed to U3 two years earlier purely through school discretion differences — portability solved it via a well-timed application across the boundary. Second, the Dartford instructor who assumed fringe rates applied county-wide, accepted an underplacement, and recovered years of arrears once district rules were cited in writing. Third, the returning returner — career break, then re-entry — who feared losing threshold status and had preserved it all along without realising. Each resolves through documentation and statute, not negotiation luck. The pattern behind all three: fringe teachers underestimate how portable and protected their positions are, and overestimate how much local discretion can erode them. Read your policy, keep your papers, and the band does exactly what it says." },
     ],
     faq: [
-      { question: "What is the London fringe teacher pay scale for 2026/27?", answer: "The main range runs £35,602 (M1) to £48,479 (M6), the upper range £50,625 to £54,328, and unqualified points £24,909 to £38,004. The figures reflect the government-accepted 3.5% September 2026 advisory award; Rest-of-England UQ1 rises by 5%, and the Pay Order is due in October." },
+      { question: "What is the London fringe teacher pay scale for 2026/27?", answer: "The main range runs £35,602 (M1) to £48,479 (M6), the upper range £50,625 to £54,328, and unqualified points £24,909 to £38,004. The figures reflect the government-accepted 3.5% September 2026 advisory award; Rest-of-England UQ1 rises by 5%, and the Order came into force on 6 November 2026." },
       { question: "Where does the London fringe pay band apply?", answer: "To listed commuting-belt districts outside inner and outer London — including much of Essex and Hertfordshire, Dartford and Gravesham in Kent, Slough, Spelthorne, Crawley and other named districts in the STPCD. District boundaries, not postcodes or the M25, decide inclusion." },
       { question: "How much is the fringe premium?", answer: "About £1,500 a year across the main range — £1,534 at M1 rising to £1,539 at M6 over rest-of-England rates. Outer London pays roughly £3,600 more than the fringe at the bottom of the range." },
       { question: "Is Dartford in the London fringe for teacher pay?", answer: "Yes. Dartford and Gravesham are the two Kent districts in the fringe band, which is why searches about Gravesend's status appear so often. Neighbouring Kent districts remain on the national rates." },
@@ -1218,7 +1219,7 @@ export const payScalePages: PageContent[] = [
     title: "Teacher Pay Scale Wales 2026/27: Full Tables",
     metaTitle: "Teacher Pay Scale Wales 2026/27: All Salary Points",
     metaDescription:
-      "The Welsh teacher pay scale for 2026/27: M2–M6, U1–U3, unqualified, lead-practitioner and leadership points, with the current IWPRB advisory figures.",
+      "The statutory Welsh teacher pay scale for 2026/27: Core Pay Scale C1–C8 plus unqualified, lead practitioner and leadership ranges.",
     primaryKeyword: "teacher pay scale wales",
     secondaryKeywords: [
       "wales teacher pay scale", "welsh teacher salary", "unqualified teacher salary wales",
@@ -1228,120 +1229,37 @@ export const payScalePages: PageContent[] = [
     calculator: "pay-scale",
     calculatorPreset: { region: "wales" },
     intro:
-      "Welsh teachers follow a separate IWPRB-negotiated advisory scale for 2026/27. The main range runs from £34,912 at M2 to £48,226 at M6, with distinct upper, unqualified, lead-practitioner and leadership values. This page gives the published Welsh figures and explains what differs from England.",
+      "Teachers in Welsh maintained schools use one statutory Core Pay Scale, from £34,912 at C1 to £53,760 at C8. From 1 September 2026, C1–C8 replace the old main and upper pay ranges.",
     keyTakeaways: [
-      "Welsh main range 2026/27 runs from £34,912 (M2) to £48,226 (M6).",
-      "Upper range runs from £49,995 to £53,760.",
-      "Wales negotiates through the Independent Welsh Pay Review Body (IWPRB), not England's STRB.",
-      "No London bands exist in Wales — one national scale covers the whole country.",
-      "Leadership endpoints run from £54,524 (L1) to £151,434 (L43); lead-practitioner point 18 is £83,295.",
+      "The eight Core Pay Scale points run from £34,912 to £53,760.",
+      "The 2026 Welsh Order took effect on 20 November, with the pay rules applying retrospectively from 1 September 2026.",
+      "Moving from C5 to C6 is not an England-style threshold application. Pay progression follows section 17 of the Welsh document.",
+      "Wales has separate unqualified, lead practitioner and leadership ranges.",
     ],
     blocks: [
-      { kind: "h2", text: "How Welsh teacher pay is decided" },
-      { kind: "p", text: "Wales sets its own framework through the **Independent Welsh Pay Review Body**, which recommends annual awards to the Welsh Government. For 2026/27, the Welsh Government implemented a 3.5% uplift. The published values are advisory pending the statutory document, so check your employer's pay policy as well as the current Wales table." },
-      { kind: "p", text: "For context on how the wider award cycle works across Britain, our [pay rise guide](/teacher-pay-rise/) tracks each year's settlement." },
-
-      { kind: "h2", text: "Main pay range in Wales 2026/27" },
-      { kind: "table", caption: "Main Pay Range — Wales 2026/27 advisory points", head: ["Point", "Salary"], rows: [
-        ["M2 (minimum)", "£34,912"],
-        ["M3", "£37,717"],
-        ["M4", "£40,623"],
-        ["M5", "£43,821"],
-        ["M6 (maximum)", "£48,226"],
+      { kind: "h2", text: "Wales Core Pay Scale 2026/27" },
+      { kind: "table", caption: "Wales Core Pay Scale effective 1 September 2026", head: ["Point", "Full-time annual gross", "Previous point label"], rows:
+        pointsForScale("main", "wales").map((point, i) => [point.label, gbp(point.salary), i < 5 ? `M${i + 2}` : `U${i - 4}`]),
+      },
+      { kind: "p", text: "Section 13.2 of the School Teachers’ Pay and Conditions (Wales) Document lists the Core Pay Scale. Section 17 sets out assimilation and pay progression. If your payslip still shows an old label, ask your employer to confirm your current point." },
+      { kind: "h2", text: "Separate Welsh pay ranges and allowances" },
+      { kind: "table", caption: "Other Welsh salary ranges for 2026/27", head: ["Range", "Minimum", "Maximum"], rows: [
+        ["Unqualified teachers", "£23,820", "£37,669"],
+        ["Lead practitioners", "£54,792", "£83,295"],
+        ["Leadership group", "£54,524", "£151,434"],
       ]},
-      { kind: "p", text: "The Welsh qualified-teacher table begins at M2. Compare the published Welsh point named in your contract rather than assuming England's M1–M6 labels or values apply." },
-
-      { kind: "h2", text: "Upper, unqualified and leadership ranges" },
-      { kind: "table", caption: "All Welsh ranges 2026/27 advisory points", head: ["Range", "Minimum", "Maximum"], rows: [
-        ["Unqualified (UQ1–UQ6)", "£23,820", "£37,669"],
-        ["Main (M2–M6)", "£34,912", "£48,226"],
-        ["Upper (U1–U3)", "£49,995", "£53,760"],
-        ["Lead Practitioner (LP1–LP18)", "£54,792", "£83,295"],
-        ["Leadership Group (L1–L43)", "£54,524", "£151,434"],
-      ]},
-      { kind: "p", text: "Progression from M6 to U1 is £1,769. Welsh appraisal and threshold processes are set under Welsh arrangements, so use your employer's policy for an individual decision." },
-
-      { kind: "h2", text: "What genuinely differs in Wales" },
-      { kind: "ul", items: [
-        "**Negotiating machinery** — the IWPRB can recommend different awards and point structures from England's STRB process.",
-        "**Appraisal and standards** — Wales runs its own professional standards and induction arrangements, which feed pay decisions.",
-        "**No regional banding** — no London-style zones; Anglesey and Monmouthshire pay identically.",
-        "**Curriculum-driven roles** — new curriculum implementation has shifted some TLR usage patterns in Welsh schools.",
-      ]},
-      { kind: "callout", tone: "info", title: "Watch future IWPRB rounds", text: "Because recommendations are made separately, a future year could see Wales diverge. When that happens, this page updates independently of the English tables." },
-
-      { kind: "h2", text: "Cost-of-living reality check" },
-      { kind: "p", text: "Pay and living costs both need a Wales-specific comparison. Welsh point values differ from England's, and housing, transport and household circumstances vary sharply by location. Compare your actual Welsh point with local costs rather than assume a rest-of-England equivalent." },
-
-      { kind: "h2", text: "Common mistakes about the Welsh pay scale" },
-      { kind: "ul", items: [
-        "**Assuming Wales follows whatever England does automatically** — Wales has a separate body, separate point structure and separate decision.",
-        "**Applying London banding logic** — none exists in Wales; national rates apply everywhere in the country.",
-        "**Mixing up Scottish comparisons** — Scotland uses separate SNCT pay points and has no Upper Pay Range.",
-        "**Reading English-only union pages** — several unions publish separate Welsh tables; check the document's scope before quoting figures.",
-      ]},
-
-      { kind: "h2", text: "Practitioner and leadership pay in Wales" },
-      { kind: "table", caption: "Beyond-the-classroom ranges, Wales 2026/27 advisory points", head: ["Range", "Minimum", "Maximum"], rows: [
-        ["Lead Practitioner (LP1–LP18)", "£54,792", "£83,295"],
-        ["Leadership Group (L1–L43)", "£54,524", "£151,434"],
-        ["TLR 1", "£10,717", "£18,132"],
-        ["ALN allowance", "£2,938", "£5,791"],
-      ]},
-      { kind: "p", text: "These are Welsh advisory figures, not England's values. The [leadership pay guide](/leadership-pay-scale/) lets you select Wales to view the published Welsh L-spine." },
-      { kind: "h2", text: "Cardiff, Swansea and rural Wales: same pay, different lives" },
-      { kind: "p", text: "One national scale means geographic arbitrage within Wales runs purely through living costs. Cardiff rents approach English regional-city levels, eroding the advantage locally; Swansea and the valleys restore it; Powys and Gwynedd flip the calculus again with cheap housing but real transport costs and thinner school choice. Teachers prioritising property typically find mid and north Wales stretch an M4 salary furthest, while those needing dual-career households gravitate to the Cardiff-Newport corridor despite the squeeze. Neither pattern changes your payslip — both change what it buys." },
-      { kind: "h2", text: "Induction and professional standards: the Welsh differences that touch pay" },
-      { kind: "p", text: "Wales runs its own induction arrangements and professional standards framework, and its curriculum reform has shifted how schools deploy TLR payments for curriculum leadership. None of this alters statutory points, but it shapes the advisory landscape: Welsh union branches publish Wales-specific guidance, appraisal documentation differs, and pay-policy disputes resolve through Welsh frameworks. If you trained in England and are moving west, expect familiar numbers wrapped in unfamiliar paperwork — budget an afternoon for the administrative transition and lean on your new school's business manager, who will have processed exactly this migration before." },
-
-      { kind: "h2", text: "How Welsh pay rounds actually unfold" },
-      { kind: "p", text: "The annual rhythm runs: IWPRB evidence gathering through autumn and winter, recommendations to ministers in spring, then Welsh Government response and implementation. Teachers tracking negotiations should follow Welsh Government and Wales-specific union pages directly rather than infer figures from England." },
-      { kind: "h2", text: "Welsh-medium and rural dimensions" },
-      { kind: "p", text: "Welsh-medium schools face persistent recruitment competition, and some employers respond with market-facing supplements within their discretion — though nothing national mirrors London banding. Rural geography cuts differently: Powys and Gwynedd posts pair cheap housing with genuine isolation costs, long drives and thinner specialist provision. Neither dynamic changes statutory points; both change effective compensation. Candidates weighing a move west should price fuel and childcare as seriously as rent, then compare the result against English alternatives in the [regional map](/teacher-pay-map/)." },
-      { kind: "h2", text: "Paperwork when moving from England to Wales" },
-      { kind: "ol", items: [
-        "**Transfer scale history** — obtain a service record confirming points reached; Welsh schools honour equivalent placement.",
-        "**Check pension continuity** — the Teachers' Pension Scheme covers Wales, so membership continues uninterrupted, unlike Scottish moves.",
-        "**Re-read induction obligations** if newly qualified — Welsh induction differs structurally from English ECT arrangements.",
-        "**Update union branch** — Welsh-specific advice materials replace English equivalents, including separate pay-policy guidance.",
-      ]},
-      { kind: "p", text: "A move from England to Wales keeps Teachers' Pension Scheme membership, but it does not preserve identical pay points or labels. Check the Welsh table and the receiving school's policy. Our [Scotland guide](/teacher-pay-scale-scotland/) explains the separate Scottish framework." },
-
-      { kind: "h2", text: "Reading Welsh payslips against English habits" },
-      { kind: "p", text: "Transplanted English teachers should check the Welsh point named in their contract, pensionable-pay lines that include any applicable TLR or ALN allowance, and contribution tiers using annualised actual pensionable earnings for each eligible employment. Payroll providers may label the scale differently, but a persistent mismatch should be raised through the school's payroll route with your contract letter and the current Wales table." },
-
-      { kind: "h2", text: "Welsh pay myths, retired efficiently" },
-      { kind: "ul", items: [
-        "**'Wales follows England automatically'** — it does not. Use the current IWPRB advisory table and Welsh Government implementation updates.",
-        "**'Welsh teachers earn the same as England'** — the 2026/27 point values and labels differ, so compare the named point rather than an endpoint.",
-        "**'There must be a Cardiff weighting'** — there is none; one scale serves Brecon and Bangor identically.",
-        "**'Union tables differ between nations'** — they may reflect different statutory documents, point labels and allowance ranges, so use the table for the relevant jurisdiction."
-      ]},
-
-      { kind: "h2", text: "Wales quick answers" },
-      { kind: "ul", items: [
-        "**Same scale as England — really?** No. Wales has separately published 2026/27 advisory values and a main range labelled M2–M6.",
-        "**Do Welsh schools pay recruitment supplements?** Some do within their discretion, especially for Welsh-medium and shortage-subject posts.",
-        "**What breaks if I move mid-year?** Nothing structural; scale history transfers and pension continuity is automatic under the shared scheme.",
-        "**Where do updates land first?** The Welsh Government pay pages, ahead of union restatements — check there each spring.",
-      ]},
-      { kind: "callout", tone: "tip", title: "Use the jurisdiction-specific table", text: "Teachers moving between England and Wales should check the named point, current advisory status and receiving employer's pay policy. Verify each jurisdiction separately every year." },
+      { kind: "p", text: "Check the Welsh document for your allowance and applicable conditions. It publishes separate teaching and learning responsibility (TLR) and additional learning needs (ALN) allowances." },
+      { kind: "p", text: "The calculator shows the full-time annual salary for each point. For part-time pay, enter your contracted FTE percentage to estimate gross pay before deductions and any eligible allowances." },
     ],
     faq: [
-      { question: "What is the teacher pay scale in Wales for 2026/27?", answer: "The published advisory main range is £34,912 at M2 to £48,226 at M6; the upper range is £49,995 to £53,760. Unqualified teachers earn £23,820 to £37,669." },
-      { question: "Is Welsh teacher pay the same as England?", answer: "No. Wales has its own IWPRB-negotiated advisory scale. For 2026/27, its values and main-range labels differ from England's, so use the Wales-specific table." },
-      { question: "Who decides teacher pay rises in Wales?", answer: "The Independent Welsh Pay Review Body recommends awards to the Welsh Government, which decides the final settlement. This is separate from England's STRB process even though recent outcomes have matched." },
-      { question: "Do Welsh schools pay London weighting?", answer: "No. Wales has a single national scale with no regional banding, so a teacher in Cardiff earns the same as one in Caernarfon at the same point." },
-      { question: "What does an experienced teacher earn in Wales?", answer: "U3 is £53,760. Lead-practitioner point 18 is £83,295, and the Welsh leadership spine reaches £151,434 at L43." },
-      { question: "How does Welsh teacher pay compare with Scotland?", answer: "Wales's advisory main range is £34,912–£48,226 across M2–M6, while Scotland uses a separate SNCT framework. Compare the relevant published scale rather than treating the points as equivalent." },
-      { question: "Do unqualified teachers in Wales use the same range?", answer: "No. Wales's published advisory unqualified range is £23,820 (UQ1) to £37,669 (UQ6), with placement and progression governed by school pay policies." },
-      { question: "Are TLR payments different in Wales?", answer: "Yes. The Welsh advisory ranges are TLR 1 £10,717–£18,132, TLR 2 £3,716–£9,071, TLR 3 £739–£3,664 and ALN allowance £2,938–£5,791." },
+      { question: "What is the teacher pay scale in Wales for 2026/27?", answer: "The statutory Core Pay Scale covers eight points from £34,912 at C1 to £53,760 at C8 for Welsh maintained schools." },
+      { question: "Does Wales still have a separate Upper Pay Range?", answer: "No. From 1 September 2026 the old upper points U1–U3 correspond to C6–C8 on the unified Core Pay Scale. Progression follows the Welsh document, not England’s upper-range process." },
     ],
     sources: [
-      teacherPaySources.nasuwtWales,
-      teacherPaySources.snct,
+      { label: "Welsh Government: statutory 2026/27 pay and conditions document", url: "https://www.gov.wales/school-teachers-pay-and-conditions-wales-document-2026" },
+      { label: "Welsh Order 2026: commencement and application", url: "https://www.legislation.gov.uk/wsi/2026/129/body/made?view=plain" },
     ],
-    updated: PAY_AWARD_REVIEWED,
+    updated: "2026-12-08",
   },
  // ─────────────────────────────────────────────────────────────────────────
   {
@@ -1411,7 +1329,7 @@ export const payScalePages: PageContent[] = [
     title: "NI Teacher Pay Scale 2026/27: Northern Ireland Rates",
     metaTitle: "NI Teacher Pay Scale 2026/27: All Salary Points",
     metaDescription:
-      "Northern Ireland teacher pay for 2026/27: every main and upper range point, how the Department of Education settlement works and honest NI comparisons.",
+      "Northern Ireland teacher pay: the latest published Main, Upper and leadership rates under DE Circular 2026/07.",
     primaryKeyword: "teacher pay scale ni",
     secondaryKeywords: [
       "ni teacher pay scale", "northern ireland teacher salary", "teacher salary northern ireland",
@@ -1420,108 +1338,38 @@ export const payScalePages: PageContent[] = [
     calculator: "pay-scale",
     calculatorPreset: { region: "northern-ireland" },
     intro:
-      "Northern Ireland pays teachers on its own scale — the lowest headline rates in the UK, running £32,188 to £44,342 on the main range for 2026/27. But lower gross pay meets a lower cost of living, and the structure will feel familiar to anyone who knows England's system. This page lists every point and explains how the NI settlement actually works.",
+      "The latest published Northern Ireland Department of Education rates for grant-aided schools run from £32,916 at M2 to £43,830 at M6. These rates come from DE Circular 2026/07 and take effect from 1 September 2025.",
     keyTakeaways: [
-      "NI main range 2026/27 runs £32,188 (point 1) to £44,342 (point 6).",
-      "Upper range: £46,589 to £50,085 — about £2,750 below English equivalents at each end.",
-      "Pay is set by the Department of Education through its own pay negotiating machinery.",
-      "Unqualified teachers earn £22,478 to £34,565.",
-      "The gap to England narrows in percentage terms but never closes: point 6 trails by £2,597.",
+      "The Main Pay Scale has five points: M2–M6. There is no current M1.",
+      "The three Upper Pay Scale points run from £47,390 to £50,876.",
+      "The published leadership spine runs from £51,834 at L1 to £143,422 at L43.",
+      "Grant-aided schools cannot engage unqualified teachers under DE Circular 2023/07.",
     ],
     blocks: [
-      { kind: "h2", text: "How teacher pay is set in Northern Ireland" },
-      { kind: "p", text: "The **Department of Education (DE)** sets teachers' pay and conditions in Northern Ireland, informed by its own pay negotiating body rather than England's STRB or Scotland's SNCT. Awards historically track British settlements closely — the same pressures operate — but timing and percentages are decided independently, and implementation has sometimes lagged due to Stormont's stop-start functioning." },
-      { kind: "p", text: "Employing authorities — the Education Authority for most schools, plus voluntary grammar and maintained sectors — apply the agreed scales." },
-
-      { kind: "h2", text: "NI main pay range 2026/27" },
-      { kind: "table", caption: "NI main range vs rest of England, 2026/27", head: ["Point", "N. Ireland", "Rest of England", "Gap"], rows: [
-        ["1", "£32,188", "£34,069", "−£1,880"],
-        ["2", "£34,037", "£36,042", "−£2,005"],
-        ["3", "£36,271", "£38,400", "−£2,129"],
-        ["4", "£38,669", "£40,941", "−£2,271"],
-        ["5", "£41,109", "£43,529", "−£2,420"],
-        ["6", "£44,342", "£46,940", "−£2,597"],
-      ]},
-      { kind: "p", text: "A newly qualified teacher in Belfast starts almost £1,900 below their Liverpool counterpart, and the absolute gap widens slightly with each step." },
-
-      { kind: "h2", text: "Upper and unqualified ranges" },
-      { kind: "table", caption: "All Northern Ireland ranges 2026/27", head: ["Range", "Minimum", "Maximum"], rows: [
-        ["Unqualified", "£22,478", "£34,565"],
-        ["Main (points 1–6)", "£32,188", "£44,342"],
-        ["Upper", "£46,589", "£50,085"],
-      ]},
-      { kind: "p", text: "Crossing the threshold adds **£2,247** immediately (£44,342 → £46,589) — structurally identical to England's M6-to-U1 move described in our [upper pay range guide](/upper-pay-range/). Leadership arrangements exist separately through principal and vice-principal salary ranges set by school enrolment bands." },
-
-      { kind: "h2", text: "Does the lower pay matter after living costs?" },
-      { kind: "p", text: "Partially offset, not eliminated. Belfast rents run well below English regional cities in many categories, and overall price levels are lower, so real purchasing power narrows the gap substantially — though cross-border comparisons with the Republic add a further dimension for border-county teachers, since southern Irish salaries differ again entirely." },
-      { kind: "callout", tone: "warn", title: "Watch pay-claim backdating", text: "NI settlements have sometimes been implemented later than September. When that happens, the award is normally backdated — check your first post-agreement payslip carefully if you work in NI schools." },
-
-      { kind: "h2", text: "Progression and conditions" },
-      { kind: "p", text: "Structure mirrors England: annual appraisal-linked progression through six main points, threshold application onto three upper points, allowances for responsibility posts. Differences concentrate in process rather than shape — separate union structures (UTU, NASUWT and others active locally), separate pension administration under the NI Teachers' Superannuation Scheme, and different induction arrangements." },
-
-      { kind: "h2", text: "Common mistakes when comparing NI pay" },
-      { kind: "ul", items: [
-        "**Assuming UK-wide figures** — 'UK teacher salary' statistics blend four systems; NI drags the average down visibly.",
-        "**Comparing gross without housing** — Belfast living costs soften much of the gap for owner-occupiers especially.",
-        "**Confusing the Republic of Ireland's system** — entirely separate country, currency, scale and pension scheme.",
-        "**Expecting London banding** — none exists; one scale covers all six counties.",
-      ]},
-
-      { kind: "h2", text: "Leadership pay beyond the classroom spine" },
-      { kind: "p", text: "Northern Ireland structures leadership around principal and vice-principal groups tied to school enrolment bands rather than England's single 43-point leadership spine. Consequences follow: a large Belfast grammar and a small Fermanagh primary sit on deliberately different leadership scales, and cross-community school mergers occasionally trigger re-banding exercises that union reps watch closely. Classroom teachers feel none of this directly — the six main points and three upper points behave exactly like their English counterparts — but aspiring leaders should study the enrolment-band tables before assuming English-style L-point arithmetic transfers. It does not." },
-      { kind: "h2", text: "The cost-of-living offset, honestly stated" },
-      { kind: "p", text: "Lower gross pay buys more in Belfast than the raw numbers suggest: housing costs run well below most British cities, commuting expenses are modest, and childcare compares favourably with English urban rates. What the offset cannot erase is portability arithmetic — an NI-trained teacher moving to Manchester takes an immediate £1,880+ gross jump at M1-equivalent, while the reverse direction stings identically. Households split across that calculation should price five-year plans, not single years. The [UK regional map](/teacher-pay-map/) ranks every option side by side." },
-      { kind: "h2", text: "Pay disputes and union representation in NI" },
-      { kind: "p", text: "Northern Ireland's union landscape includes the Ulster Teachers' Union alongside NASUWT and others, negotiating jointly through NI machinery. Industrial action and pay campaigns have historically mirrored British timing loosely rather than precisely, and settlements sometimes arrive with retroactive effect — making payslip vigilance genuinely valuable here. Keep your own record of circular dates and applied rates for the first month after any announced award; retrospective corrections are routine but rely on someone noticing. Our [pay rise guide](/teacher-pay-rise/) tracks the British settlements that NI rounds typically shadow." },
-
-      { kind: "h2", text: "Every NI range in one table" },
-      { kind: "table", caption: "Complete Northern Ireland ranges, 2026/27", head: ["Range", "Minimum", "Maximum"], rows: [
-        ["Unqualified", "£22,478", "£34,565"],
-        ["Main (points 1–6)", "£32,188", "£44,342"],
-        ["Upper", "£46,589", "£50,085"],
-      ]},
-      { kind: "p", text: "Compact by design: Northern Ireland runs fewer moving parts than Britain's band systems, with no regional variation and leadership handled through enrolment-banded groups described below." },
-      { kind: "h2", text: "Mortgages, references and the NI rate" },
-      { kind: "p", text: "Lower nominal salaries interact with lending in ways worth anticipating. Affordability assessments multiply income multiples, so NI teachers borrow against smaller headline figures even where repayment capacity resembles British peers — a friction worth discussing with lenders familiar with Education Authority pay scales, which are stable, verifiable and well regarded for security. Reference requests from cross-border or British employers likewise translate cleanly: your point position communicates precisely, letting receiving schools place you correctly on their own scales. Keep circulars and payslips archived; they function as the documentary spine of every future application." },
-      { kind: "h2", text: "How NI negotiations coordinate with Britain" },
-      { kind: "p", text: "Teachers' side bargaining in NI operates through joint negotiating machinery bringing unions together before engaging the employer and Department. Settlements frequently shadow British awards in size while trailing in timing, and Stormont's intermittent functioning has historically stretched implementation windows — hence the backdating vigilance flagged earlier. For teachers the practical playbook is simple: note announced British percentages as a leading indicator, await the NI circular as the binding instrument, then verify payslip application the following month. Our [pay rise guide](/teacher-pay-rise/) tracks British rounds; NI circulars complete the picture." },
-
-      { kind: "h2", text: "NI teaching careers: the longer arc" },
-      { kind: "p", text: "Entry competition in Northern Ireland runs famously fierce relative to place availability, shaping career arithmetic before salary even enters. Newly qualified teachers sometimes wait through substitute-work periods between permanent posts, which affects pension continuity and progression pacing in ways British readers rarely encounter. The financial counterweights are real though: substitution service counts toward experience, permanent appointments tend toward stability once secured, and lower living costs stretch interrupted incomes further than British equivalents would. Plan accordingly — maintain contemporaneous records of every substitute engagement, verify pension contributions for fractional periods, and treat the first permanent post as the career's true starting line. From there the familiar architecture applies: six main points climbed on appraisal evidence, threshold application onto the upper range, leadership via enrolment-banded groups. The [regional map](/teacher-pay-map/) shows what the same career draws elsewhere; NI's version trades headline size for stability once established." },
-
-      { kind: "h2", text: "NI pay queries resolved in one line each" },
-      { kind: "ul", items: [
-        "**'Is there London-style banding?'** No — one national scale covers all six counties.",
-        "**'Do NI teachers join the TPS?'** No — the NI scheme runs separately with its own administration.",
-        "**'Are awards backdated if late?'** Historically yes; verify your first post-circular payslip regardless.",
-        "**'Does substitute service count toward progression?'** It counts as service; permanent-post pacing still dominates long-term outcomes.",
-      ]},
-
-      { kind: "h2", text: "NI quick answers" },
-      { kind: "ul", items: [
-        "**Lowest in the UK?** On paper yes; after living costs the gap narrows substantially but never closes.",
-        "**Upper range entry?** Threshold application after sustained good teaching, mirroring English mechanics exactly.",
-        "**Pension continuity with Britain?** Separate scheme — take advice before crossing borders mid-career.",
-        "**When do settlements apply?** Via DE circulars; timing has historically trailed British announcements sometimes with backdating.",
-      ]},
+      { kind: "h2", text: "Northern Ireland classroom teacher pay points" },
+      { kind: "table", caption: "NI Main Pay Scale and Upper Pay Scale, effective 1 September 2025", head: ["Point", "Full-time annual gross"], rows:
+        (["main", "upper"] as const).flatMap((scale) => pointsForScale(scale, "northern-ireland").map((point) => [point.label, gbp(point.salary)])),
+      },
+      { kind: "p", text: "The Department of Education sets these rates for grant-aided schools after negotiating with the teachers’ unions. The circular was published in January 2026; it is not a new award from September 2026." },
+      { kind: "p", text: "Approved progression from M6 to UPS 1 moves full-time gross pay from £43,830 to £47,390, a £3,560 increase. Check the Department’s threshold guidance and your employer’s requirements; the move is not automatic." },
+      { kind: "h2", text: "Northern Ireland leadership pay" },
+      { kind: "table", caption: "NI leadership pay spine, effective 1 September 2025", head: ["Point", "Full-time annual gross"], rows:
+        leadershipSpine("northern-ireland").map((salary, i) => [`L${i + 1}`, gbp(salary)]),
+      },
+      { kind: "p", text: "The Department publishes separate principal ranges within that spine based on school group. Check your offer for your actual point and any teaching, recruitment or special needs allowances." },
+      { kind: "p", text: "At M6 and 50% FTE, the annual base is £21,915 before deductions or allowances. Enter your contracted FTE in the calculator to estimate your pay." },
     ],
     faq: [
-      { question: "What is the teacher pay scale in Northern Ireland for 2026/27?", answer: "Six main-range points from £32,188 to £44,342, an upper range of £46,589 to £50,085, and an unqualified range of £22,478 to £34,565. One national scale applies across all of Northern Ireland." },
-      { question: "Do Northern Ireland teachers earn less than those in England?", answer: "Yes, between roughly £1,880 and £2,600 less per year at equivalent main-range points, and about £2,750 less at both ends of the upper range. Lower living costs, particularly housing, offset part of the difference." },
-      { question: "Who decides teacher pay in Northern Ireland?", answer: "The Department of Education sets pay and conditions through its own machinery, independent of England's STRB, Wales's IWPRB and Scotland's SNCT. Settlements usually track British awards closely but are decided separately." },
-      { question: "Is there an upper pay scale in Northern Ireland?", answer: "Yes — three upper points running £46,589 to £50,085 for 2026/27, mirroring the English U1–U3 structure including threshold entry after sustained high-quality teaching." },
-      { question: "What do unqualified teachers earn in Northern Ireland?", answer: "Between £22,478 and £34,565 across six points — the lowest unqualified rates in the UK, though also paired with the lowest typical housing costs." },
-      { question: "How does NI teacher pay compare with the Republic of Ireland?", answer: "They are entirely separate systems: different country, currency, negotiating bodies and pension schemes. Cross-border comparisons need currency conversion and careful like-for-like role mapping, so treat any simple table with caution." },
-      { question: "Do NI teachers get the same pension as English ones?", answer: "No single answer: benefits are similar in design but administered separately through the NI Teachers' Superannuation Scheme rather than the Teachers' Pension Scheme that covers England and Wales." },
-      { question: "Are there London-style regional payments in Northern Ireland?", answer: "No. The scale is national — a teacher in Derry earns exactly what a teacher in Bangor earns at the same point, with no urban or remote-area supplements." },
+      { question: "What is the starting teacher salary in Northern Ireland?", answer: "The lowest published point is M2 at £32,916 full-time under DE Circular 2026/07, effective from 1 September 2025." },
+      { question: "Is there an upper pay scale in Northern Ireland?", answer: "Yes. The Department lists three post-threshold rates: £47,390 at UPS 1, £49,104 at UPS 2 and £50,876 at UPS 3." },
+      { question: "Can grant-aided schools employ unqualified teachers in Northern Ireland?", answer: "No. DE Circular 2023/07 says grant-aided schools cannot engage unqualified teachers. The calculator does not offer a current NI unqualified scale." },
     ],
     sources: [
-      { label: "Department of Education NI — pay circulars", url: "https://www.education-ni.gov.uk/articles/pay-circulars" },
-      { label: "Department of Education NI — pay circulars", url: "https://www.education-ni.gov.uk/articles/pay-circulars" },
-      { label: "NASUWT — Pay Scales (Northern Ireland)", url: "https://www.nasuwt.org.uk/advice/pay-pensions/pay-scales/pay-scales-northern-ireland.html" },
-      { label: "STPCD 2026 (comparison figures)", url: "https://www.gov.uk/government/publications/school-teachers-pay-and-conditions" },
+      { label: "Department of Education NI: DE Circular 2026/07", url: niPaySource },
+      { label: "Department of Education NI: DE Circular 2023/07 on unqualified teachers", url: niUnqualifiedSource },
+      { label: "Department of Education NI: pay progression and threshold guidance", url: "https://www.education-ni.gov.uk/articles/teachers-pay-common-issues" },
     ],
-    updated: UPDATED,
+    updated: "2026-12-08",
   },
  // ─────────────────────────────────────────────────────────────────────────
   // 13. NEU PAY SCALES
@@ -1735,7 +1583,7 @@ export const payScalePages: PageContent[] = [
         ["M6", "≈£45,352", "£46,940", "+3.5%"],
         ["Inner London U3", "≈£62,496", "£64,684", "+3.5%"],
       ]},
-      { kind: "p", text: "The government has accepted advisory points after the STRB settlement; the STPCD 2026 Pay Order is due in October." },
+      { kind: "p", text: "The England Pay Order came into force on 6 November 2026, with pay applying from 1 September." },
 
       { kind: "h2", text: "Common mistakes when using union pay tables" },
       { kind: "ul", items: [
@@ -1983,28 +1831,29 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
     ],
     calculator: "pay-scale",
     intro:
-      "One job, seven different pay packets. A newly qualified teacher earns £41,729 in Hackney, £39,196 in Croydon, £35,602 in Dartford, £34,069 in Cardiff or Leeds, £36,159 in Glasgow during probation and just £32,188 in Belfast. This regional map lays out every UK rate side by side so you can see exactly what geography does to a teaching career.",
+      "One job, seven different pay packets. A newly qualified teacher earns £41,729 in Hackney, £39,196 in Croydon, £35,602 in Dartford, £34,912 in Cardiff, £34,069 in Leeds, £36,159 in Glasgow during probation and just £32,916 in Belfast. This regional map lays out every UK rate side by side so you can see exactly what geography does to a teaching career.",
     keyTakeaways: [
-      "UK classroom pay spans £32,188 (NI) to £64,684 (inner London U3) in 2026/27.",
-      "Four separate systems apply: STPCD England & Wales, SNCT Scotland and DE-led Northern Ireland.",
-      "The inner-London premium over NI reaches £9,540 at M1 and £20,341 at U3.",
-      "Scotland beats England & Wales at the top of the main scale but lacks an upper range.",
+      "UK classroom pay spans £32,916 (NI) to £64,684 (inner London U3) in 2026/27.",
+      "England, Wales, Scotland and Northern Ireland each publish their own salary scales.",
+      "Inner London’s entry rate is £8,813 above NI’s entry rate, and U3 is £13,808 above NI’s UPS 3.",
+      "Scotland’s Main Grade Scale tops out at £54,453; Wales’s Core Pay Scale reaches £53,760.",
       "Regional choice compounds: pensions, maternity and redundancy all derive from your regional base.",
     ],
     blocks: [
       { kind: "h2", text: "The four pay systems behind the map" },
-      { kind: "p", text: "The UK runs separate pay-setting systems. England has four regional bands; Wales publishes its own IWPRB-negotiated advisory scale; Scotland negotiates through the [SNCT](/teacher-pay-scale-scotland/); and Northern Ireland sets its own settlement through the Department of Education." },
+      { kind: "p", text: "The UK runs separate pay-setting systems. England has four regional bands; Wales publishes its own statutory Core Pay Scale C1–C8; Scotland negotiates through the [SNCT](/teacher-pay-scale-scotland/); and Northern Ireland sets its own settlement through the Department of Education." },
 
       { kind: "h2", text: "Starting salaries across the UK" },
-      { kind: "table", caption: "Newly qualified (M1-equivalent) pay by region, 2026/27", head: ["Rank", "Region", "Starting salary"], rows: [
+      { kind: "table", caption: "Entry pay by region, 2026/27", head: ["Rank", "Region", "Starting salary"], rows: [
         ["1", "Inner London", "£41,729"],
         ["2", "Outer London", "£39,196"],
         ["3", "Scotland (probationer)", "£36,159"],
         ["4", "London Fringe", "£35,602"],
-        ["5=", "England (rest of) & Wales", "£34,069"],
-        ["7", "Northern Ireland", "£32,188"],
+        ["5", "Wales (C1)", "£34,912"],
+        ["6", "Rest of England", "£34,069"],
+        ["7", "Northern Ireland", "£32,916"],
       ]},
-      { kind: "p", text: "The spread at entry is **£9,540** between inner London and Northern Ireland — before either region's housing costs are considered." },
+      { kind: "p", text: "The spread at entry is **£8,813** between inner London and Northern Ireland — before either region's housing costs are considered." },
 
       { kind: "h2", text: "Where experienced classroom teachers earn most" },
       { kind: "table", caption: "Top of the standard classroom route by region, 2026/27", head: ["Region", "Top main point", "Experienced ceiling"], rows: [
@@ -2012,8 +1861,9 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
         ["Outer London", "£52,241 (M6)", "£58,120 (U3)"],
         ["London Fringe", "£48,479 (M6)", "£54,328 (U3)"],
         ["Scotland", "£54,453 (point 5)", "No Upper Pay Range"],
-        ["Rest of England & Wales", "£46,940 (M6)", "£52,835 (U3)"],
-        ["Northern Ireland", "£44,342 (pt 6)", "£50,085 (upper)"],
+        ["Rest of England", "£46,940 (M6)", "£52,835 (U3)"],
+        ["Wales", "Core Pay Scale (C1–C8)", "£53,760 (C8)"],
+        ["Northern Ireland", "£43,830 (M6)", "£50,876 (UPS 3)"],
       ]},
       { kind: "p", text: "Scotland’s main scale tops out at £54,453 and does not use an Upper Pay Range. Details differ in our [Scottish](/teacher-pay-scale-scotland/) and [main range](/main-pay-range/) guides." },
 
@@ -2022,16 +1872,18 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
         ["Inner London", "£63,708", "£158,862"],
         ["Outer London", "£57,837", "£153,041"],
         ["London Fringe", "£55,060", "£150,301"],
-        ["England (rest of) & Wales", "£53,586", "£148,829"],
+        ["Rest of England", "£53,586", "£148,829"],
+        ["Wales", "£54,524", "£151,434"],
+        ["Northern Ireland", "£51,834", "£143,422"],
       ]},
-      { kind: "p", text: "Scotland and Northern Ireland run separate leadership arrangements outside this spine, structured around school size rather than a single national ladder — see our [leadership pay guide](/leadership-pay-scale/) for the England & Wales detail." },
+      { kind: "p", text: "Scotland uses its own headteacher and depute spine. NI leadership rates come from DE Circular 2026/07, effective 1 September 2025." },
 
       { kind: "h2", text: "Reading the map after living costs" },
       { kind: "p", text: "Gross rankings invert surprisingly often once housing enters:" },
       { kind: "ul", items: [
         "**Inner London:** highest gross, weakest real-terms position for solo renters in central zones.",
         "**Fringe:** modest premium (£1,500ish) but commuting-belt housing keeps effective value competitive.",
-        "**Wales:** a separate advisory scale, so compare the named Welsh point and local living costs rather than a rest-of-England equivalent.",
+        "**Wales:** a statutory Core Pay Scale, so compare the named Welsh point and local living costs rather than a rest-of-England equivalent.",
         "**Northern Ireland:** lowest gross but the cheapest major-housing market in these comparisons partially offsets it.",
       ]},
       { kind: "callout", tone: "tip", title: "Move early, bank the base", text: "Because pensions, maternity pay and redundancy entitlements all derive from regional salary history, early-career years in higher-paying regions leave permanent financial residue even after you move somewhere cheaper." },
@@ -2083,7 +1935,7 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
     ],
     faq: [
       { question: "Where do teachers get paid the most in the UK?", answer: "Inner London pays the highest statutory rates at every stage: £41,729 starting, rising to £64,684 at U3 and up to £158,862 on the leadership spine. Whether that survives central London housing costs is a separate question." },
-      { question: "Where do teachers get paid the least?", answer: "Northern Ireland: £32,188 at entry and £44,342 at the top of the main range, roughly £1,900–£2,600 below rest-of-England equivalents. Lower living costs offset part of the gap." },
+      { question: "Where do teachers get paid the least?", answer: "Northern Ireland: £32,916 at entry and £43,830 at the top of the main range, £1,153 below England’s rest-of-England entry rate and £3,110 below its M6. Lower living costs offset part of the gap." },
       { question: "Is teacher pay the same across the UK?", answer: "No. England and Wales share the STPCD figures (with four English regional bands), while Scotland and Northern Ireland each negotiate entirely separate scales through their own bodies." },
       { question: "How much more do London teachers earn than others?", answer: "Between £7,021 and £11,848 a year more than rest-of-England equivalents depending on point and band, with the fringe premium much smaller at around £1,500." },
       { question: "Does Scotland pay teachers more than England?", answer: "Scotland’s top Main Grade point (point 5) is £54,453 versus £46,940 at M6 outside London. Scotland does not have an Upper Pay Range; the two structures are not equivalent." },

@@ -29,7 +29,7 @@ require.extensions[".ts"] = function compileTypeScript(module, filename) {
   module._compile(output.outputText, filename);
 };
 
-const { availableScales, leadershipSpine, pointsForScale, resolvePayPointId } = require(path.join(root, "data/teacher-pay-scales.ts"));
+const { availableScales, leadershipSpine, pointsForScale, resolvePayPointId, resolvePayScaleId } = require(path.join(root, "data/teacher-pay-scales.ts"));
 const { studentLoanPlans, tpsScheme } = require(path.join(root, "data/tax-rates.ts"));
 const { calculateTakeHome, tpsRate } = require(path.join(root, "lib/payroll.ts"));
 const { projectTakeHome } = require(path.join(root, "lib/take-home-scenarios.ts"));
@@ -174,6 +174,7 @@ for (const [region, expected] of Object.entries({
   "outer-london": [57837, 74530, 153042],
   "inner-london": [63709, 80411, 158863],
   wales: [54524, 71507, 151434],
+  "northern-ireland": [51834, 67635, 143422],
 })) {
   const spine = leadershipSpine(region);
   assert.equal(spine.length, 43, `${region} leadership point count`);
@@ -182,11 +183,25 @@ for (const [region, expected] of Object.entries({
 
 assert.deepEqual(
   pointsForScale("main", "wales").map((point) => [point.id, point.salary]),
-  [["M2", 34912], ["M3", 37717], ["M4", 40623], ["M5", 43821], ["M6", 48226]],
-  "Wales main-range labels and values",
+  [["C1", 34912], ["C2", 37717], ["C3", 40623], ["C4", 43821], ["C5", 48226], ["C6", 49995], ["C7", 51849], ["C8", 53760]],
+  "Wales statutory Core Pay Scale values",
 );
 assert.equal(pointsForScale("leadership", "wales")[11]?.salary, 71507, "Wales L12");
 assert.equal(pointsForScale("lead-practitioner", "wales")[17]?.salary, 83295, "Wales LP18");
+
+assert.equal(resolvePayScaleId("upper", "wales"), "main");
+assert.equal(resolvePayPointId("main", "wales", "U3"), "C8");
+assert.equal(resolvePayPointId("main", "wales", "M6"), "C5");
+assert.equal(pointsForScale("upper", "wales").length, 0);
+assert.deepEqual(pointsForScale("main", "northern-ireland").map(({ id, salary }) => [id, salary]),
+  [["M2", 32916], ["M3", 35185], ["M4", 37809], ["M5", 40700], ["M6", 43830]]);
+assert.deepEqual(pointsForScale("upper", "northern-ireland").map(({ salary }) => salary), [47390, 49104, 50876]);
+assert.equal(pointsForScale("unqualified", "northern-ireland").length, 0);
+assert.equal(resolvePayPointId("main", "northern-ireland", "M1"), "M2");
+assert.equal(resolvePayPointId("main", "northern-ireland", "M4"), "M4");
+assert.equal(calculateTakeHome({ fteSalary: 43830, regime: "ruk", pensionRegion: "northern-ireland", fraction: 0.5 }).grossAnnual, 21915);
+assert.equal(tpsRate(46940), 0.089);
+assert.equal(tpsRate(48728), 0.099);
 
 const scottishMain = pointsForScale("main", "scotland");
 assert.deepEqual(

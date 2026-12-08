@@ -184,7 +184,7 @@ const leadershipPillar: PageContent = {
 
     { kind: "h2", text: "Senior and school leadership pay scale variations" },
     { kind: "p", text: "Searches for a senior leadership pay scale or a school leadership pay scale usually mean the same spine. Senior leadership team posts — assistant heads, deputies, the head and any executive or trust-level roles — are all paid on this single 43-point framework, with the differences coming from where each governing body sets the ISR. There is no separate senior leader scale in England." },
-    { kind: "p", text: "Two genuine exceptions are worth knowing. In Wales, maintained-school leaders follow an IWPRB-negotiated advisory scale, currently £54,524 at L1 to £151,434 at L43 for 2026/27, rather than England's spine. And in academies, the trust can depart from the spine entirely — many use it as a reference, but some set their own leadership bands, particularly for multi-school executives." },
+    { kind: "p", text: "Two genuine exceptions are worth knowing. In Wales, maintained-school leaders follow an statutory Welsh scale, currently £54,524 at L1 to £151,434 at L43 for 2026/27, rather than England's spine. And in academies, the trust can depart from the spine entirely — many use it as a reference, but some set their own leadership bands, particularly for multi-school executives." },
 
     { kind: "h2", text: "Common mistakes with leadership pay" },
     { kind: "ul", items: [
@@ -209,7 +209,7 @@ const leadershipPillar: PageContent = {
     { question: "Is leadership pay progression automatic?", answer: "No. Unlike the main pay range, where progression is normally annual subject to satisfactory performance, leadership progression requires sustained high performance against your objectives. Most schools expect two consecutive successful years before awarding a point, and you cannot progress beyond the top of your ISR." },
     { question: "Do assistant heads and deputies get paid on the same scale as headteachers?", answer: "They use the same 43-point leadership spine, but their individual school ranges should not normally overlap with the headteacher's range. In practice assistant heads sit lowest on the spine, deputies above them, and the headteacher above both." },
     { question: "Is it worth moving from UPS3 to leadership?", answer: "Financially, only if the ISR is high enough. U3 pays £52,835 and L1 pays £53,586 — a gross difference of £750, worth roughly £30 a month after deductions. A teacher on U3 with a TLR 1 can earn more than an assistant head on a low leadership point, so compare total packages rather than headline scale names." },
-    { question: "Is there a different school leadership pay scale in Wales?", answer: "Yes. Welsh maintained-school leaders follow an IWPRB-negotiated advisory scale rather than England's STPCD spine. For 2026/27 it runs from £54,524 at L1 to £151,434 at L43, so use the Wales selection in the calculator rather than England's figures." },
+    { question: "Is there a different school leadership pay scale in Wales?", answer: "Yes. Welsh maintained-school leaders follow an statutory Welsh scale rather than England's STPCD spine. For 2026/27 it runs from £54,524 at L1 to £151,434 at L43, so use the Wales selection in the calculator rather than England's figures." },
     { question: "Do academies have to use the leadership pay scale?", answer: "No. Academy trusts set their own pay policies and can create their own leadership bands, although most use the STPCD spine as a reference point. Check the trust's pay policy before comparing an academy leadership salary with a maintained-school ISR, because the same job title can sit outside the national framework entirely." },
     { question: "How does London weighting work on the leadership scale?", answer: "It is built into a higher spine rather than paid as a separate allowance. The inner London premium is roughly £10,000 to £11,000 in cash across the whole spine, which is nearly 19% at L1 but under 7% at L43." },
   ],
@@ -419,7 +419,7 @@ const deputyHeadPage: PageContent = {
 
     { kind: "h2", text: "Deputy head pay in Scotland, Wales and London" },
     { kind: "p", text: "The figures above are for England. Deputy head teacher salaries in Scotland are set by the Scottish Negotiating Committee for Teachers on a separate depute head scale, and the numbers are not interchangeable with the English leadership spine — a Scottish depute head is paid from a different framework with different progression rules. Northern Ireland similarly runs its own leadership arrangements." },
-    { kind: "p", text: "In Wales, deputies in maintained schools use the IWPRB-negotiated advisory spine: L12 is £71,507 for 2026/27. In England, an L12 deputy earns £80,411 in inner London against £70,275 in the rest of England — a premium of £10,136 for the identical point." },
+    { kind: "p", text: "In Wales, deputies in maintained schools use the statutory Welsh leadership spine: L12 is £71,507 for 2026/27. In England, an L12 deputy earns £80,411 in inner London against £70,275 in the rest of England — a premium of £10,136 for the identical point." },
 
     { kind: "h2", text: "Common mistakes when taking a deputy post" },
     { kind: "ul", items: [
@@ -494,12 +494,12 @@ const assistantHeadPage: PageContent = {
     { kind: "table", caption: "Common assistant-head spine points by region, 2026/27", head: ["Point", "Rest of England", "Fringe", "Outer London", "Inner London"], rows: assistantHeadRegionalRows },
 
     { kind: "h2", text: "Assistant head teacher salaries in London and Wales" },
-    { kind: "p", text: "Location changes the range more than almost anything else except school size. An inner London primary typically advertises its assistant headship between L6 and L12, which is worth £70,754 to £80,411 — about £10,100 more than the equivalent rest-of-England post. Outer London sits between the two. Wales uses its own IWPRB-negotiated advisory spine." },
-    { kind: "table", caption: "Typical assistant head ranges by jurisdiction, 2026/27", head: ["Setting", "Typical ISR", "Inner London value", "Outer London value", "Wales advisory value"], rows: [
+    { kind: "p", text: "Location changes the range more than almost anything else except school size. An inner London primary typically advertises its assistant headship between L6 and L12, which is worth £70,754 to £80,411 — about £10,100 more than the equivalent rest-of-England post. Outer London sits between the two. Wales uses its own statutory Welsh leadership spine." },
+    { kind: "table", caption: "Typical assistant head ranges by jurisdiction, 2026/27", head: ["Setting", "Typical ISR", "Inner London value", "Outer London value", "Wales statutory value"], rows: [
       ["Primary (L6 – L10)", "L6 – L10", "£70,754 – £77,086", "£64,871 – £71,207", "£61,683 – £68,126"],
       ["Secondary (L8 – L14)", "L8 – L14", "£73,824 – £83,960", "£67,940 – £78,074", "£64,804 – £75,120"],
     ]},
-    { kind: "p", text: "Wales sets its own leadership arrangements through the IWPRB. The published 2026/27 figures are advisory pending the statutory document, so check the employer's pay policy before comparing an offer. Recruitment listings dominate the London results because so many posts are advertised there — the DfE's [Teaching Vacancies service](https://teaching-vacancies.service.gov.uk/) carries most of them." },
+    { kind: "p", text: "Wales sets its own leadership arrangements through the IWPRB. The statutory Welsh 2026/27 document applies from 1 September 2026; check the employer’s pay policy before comparing an offer. Recruitment listings dominate the London results because so many posts are advertised there — the DfE's [Teaching Vacancies service](https://teaching-vacancies.service.gov.uk/) carries most of them." },
 
     { kind: "h2", text: "Is the step into leadership worth it?" },
     { kind: "p", text: "This is the single most important financial question for anyone considering an assistant headship, and the answer is genuinely not always yes." },
