@@ -17,6 +17,15 @@ export const teacherPaySources = {
     label: "DfE — School teachers' pay and conditions",
     url: "https://www.gov.uk/government/publications/school-teachers-pay-and-conditions",
   },
+  stpcdTlrPartTime2026: {
+    label: "DfE — STPCD 2026, paragraph 20.6: part-time TLR1 and TLR2 payments",
+    url: "https://assets.publishing.service.gov.uk/media/6ad21656dfa45fcb6753cb0b/School_teachers_pay_and_conditions_document_and_guidance_2026.pdf#page=28",
+    jurisdiction: "England schools covered by the STPCD",
+    effectiveFrom: "2026-09-01",
+    status: "in force",
+    sourceChecked: "2026-12-08",
+    affectedPages: ["teacher-pay-calculator", "part-time-teacher-pay-calculator"],
+  },
   neuEngland2026: {
     label: "NEU — Pay scales England (2026/27 advisory points)",
     url: "https://neu.org.uk/advice/your-rights-work/pay-advice/pay-scales/pay-scales-england",

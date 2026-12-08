@@ -127,7 +127,8 @@ export default function TeacherPayCalculator({
     return {
       fteSalary: active.salary,
       fraction: Math.max(0, Math.min(150, Number(ftePercent) || 0)) / 100,
-      allowances: (Number(tlr) || 0) + (Number(sen) || 0),
+      allowances: Number(sen) || 0,
+      tlr: Number(tlr) || 0,
       regime,
       inPension,
       studentLoan: loan,
@@ -282,7 +283,7 @@ export default function TeacherPayCalculator({
           </div>
 
           <div>
-            <label className="field-label" htmlFor="tp-tlr">TLR payment (£/yr)</label>
+            <label className="field-label" htmlFor="tp-tlr">TLR payment actually awarded (£/yr)</label>
             <input
               id="tp-tlr"
               className="field-input"
@@ -291,7 +292,12 @@ export default function TeacherPayCalculator({
               value={tlr}
               onChange={(e) => setTlr(e.target.value)}
             />
-            <p className="mt-1 text-xs text-ink/55">Enter the full-time annual amount. It is pro-rated with your FTE.</p>
+            <p className="mt-1 text-xs text-ink/55">
+              {region === "england" || region === "fringe" || region === "outer-london" || region === "inner-london"
+                ? "For England TLR1/2, enter the payment awarded for your responsibility share. From 1 September 2026, it is not automatically pro-rated by FTE."
+                : "Enter the yearly TLR payment actually awarded by your employer."
+              }
+            </p>
           </div>
 
           <div>

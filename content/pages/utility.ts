@@ -26,7 +26,7 @@ export const utilityPages: PageContent[] = [
       { kind: "h2", text: "The order deductions are applied" },
       { kind: "p", text: "This order matters, and getting it wrong is the most common reason a homemade spreadsheet disagrees with a payslip." },
       { kind: "ol", items: [
-        "**Gross pay** is the pay-point salary multiplied by your FTE fraction, plus any pro-rated TLR and SEN allowances.",
+        "**Gross pay** is the pay-point salary multiplied by your FTE fraction, plus your actual TLR award and any pro-rated SEN allowance.",
         "**Pension** is deducted first, at the tier rate based on annualised actual pensionable earnings for the eligible employment.",
         "**Income tax** is charged on gross pay minus the pension contribution, minus your personal allowance.",
         "**National Insurance** is charged on **gross** pay — the pension is not deducted first, because the TPS is a net-pay arrangement, not salary sacrifice.",

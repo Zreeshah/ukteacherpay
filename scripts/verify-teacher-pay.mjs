@@ -61,11 +61,15 @@ assert.ok(
   "employer contribution must use the published TPS rate",
 );
 
-const partTimeWithAllowance = calculateTakeHome({ fteSalary: 40000, allowances: 4000, fraction: 0.6 });
-assert.equal(partTimeWithAllowance.grossAnnual, 26400, "part-time allowance must be pro-rated with salary");
-assert.equal(partTimeWithAllowance.pensionableEarnings, 26400, "pensionable allowance must be included in TPS earnings");
-assert.equal(partTimeWithAllowance.pensionRate, 0.074, "allowance scenario TPS tier");
-assert.equal(partTimeWithAllowance.pensionContribution, 1953.6, "pension contribution must include the pro-rated allowance");
+const partTimeWithSen = calculateTakeHome({ fteSalary: 40000, allowances: 4000, fraction: 0.6 });
+assert.equal(partTimeWithSen.grossAnnual, 26400, "part-time SEN allowance must be pro-rated with salary");
+assert.equal(partTimeWithSen.pensionableEarnings, 26400, "pensionable SEN allowance must be included in TPS earnings");
+assert.equal(partTimeWithSen.pensionRate, 0.074, "SEN allowance scenario TPS tier");
+assert.equal(partTimeWithSen.pensionContribution, 1953.6, "pension contribution must include the pro-rated SEN allowance");
+
+const partTimeWithFullTlr = calculateTakeHome({ fteSalary: 40000, tlr: 5000, fraction: 0.6 });
+assert.equal(partTimeWithFullTlr.grossAnnual, 29000, "a £5,000 TLR award must not be automatically reduced to £3,000 at 0.6 FTE");
+assert.equal(partTimeWithFullTlr.pensionableEarnings, 29000, "the actual TLR award must be included in TPS earnings");
 
 const projection = projectTakeHome({ fteSalary: 34069, fraction: 1, studentLoan: "plan2" }, 0.035);
 assert.equal(projection.length, 3, "three-year scenario length");
@@ -115,7 +119,13 @@ assert.match(consultationPage?.intro ?? "", /proposals, not current rules/, "con
 const partTimePage = calculatorPages.find((page) => page.slug === "part-time-teacher-pay-calculator");
 const partTimeContent = partTimePage?.blocks.map((block) => [block.text ?? "", ...(block.rows ?? []).flat()].join(" ")).join(" ") ?? "";
 assert.match(partTimeContent, /annualised actual pensionable earnings for that eligible employment/, "part-time TPS guidance must use actual pensionable earnings");
+assert.match(partTimeContent, /TLR1 and TLR2 are now based on the share of the responsibility you undertake/, "part-time TLR guidance must use the 2026 responsibility-share rule");
+assert.doesNotMatch(partTimeContent, /TLR and SEN allowances are pro-rated in the same proportion as salary/, "part-time guidance must not automatically pro-rate TLR");
 assert.doesNotMatch(partTimeContent, /contribution rate is determined by your \*\*full-time equivalent\*\* salary/, "part-time TPS guidance must not use FTE as the tier basis");
+
+const teacherPayCalculatorSource = fs.readFileSync(path.join(root, "components/calculators/TeacherPayCalculator.tsx"), "utf8");
+assert.match(teacherPayCalculatorSource, /tlr: Number\(tlr\) \|\| 0/, "calculator must pass TLR separately from pro-rated allowances");
+assert.match(teacherPayCalculatorSource, /not automatically pro-rated by FTE/, "calculator must explain the England TLR1\/2 rule");
 
 for (const [region, expected] of Object.entries({
   england: [53586, 70275, 148829],

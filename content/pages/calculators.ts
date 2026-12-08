@@ -31,6 +31,7 @@ const takeHomeByPointRows = [
 
 const SOURCES = [
   teacherPaySources.stpcd,
+  teacherPaySources.stpcdTlrPartTime2026,
   { label: "HMRC — Rates and thresholds for employers 2026 to 2027", url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" },
   teacherPaySources.tpsMemberContributions2026,
   { label: "Student Loans Company — repayment thresholds", url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay" },
@@ -61,7 +62,7 @@ export const calculatorPages: PageContent[] = [
       "A teacher on M1 outside London earns £34,069 in 2026/27 and takes home roughly £2,169 a month after pension, tax and National Insurance.",
       "Your Teachers' Pension contribution rate is set by annualised actual pensionable earnings for each eligible employment, not the full-time-equivalent pay point.",
       "Pension contributions reduce your income tax but not your National Insurance, because the TPS uses a net-pay arrangement rather than salary sacrifice.",
-      "TLR and SEN allowances are pro-rated for part-time teachers in the same way as your base salary.",
+      "For England TLR1 and TLR2 from 1 September 2026, payment follows your share of the responsibility, not automatically your FTE; enter the actual award.",
       "Your employer pays 28.68% of your salary into the pension on top of what you contribute.",
     ],
     blocks: [
@@ -72,7 +73,7 @@ export const calculatorPages: PageContent[] = [
         "**Choose your pay scale.** Most classroom teachers are on the Main Pay Range (M1–M6) or Upper Pay Range (U1–U3). Unqualified teachers, lead practitioners and the leadership group each have their own scale.",
         "**Choose your pay point.** This is printed on your payslip and in your pay statement each September.",
         "**Set your hours.** Full time is 100. If you teach three days a week that is usually 0.6 FTE, so enter 60.",
-        "**Add allowances.** Enter TLR and SEN payments as annual pound amounts, not percentages.",
+        "**Add allowances.** Enter your actual annual TLR award and SEN payment as pound amounts, not percentages.",
         "**Set your pension and student loan.** Nearly all teachers are in the Teachers' Pension Scheme unless they have actively opted out.",
       ]},
       { kind: "callout", tone: "tip", title: "Check against your payslip", text: "If the figure does not match your payslip, the usual causes are a non-standard tax code, salary sacrifice for childcare or a cycle scheme, or a mid-year pay point change. The calculator assumes the standard 1257L code." },
@@ -126,6 +127,7 @@ export const calculatorPages: PageContent[] = [
 
       { kind: "h2", text: "TLR and SEN allowances" },
       { kind: "p", text: "Teaching and Learning Responsibility payments and SEN allowances sit on top of your pay point. They are paid as annual pound amounts and they are pensionable, so they increase both your take-home pay and the pension you build up." },
+      { kind: "p", text: "For England schools covered by the STPCD, from 1 September 2026 TLR1 and TLR2 are based on the share of the responsibility you undertake, not automatically on your FTE. Enter the annual award your school has agreed. TLR3 is also not reduced for part-time hours; SEN and other allowances remain subject to ordinary pro-rata treatment." },
       { kind: "table", caption: "STPCD allowance ranges 2026/27", head: ["Allowance", "Minimum", "Maximum"], rows: [
         ["TLR 1", "£10,531", "£17,819"],
         ["TLR 2", "£3,651", "£8,913"],
@@ -170,7 +172,7 @@ export const calculatorPages: PageContent[] = [
       { question: "How do I compare a TLR, promotion or part-time change?", answer: "Run the current position first, then change only one input: FTE, pay point, TLR, SEN payment or loan. Compare the annual and monthly take-home figures, not gross salary alone. A real first payslip after a mid-year change can differ because PAYE and arrears are cumulative." }
     ],
     sources: SOURCES,
-    updated: UPDATED,
+    updated: "2026-12-08",
   },
 
   {
@@ -197,7 +199,7 @@ export const calculatorPages: PageContent[] = [
       "Part-time pay is the full-time figure for your pay point multiplied by your FTE fraction.",
       "Your pension contribution tier uses annualised actual pensionable earnings for the eligible employment.",
       "A 0.6 contract on M4 outside London pays £24,564 gross, roughly £1,626 a month after deductions.",
-      "TLR and SEN allowances are pro-rated in the same proportion as your salary.",
+      "For England TLR1 and TLR2 from 1 September 2026, payment follows the responsibility share rather than automatically your FTE; SEN remains pro-rated.",
       "Directed time, meetings and non-contact time should all be pro-rated too, not just your teaching timetable.",
     ],
     blocks: [
@@ -236,7 +238,7 @@ export const calculatorPages: PageContent[] = [
         ["0.5", "£20,470", "£1,404"],
         ["0.4", "£16,376", "£1,182"],
       ]},
-      { kind: "p", text: "Notice that dropping from full time to 0.8 cuts gross by £8,188 but take-home by only about £5,332 a year. Fixed elements — the personal allowance and the NI threshold — do not shrink with your hours, so each part-time pound you give up costs you less net than gross. The same logic in reverse is why allowances such as TLRs are worth slightly more net on a part-time contract than their headline pro-rated figure suggests." },
+      { kind: "p", text: "Notice that dropping from full time to 0.8 cuts gross by £8,188 but take-home by only about £5,332 a year. Fixed elements — the personal allowance and the NI threshold — do not shrink with your hours, so each part-time pound you give up costs you less net than gross. The same logic in reverse is why an allowance paid on top of salary produces a higher net gain than its headline amount suggests." },
 
       { kind: "h2", text: "The pension tier trap for part-time teachers" },
       { kind: "p", text: "This is a common source of confusion on part-time payslips. Your Teachers' Pension contribution rate is determined by your **annualised actual pensionable earnings for that eligible employment**, not the full-time-equivalent pay point." },
@@ -253,8 +255,8 @@ export const calculatorPages: PageContent[] = [
       { kind: "p", text: "Critically, part-time service does not reduce your years of membership for qualifying purposes. Ten years at 0.5 FTE is still ten years of membership, it simply produces a smaller pension. Model it with the [teachers' pension calculator](/teacher-pension-calculator/)." },
 
       { kind: "h2", text: "Allowances and part-time work" },
-      { kind: "p", text: "TLR and SEN allowances are pro-rated in the same proportion as salary. A part-time teacher with a TLR 2 of £5,000 on a 0.6 contract receives £3,000." },
-      { kind: "p", text: "This is often disputed. The STPCD is clear that TLRs are pro-rated for part-time staff, but the responsibility itself frequently is not — a common source of workload grievance. If you hold a full department responsibility on a part-time contract, that is worth raising with your line manager and union." },
+      { kind: "p", text: "For England schools covered by the STPCD, TLR1 and TLR2 are now based on the share of the responsibility you undertake, not automatically on your teaching FTE. A 0.6 teacher awarded the full £5,000 TLR2 for their responsibility receives £5,000, while a teacher who undertakes 60% of that responsibility may receive £3,000." },
+      { kind: "p", text: "The responsibilities and payment should be agreed in writing with the employer and be capable of being undertaken within the teacher's normal part-time hours. TLR3 is also not reduced for part-time hours. SEN and other allowances continue to use the ordinary pro-rata principle." },
 
       { kind: "h2", text: "Part-time pay and job sharing" },
     { kind: "p", text: "Job shares are the most common way schools offer fractions below 0.8. Two teachers share one full-time post, typically at 0.5 each, and each is paid strictly on their own fraction of the pay point attached to the post. The post has one pay point — say M4 — and each sharer earns half of it. There is no bonus or penalty for sharing: the STPCD treats a job share as a part-time post for each holder." },
@@ -278,21 +280,21 @@ export const calculatorPages: PageContent[] = [
         "**Attending all meetings and INSET regardless of fraction.** Directed time includes meetings, parents' evenings and INSET, and should be pro-rated.",
         "**Assuming pension is cheaper.** The tier follows annualised actual pensionable earnings, so reduced hours can lower the percentage.",
         "**Forgetting PPA time is pro-rated too.** You are entitled to 10% of your timetabled teaching time as PPA, calculated on your actual timetable.",
-        "**Not checking allowance pro-rating.** TLR and SEN should be scaled to your fraction.",
+        "**Assuming TLR follows teaching FTE.** In England, TLR1/2 follows the responsibility share agreed with your employer; SEN remains pro-rated.",
       ]},
     ],
     faq: [
       { question: "How do I calculate 0.6 part-time teacher salary?", answer: "Multiply the full-time salary for your pay point by 0.6. On M4 in the rest of England that is £40,941 × 0.6 = £24,564 gross. After pension, tax and National Insurance that is roughly £1,626 a month." },
       { question: "Do part-time teachers pay a lower pension rate?", answer: "No. The contribution tier uses annualised actual pensionable earnings for each employment. Part-time teachers may therefore pay a lower percentage as well as a lower cash amount." },
       { question: "Is part-time teacher pay pro rata exactly?", answer: "Yes, gross salary is an exact fraction of the full-time rate. Take-home pay is not exactly proportional though, because the personal allowance and National Insurance thresholds are fixed amounts, so part-time teachers keep a slightly higher percentage of their gross pay." },
-      { question: "Are TLR payments pro-rated for part-time teachers?", answer: "Yes. The STPCD requires TLR and SEN allowances to be pro-rated in the same proportion as salary. A £5,000 TLR 2 on a 0.6 contract is paid as £3,000." },
+      { question: "Are TLR payments pro-rated for part-time teachers?", answer: "For England schools covered by the STPCD, not automatically. From 1 September 2026, a TLR1 or TLR2 payment is based on the proportion of the responsibility undertaken. A 0.6 teacher awarded the full responsibility can receive the full £5,000; a teacher doing 60% of it may receive £3,000. The agreement should be in writing. TLR3 is also not reduced for part-time hours; SEN remains pro-rated." },
       { question: "Does part-time work reduce my years of pension membership?", answer: "No. Ten years at 0.5 FTE still counts as ten years of scheme membership for qualifying purposes. It produces a smaller pension because you build 1/57th of your actual pay each year, but your membership length is unaffected." },
       { question: "Is it worth going part-time as a teacher financially?", answer: "Take-home pay falls by less than your gross does, because fixed allowances like the £12,570 personal allowance and NI thresholds stay the same. Going from full time to 0.6 on M4 cuts gross by £16,376 but take-home by roughly £10,700 a year, so you keep about 65p of each lost gross pound. Pension accrual, however, scales down fully." },
     { question: "Do part-time teachers get PPA time?", answer: "Yes. The guaranteed 10% PPA entitlement is calculated on your own timetabled teaching time, so a 0.6 teacher receives 10% of their actual timetable, not 10% of a full-timer's. It should be timetabled, not added to your directed hours." },
     { question: "How many directed hours should a 0.6 teacher work?", answer: "A full-time teacher works 1,265 directed hours a year, so 0.6 FTE is 759 hours. That includes teaching, meetings, parents' evenings and INSET — not just your timetabled lessons." },
     ],
     sources: SOURCES,
-    updated: UPDATED,
+    updated: "2026-12-08",
   },
 
   {

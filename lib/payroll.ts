@@ -16,8 +16,10 @@ export interface TakeHomeInput {
   fteSalary: number;
   /** Part-time fraction, 1 = full time, 0.6 = three days a week */
   fraction?: number;
-  /** Extra allowances paid on top (TLR, SEN). Pro-rated with the fraction. */
+  /** Other allowances paid on top (such as SEN). Pro-rated with the fraction. */
   allowances?: number;
+  /** Annual TLR payment actually awarded for the teacher's responsibility share. */
+  tlr?: number;
   regime?: TaxRegime;
   /** Whether the member is in the Teachers' Pension Scheme */
   inPension?: boolean;
@@ -121,12 +123,14 @@ export function calculateTakeHome(input: TakeHomeInput): TakeHomeResult {
   const fraction = input.fraction ?? 1;
   const fteSalary = Math.max(0, input.fteSalary);
   const allowances = Math.max(0, input.allowances ?? 0);
+  const tlr = Math.max(0, input.tlr ?? 0);
   const regime = input.regime ?? "ruk";
   const inPension = input.inPension ?? true;
   const avc = Math.max(0, input.avcAnnual ?? 0);
 
-  // Allowances are pro-rated alongside salary for part-time staff.
-  const grossAnnual = (fteSalary + allowances) * fraction;
+  // Salary and other allowances are pro-rated. TLR is the actual award and
+  // follows the teacher's share of responsibility, not their FTE fraction.
+  const grossAnnual = (fteSalary + allowances) * fraction + tlr;
 
   const pensionableEarnings = grossAnnual;
   // TPS tiers use the actual annual salary rate for this eligible employment,
