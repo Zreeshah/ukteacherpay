@@ -38,7 +38,7 @@ export const utilityPages: PageContent[] = [
       { kind: "h2", text: "National Insurance" },
       { kind: "p", text: "Class 1 employee National Insurance at 8% between £12,570 and £50,270, then 2% above the upper earnings limit." },
       { kind: "h2", text: "Teachers' Pension" },
-      { kind: "p", text: "Contribution rate is based on annualised actual pensionable earnings for each eligible employment, including pensionable allowances. The employer rate is 28.68%, including the administration levy. Pension built up each year is 1/57th of pensionable pay, revalued at CPI plus 1.6% while you remain in active service." },
+      { kind: "p", text: "Contribution rate is based on annualised actual pensionable earnings for each eligible employment, including pensionable allowances. 2026/27 employer rates are 28.68% in England and Wales (including the administration levy), 26% in Scotland, and 29.1% in Northern Ireland. Pension built up each year is 1/57th of pensionable pay, revalued at CPI plus 1.6% while you remain in active service." },
       { kind: "h2", text: "Known limitations" },
       { kind: "ul", items: [
         "We assume the standard 1257L tax code unless stated otherwise.",

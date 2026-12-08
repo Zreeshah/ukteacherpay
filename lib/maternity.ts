@@ -1,4 +1,5 @@
 export const SMP_STANDARD_WEEKLY_2026 = 194.32;
+export const SMP_MIN_AVERAGE_WEEKLY_EARNINGS_2026 = 129;
 
 export type MaternityRoute =
   | "full-burgundy-smp"
@@ -11,6 +12,8 @@ export interface MaternityInput {
   burgundyBookApplies: boolean;
   hasOneYearTeachingService: boolean;
   has26WeeksCurrentEmployment: boolean;
+  /** Statutory average weekly earnings in the qualifying period. Defaults to stable actual salary / 52. */
+  averageWeeklyEarnings?: number;
   maternityAllowanceWeekly?: number;
 }
 
@@ -44,18 +47,20 @@ function money(value: number) {
  */
 export function calculateMaternityPay(input: MaternityInput): MaternityEstimate {
   const weeklySalary = Math.max(0, input.annualSalary) / 52;
-  const smpWeekly = Math.min(weeklySalary * 0.9, SMP_STANDARD_WEEKLY_2026);
+  const averageWeeklyEarnings = Math.max(0, input.averageWeeklyEarnings ?? weeklySalary);
+  const firstSixSmp = averageWeeklyEarnings * 0.9;
   const hasOccupationalPay = input.burgundyBookApplies && input.hasOneYearTeachingService;
-  const hasSmp = input.has26WeeksCurrentEmployment;
-  const allowanceWeekly = input.maternityAllowanceWeekly && input.maternityAllowanceWeekly > 0
-    ? Math.min(input.maternityAllowanceWeekly, weeklySalary)
+  const hasSmp = input.has26WeeksCurrentEmployment && averageWeeklyEarnings >= SMP_MIN_AVERAGE_WEEKLY_EARNINGS_2026;
+  const smpWeekly = hasSmp ? Math.min(firstSixSmp, SMP_STANDARD_WEEKLY_2026) : 0;
+  const allowanceWeekly = input.maternityAllowanceWeekly !== undefined
+    ? Math.max(0, input.maternityAllowanceWeekly)
     : undefined;
 
   if (hasOccupationalPay && hasSmp) {
-    const halfPlusSmp = Math.min(weeklySalary, weeklySalary / 2 + smpWeekly);
+    const halfPlusSmp = Math.max(smpWeekly, Math.min(weeklySalary, weeklySalary / 2 + smpWeekly));
     const periods = [
-      { label: "Weeks 1–4: full pay", weeks: 4, weeklyAmount: weeklySalary },
-      { label: "Weeks 5–6: 90% pay", weeks: 2, weeklyAmount: weeklySalary * 0.9 },
+      { label: "Weeks 1–4: full pay", weeks: 4, weeklyAmount: Math.max(weeklySalary, firstSixSmp) },
+      { label: "Weeks 5–6: 90% pay", weeks: 2, weeklyAmount: Math.max(weeklySalary * 0.9, firstSixSmp) },
       { label: "Weeks 7–18: half pay plus SMP", weeks: 12, weeklyAmount: halfPlusSmp },
       { label: "Weeks 19–39: SMP", weeks: 21, weeklyAmount: smpWeekly },
     ].map((period) => ({ ...period, weeklyAmount: money(period.weeklyAmount), total: money(period.weeks * period.weeklyAmount) }));
@@ -66,19 +71,21 @@ export function calculateMaternityPay(input: MaternityInput): MaternityEstimate 
       smpWeekly: money(smpWeekly),
       periods,
       estimatedTotal: money(periods.reduce((sum, period) => sum + (period.total ?? 0), 0)),
-      knownOccupationalTotal: money(4 * weeklySalary + 2 * weeklySalary * 0.9 + 12 * Math.max(0, halfPlusSmp - smpWeekly)),
+      knownOccupationalTotal: money(4 * Math.max(0, weeklySalary - firstSixSmp) + 2 * Math.max(0, weeklySalary * 0.9 - firstSixSmp) + 12 * Math.max(0, halfPlusSmp - smpWeekly)),
       returnWeeksRequired: true,
-      potentialHalfPayRepayment: money(12 * weeklySalary / 2),
+      potentialHalfPayRepayment: money(12 * Math.max(0, halfPlusSmp - smpWeekly)),
     };
   }
 
   if (hasOccupationalPay) {
     const halfPlusAllowance = allowanceWeekly === undefined
       ? undefined
-      : Math.min(weeklySalary, weeklySalary / 2 + allowanceWeekly);
+      : Math.max(allowanceWeekly, Math.min(weeklySalary, weeklySalary / 2 + allowanceWeekly));
+    const firstFourPay = Math.max(weeklySalary, allowanceWeekly ?? 0);
+    const nextTwoPay = Math.max(weeklySalary * 0.9, allowanceWeekly ?? 0);
     const periods: MaternityPeriod[] = [
-      { label: "Weeks 1–4: full occupational pay", weeks: 4, weeklyAmount: money(weeklySalary), total: money(4 * weeklySalary) },
-      { label: "Weeks 5–6: 90% occupational pay", weeks: 2, weeklyAmount: money(weeklySalary * 0.9), total: money(2 * weeklySalary * 0.9) },
+      { label: "Weeks 1–4: full occupational pay", weeks: 4, weeklyAmount: money(firstFourPay), total: money(4 * firstFourPay) },
+      { label: "Weeks 5–6: 90% occupational pay", weeks: 2, weeklyAmount: money(nextTwoPay), total: money(2 * nextTwoPay) },
       {
         label: "Weeks 7–18: half pay plus Maternity Allowance",
         weeks: 12,
@@ -94,7 +101,12 @@ export function calculateMaternityPay(input: MaternityInput): MaternityEstimate 
         note: allowanceWeekly === undefined ? "Maternity Allowance depends on your National Insurance record and DWP award." : undefined,
       },
     ];
-    const knownOccupationalTotal = money(4 * weeklySalary + 2 * weeklySalary * 0.9 + 12 * weeklySalary / 2);
+    const weeklyHalfPayFromEmployer = halfPlusAllowance === undefined ? undefined : Math.max(0, halfPlusAllowance - (allowanceWeekly ?? 0));
+    const knownOccupationalTotal = money(
+      4 * Math.max(0, weeklySalary - (allowanceWeekly ?? 0)) +
+      2 * Math.max(0, weeklySalary * 0.9 - (allowanceWeekly ?? 0)) +
+      12 * (weeklyHalfPayFromEmployer ?? 0)
+    );
     const estimatedTotal = periods.every((period) => period.total !== undefined)
       ? money(periods.reduce((sum, period) => sum + (period.total ?? 0), 0))
       : undefined;
@@ -107,13 +119,13 @@ export function calculateMaternityPay(input: MaternityInput): MaternityEstimate 
       estimatedTotal,
       knownOccupationalTotal,
       returnWeeksRequired: true,
-      potentialHalfPayRepayment: money(12 * weeklySalary / 2),
+      potentialHalfPayRepayment: money(12 * (weeklyHalfPayFromEmployer ?? weeklySalary / 2)),
     };
   }
 
   if (hasSmp) {
     const periods = [
-      { label: "Weeks 1–6: SMP at 90%", weeks: 6, weeklyAmount: weeklySalary * 0.9 },
+      { label: "Weeks 1–6: SMP at 90%", weeks: 6, weeklyAmount: firstSixSmp },
       { label: "Weeks 7–39: SMP", weeks: 33, weeklyAmount: smpWeekly },
     ].map((period) => ({ ...period, weeklyAmount: money(period.weeklyAmount), total: money(period.weeks * period.weeklyAmount) }));
 

@@ -9,7 +9,7 @@ import {
   type Region,
   type ScaleId,
 } from "@/data/teacher-pay-scales";
-import { studentLoanPlans, type StudentLoanPlan } from "@/data/tax-rates";
+import { studentLoanPlans, teacherPensionConfigs, type StudentLoanPlan, type TaxRegime } from "@/data/tax-rates";
 import { calculateTakeHome, type TakeHomeInput } from "@/lib/payroll";
 import { projectTakeHome } from "@/lib/take-home-scenarios";
 import { gbp, gbp2, pct } from "@/lib/format";
@@ -51,6 +51,7 @@ export default function TeacherPayCalculator({
   const [tlr, setTlr] = useState("");
   const [sen, setSen] = useState("");
   const [inPension, setInPension] = useState(true);
+  const [taxResidence, setTaxResidence] = useState<TaxRegime | "auto">("auto");
   const [loan, setLoan] = useState<StudentLoanPlan>("none");
   const [postgrad, setPostgrad] = useState(false);
   const [avc, setAvc] = useState("");
@@ -67,7 +68,9 @@ export default function TeacherPayCalculator({
   }, [points, pointId]);
 
   const scotlandOrNi = region === "scotland" || region === "northern-ireland";
-  const regime = region === "scotland" ? "scotland" : "ruk";
+  const pensionRegion = region === "scotland" || region === "northern-ireland" ? region : "england-wales";
+  const pensionLabel = teacherPensionConfigs[pensionRegion].label;
+  const regime = taxResidence === "auto" ? (region === "scotland" ? "scotland" : "ruk") : taxResidence;
   const interpolatedScale = scale === "lead-practitioner" && region !== "wales";
 
   useEffect(() => {
@@ -89,6 +92,8 @@ export default function TeacherPayCalculator({
         const value = params.get(name);
         if (value !== null) setValue(value);
       });
+      const sharedTax = params.get("tax");
+      if (sharedTax === "scotland" || sharedTax === "ruk") setTaxResidence(sharedTax);
       const sharedLoan = params.get("loan") as StudentLoanPlan | null;
       if (sharedLoan && (sharedLoan === "none" || LOAN_PLANS.includes(sharedLoan as Exclude<StudentLoanPlan, "none">))) setLoan(sharedLoan);
       if (params.has("pension")) setInPension(params.get("pension") !== "false");
@@ -112,6 +117,7 @@ export default function TeacherPayCalculator({
       if (sen) params.set("sen", sen);
       if (avc) params.set("avc", avc);
       params.set("pension", String(inPension));
+      if (taxResidence !== "auto") params.set("tax", taxResidence);
       params.set("loan", loan);
       params.set("postgrad", String(postgrad));
       if (comparisonSalary) params.set("compareSalary", comparisonSalary);
@@ -120,7 +126,7 @@ export default function TeacherPayCalculator({
       window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
     }, 0);
     return () => window.clearTimeout(timeout);
-  }, [region, scale, pointId, ftePercent, tlr, sen, avc, inPension, loan, postgrad, comparisonSalary, comparisonFtePercent, annualBasePayChange]);
+  }, [region, scale, pointId, ftePercent, tlr, sen, avc, inPension, taxResidence, loan, postgrad, comparisonSalary, comparisonFtePercent, annualBasePayChange]);
 
   const calculatorInput = useMemo<TakeHomeInput | null>(() => {
     if (!active) return null;
@@ -130,12 +136,13 @@ export default function TeacherPayCalculator({
       allowances: Number(sen) || 0,
       tlr: Number(tlr) || 0,
       regime,
+      pensionRegion,
       inPension,
       studentLoan: loan,
       postgradLoan: postgrad,
       avcAnnual: (Number(avc) || 0) * 12,
     };
-  }, [active, ftePercent, tlr, sen, regime, inPension, loan, postgrad, avc]);
+  }, [active, ftePercent, tlr, sen, regime, pensionRegion, inPension, loan, postgrad, avc]);
 
   const result = useMemo(() => calculatorInput && calculateTakeHome(calculatorInput), [calculatorInput]);
   const comparison = useMemo(() => {
@@ -186,7 +193,7 @@ export default function TeacherPayCalculator({
 
   const rows: { label: string; annual: number; monthly: number; strong?: boolean; deduct?: boolean }[] = [
     { label: "Gross salary", annual: result.grossAnnual, monthly: result.grossAnnual / 12 },
-    { label: `Teachers' Pension (${pct(result.pensionRate)})`, annual: result.pensionContribution, monthly: result.pensionContribution / 12, deduct: true },
+    { label: `${pensionLabel} (${pct(result.pensionRate, 2)})`, annual: result.pensionContribution, monthly: result.pensionContribution / 12, deduct: true },
   ];
   if (result.avc > 0) {
     rows.push({ label: "AVC contributions", annual: result.avc, monthly: result.avc / 12, deduct: true });
@@ -211,7 +218,7 @@ export default function TeacherPayCalculator({
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="field-label" htmlFor="tp-region">Region</label>
+            <label className="field-label" htmlFor="tp-region">Employment region</label>
             <select
               id="tp-region"
               className="field-input"
@@ -367,7 +374,7 @@ export default function TeacherPayCalculator({
               checked={inPension}
               onChange={(e) => setInPension(e.target.checked)}
             />
-            In the Teachers&apos; Pension Scheme
+            In the {pensionLabel}
           </label>
           <label className="flex items-center gap-2.5 text-sm">
             <input
@@ -380,11 +387,22 @@ export default function TeacherPayCalculator({
           </label>
         </div>
 
+        <div className="mt-4">
+          <label className="field-label" htmlFor="tp-tax">Income tax rates</label>
+          <select id="tp-tax" className="field-input" value={taxResidence}
+            onChange={(e) => setTaxResidence(e.target.value as TaxRegime | "auto")}>
+            <option value="auto">Assume you live in your employment region</option>
+            <option value="scotland">Scotland</option>
+            <option value="ruk">England, Wales or Northern Ireland</option>
+          </select>
+          <p className="mt-1 text-xs text-ink/55">If you live and teach in different parts of the UK, choose where you live for income tax. Pension rates follow the scheme for your employment region.</p>
+        </div>
+
         {scotlandOrNi && (
           <p className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-ink/75">
             {region === "scotland"
-              ? "Scottish income tax rates are applied. Scotland uses the SNCT pay scale and the Scottish Teachers' Pension Scheme."
-              : "Northern Ireland uses its own pay scale but rUK income tax rates."}
+              ? "Scotland uses SNCT pay scales and Scottish Teachers’ Pension Scheme rates."
+              : "Northern Ireland uses its own pay scale and Teachers’ Pension Scheme rates."}
           </p>
         )}
 
@@ -532,8 +550,8 @@ export default function TeacherPayCalculator({
             <h3 className="text-sm font-semibold">Pension picture</h3>
             <p className="mt-2 text-sm text-ink/75">
               You pay {gbp(result.pensionContribution)} a year at the{" "}
-              {pct(result.pensionRate)} tier. Your employer adds{" "}
-              <strong>{gbp(result.employerPension)}</strong> at 28.68%, so the
+              {pct(result.pensionRate, 2)} tier. Your employer adds{" "}
+              <strong>{gbp(result.employerPension)}</strong> at {pct(result.employerPensionRate, 2)}, so the
               total going into your pension is{" "}
               <strong>
                 {gbp(result.pensionContribution + result.employerPension)}
@@ -549,7 +567,7 @@ export default function TeacherPayCalculator({
         )}
 
         <p className="text-xs text-ink/55">
-          Estimate only. Assumes the standard 1257L tax code, no other taxable
+          Estimate only. Assumes the standard Personal Allowance (subject to taper), no other taxable
           income and the net-pay pension arrangement most schools use. Your
           payslip is the authority.
         </p>
