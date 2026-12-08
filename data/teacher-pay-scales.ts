@@ -20,7 +20,38 @@ export type Region =
   | "scotland"
   | "northern-ireland";
 
-export type ScaleId = "main" | "upper" | "unqualified" | "leadership" | "lead-practitioner";
+export type ScaleId =
+  | "main" | "upper" | "unqualified" | "leadership" | "lead-practitioner"
+  | "scotland-chartered" | "scotland-lead" | "scotland-principal" | "scotland-head";
+
+export const scotlandScaleSource = "https://www.snct.org.uk/wiki/details/part-2-appendix-2-1-revised-1125";
+
+// SNCT Appendix 2.1, annual salaries effective 1 August 2026.
+export const scotlandTeacherSpines = {
+  main: [36159, 43383, 45843, 48504, 51582, 54453],
+  "scotland-chartered": [56142, 58032, 59367, 61818, 64290, 66759],
+  "scotland-lead": [61818, 78696, 87810],
+  "scotland-principal": [59367, 61818, 64290, 66759, 69231, 71694, 74154, 76617],
+  "scotland-head": [67332, 69402, 71694, 74154, 76617, 78696, 80985, 83268, 85530, 87810, 91605, 95328, 98904, 102435, 106224, 111078, 114942, 119649, 124365],
+} satisfies Partial<Record<ScaleId, number[]>>;
+
+export function availableScales(region: Region): ScaleId[] {
+  if (region === "scotland") return Object.keys(scotlandTeacherSpines) as ScaleId[];
+  return (["main", "upper", "unqualified", "lead-practitioner", "leadership"] as const)
+    .filter((scale) => pointsForScale(scale, region).length > 0);
+}
+
+export function labelForScale(scale: ScaleId, region: Region): string {
+  return scale === "main" && region === "scotland" ? "Main Grade Scale" : scaleLabel[scale];
+}
+
+// Old Scottish links used M1–M6 in order; M1 was the probationer/first
+// position and M6 the top. Translate by position, not an England equivalence.
+export function resolvePayPointId(scale: ScaleId, region: Region, id: string): string {
+  return region === "scotland" && scale === "main" && /^M[1-6]$/.test(id)
+    ? String(Number(id.slice(1)) - 1)
+    : id;
+}
 
 export const regionLabel: Record<Region, string> = {
   england: "England (excluding London)",
@@ -48,6 +79,10 @@ export const scaleLabel: Record<ScaleId, string> = {
   unqualified: "Unqualified Teacher Range",
   leadership: "Leadership Group (L1–L43)",
   "lead-practitioner": "Lead Practitioner Range",
+  "scotland-chartered": "Chartered Teacher Spine",
+  "scotland-lead": "Lead Teacher Spine",
+  "scotland-principal": "Principal Teacher Spine",
+  "scotland-head": "Depute Headteachers and Headteachers",
 };
 
 /** Main Pay Range — England M1..M6; Wales M2..M6 */
@@ -57,7 +92,7 @@ export const mainRange: Record<Region, number[]> = {
   "outer-london": [39196, 41246, 43403, 45673, 48438, 52241],
   "inner-london": [41729, 43713, 45787, 47961, 50666, 54131],
   wales: [34912, 37717, 40623, 43821, 48226],
-  scotland: [34539, 36426, 38361, 42336, 45468, 48516],
+  scotland: scotlandTeacherSpines.main,
   "northern-ireland": [32188, 34037, 36271, 38669, 41109, 44342],
 };
 
@@ -68,7 +103,7 @@ export const upperRange: Record<Region, number[]> = {
   "outer-london": [54047, 56047, 58120],
   "inner-london": [59650, 62581, 64684],
   wales: [49995, 51849, 53760],
-  scotland: [], // Scotland uses the Chartered Teacher route instead of UPS
+  scotland: [], // The separate Scottish Chartered Teacher spine is not an Upper Pay Range.
   "northern-ireland": [46589, 48303, 50085],
 };
 
@@ -82,9 +117,6 @@ export const unqualifiedRange: Record<Region, number[]> = {
   scotland: [],
   "northern-ireland": [22478, 24698, 27239, 29480, 32023, 34565],
 };
-
-/** Scotland: Chartered Teacher (SNCT) */
-export const scotlandChartered = 52539;
 
 export interface PayRange {
   min: number;
@@ -187,7 +219,21 @@ export function pointsForScale(scale: ScaleId, region: Region): PayPoint[] {
       salary,
     }));
 
+  if (region === "scotland") {
+    if (!(scale in scotlandTeacherSpines)) return [];
+    const salaries = scotlandTeacherSpines[scale as keyof typeof scotlandTeacherSpines];
+    return salaries.map((salary, i) => {
+      const point = scale === "main" ? i : i + 1;
+      return { id: String(point), label: scale === "main" && point === 0 ? "Point 0 (Probationer)" : `Point ${point}`, scale, region, salary };
+    });
+  }
+
   switch (scale) {
+    case "scotland-chartered":
+    case "scotland-lead":
+    case "scotland-principal":
+    case "scotland-head":
+      return [];
     case "main":
       return make(mainRange[region] ?? [], "M", region === "wales" ? 2 : 1);
     case "upper":

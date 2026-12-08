@@ -369,7 +369,7 @@ export const policyPages: PageContent[] = [
       "There is no single 'teacher pay UK' figure. England and Wales share a national scale set by the STPCD, Scotland negotiates its own agreements through the SNCT, and Northern Ireland runs separate machinery with the lowest rates of the four. Where you teach changes your starting salary by thousands of pounds, and where you are in England adds a London premium of up to £7,600 at M1. This guide compares all four nations with 2026/27 figures, explains how deductions change take-home pay, and answers the practical questions — holidays, summer pay, monthly cycles — that sit behind most searches.",
     keyTakeaways: [
       "Qualified teacher pay starts at £34,069 (England/Wales outside London) but £41,729 in inner London.",
-      "Scotland's main scale starts at £34,539 with a different structure and negotiating body.",
+      "Scotland's Main Grade Scale starts at £36,159 for probationers with a different structure and negotiating body.",
       "Northern Ireland remains the lowest-paying nation, from £32,188.",
       "Teachers' annual salaries are paid across twelve months, including school holidays.",
       "Take-home pay depends on tax, NI of 8%, pension contributions of 7.4% to 12%, and student loans.",
@@ -381,10 +381,10 @@ export const policyPages: PageContent[] = [
         ["England (excl. London)", "£34,069", "£46,940"],
         ["Wales", "£34,069", "£46,940"],
         ["Inner London", "£41,729", "£54,131"],
-        ["Scotland", "£34,539", "£48,516"],
+        ["Scotland", "£36,159 (probationer)", "£54,453"],
         ["Northern Ireland", "£32,188", "£44,342"],
       ]},
-      { kind: "p", text: "Above the main range the nations diverge further: England and Wales run an Upper Pay Range to £52,835 plus a leadership spine reaching £148,829, Scotland uses a chartered teacher route worth £52,539, and Northern Ireland tops its upper range at £50,085. Our [UK-wide pay scale tables](/teacher-pay-scale/) list every point." },
+      { kind: "p", text: "Above the main range the nations diverge further: England and Wales run an Upper Pay Range to £52,835 plus a leadership spine reaching £148,829, Scotland has no Upper Pay Range; its closed Chartered Teacher spine remains protected for existing holders, and Northern Ireland tops its upper range at £50,085. Our [UK-wide pay scale tables](/teacher-pay-scale/) list every point." },
 
       { kind: "h2", text: "England: ranges, regions and progression" },
       { kind: "p", text: "English teacher pay is organised into ranges rather than fixed steps: schools place teachers anywhere within the Main Pay Range based on experience, then move them annually through their pay policy. The [salary guides](/teacher-salary-uk/) break down what each role actually earns. Three structural features matter more than the raw numbers." },
@@ -395,7 +395,7 @@ export const policyPages: PageContent[] = [
       ]},
 
       { kind: "h2", text: "Scotland, Wales and Northern Ireland" },
-      { kind: "p", text: "Scottish teacher pay is negotiated between the Scottish Government and COSLA through the Scottish Negotiating Committee for Teachers. Progression there moves automatically through six main grade points, and the Chartered Teacher route provides classroom-based progression beyond the main scale without moving into management." },
+      { kind: "p", text: "Scottish teacher pay is agreed through the Scottish Negotiating Committee for Teachers by the Scottish Government, COSLA and teaching unions. The Main Grade Scale runs from probationer point 0 to point 5. The Chartered Teacher programme is closed, with pay protection for existing holders subject to SNCT rules." },
       { kind: "p", text: "Wales has its own pay-setting process and publishes a distinct scale, so cross-border comparisons should use the current Wales table rather than apply an England percentage. Northern Ireland's employers negotiate separately." },
 
       { kind: "h2", text: "Do teachers get paid in the summer?" },
@@ -421,7 +421,7 @@ export const policyPages: PageContent[] = [
         ["Wales", "£49,134", "£52,835"],
         ["Northern Ireland", "£46,589", "£50,085"],
       ]},
-      { kind: "p", text: "Scotland has no direct equivalent: its teachers progress through main grade points automatically and access chartered teacher status instead. The absence of a performance-gated upper range is one of the structural differences union comparisons highlight most often." },
+      { kind: "p", text: "Scotland has no direct equivalent to the Upper Pay Range. It uses the [SNCT Main Grade Scale](/teacher-pay-scale-scotland/), with separate spines for promoted posts and protected Chartered Teacher pay for existing holders." },
 
       { kind: "h2", text: "Supply, unqualified and independent-school pay" },
       { kind: "p", text: "Three groups sit outside the standard tables. Unqualified teachers in maintained schools are paid from the unqualified teacher range, which runs £23,732 to £36,494 outside London after the 2026 uplift — relevant to teaching assistants considering the qualified route. Daily-rate supply cover must be paid at least 1/195th of the applicable scale point for day-to-day cover in maintained schools; long-term supply placements typically move onto the scale proper after set periods under local agreements." },
@@ -439,7 +439,7 @@ export const policyPages: PageContent[] = [
       { question: "Do teachers get paid during school holidays?", answer: "Yes. Salaried teachers receive their annual salary in twelve equal monthly payments, so summer and other holidays are fully paid. Only daily-rate supply work goes unpaid during breaks." },
       { question: "Which UK nation pays teachers the most?", answer: "Inner London pays the highest headline salaries, followed by outer London and the fringe. Scotland's scale edges out equivalent non-London England points at the top of the main range." },
       { question: "How much is a qualified teacher's salary after tax?", answer: "An M1 teacher on £34,069 keeps roughly £2,180 a month after tax, National Insurance and pension contributions. Higher points and student loans shift the figure; use a take-home calculator for precision." },
-      { question: "Is Scottish teacher pay different from England?", answer: "Yes. Scotland negotiates through the SNCT with automatic progression through main grade points and a Chartered Teacher route, separate from England's performance-related system." },
+      { question: "Is Scottish teacher pay different from England?", answer: "Yes. Scotland negotiates through the SNCT and uses a Main Grade Scale from point 0 (probationer) to point 5, not England’s main or upper pay ranges." },
       { question: "Do teachers in Wales earn the same as England?", answer: "No. Wales has its own IWPRB-negotiated advisory scale. For 2026/27, the Wales values and main-range labels differ from England's." },
       { question: "What is the highest teacher salary in the UK?", answer: "Classroom teachers top out around £52,835 to £64,683 depending on region. Leadership posts extend to £148,829 at L43 in England, with inner London heads reaching higher still." },
       { question: "Are teachers paid weekly or monthly?", answer: "Almost universally monthly, typically on the same date each month. Supply teachers engaged daily are the main exception, being paid per session worked." },

@@ -349,15 +349,14 @@ export const calculatorPages: PageContent[] = [
       { kind: "p", text: "L15 remains in the 10.5% pension tier; the rate rises to 11.6% above £76,572.99. The full spine values and role mapping are in the [leadership pay scale guide](/leadership-pay-scale/)." },
 
       { kind: "h2", text: "Take-home pay across the regions" },
-      { kind: "p", text: "The same pay point produces different net figures depending on where you teach, because the gross salary differs while the deduction structure stays similar. Scotland also applies its own income tax bands with a slightly lower higher-rate threshold." },
-      { kind: "table", caption: "Monthly take-home at M4 by region, 2026/27, full time in pension (calculated)", head: ["Region", "Gross salary", "Monthly take-home"], rows: [
-        ["Rest of England / Wales", "£40,941", "£2,515"],
+      { kind: "p", text: "The same English pay point produces different net figures across England’s regional bands. Scotland has its own pay points and income tax bands; use the [Scottish salary calculator](/teacher-pay-scale-scotland/) for those figures." },
+      { kind: "table", caption: "Monthly take-home at M4 by English pay region, 2026/27, full time in pension (calculated)", head: ["Region", "Gross salary", "Monthly take-home"], rows: [
+        ["Rest of England", "£40,941", "£2,515"],
         ["London Fringe", "£42,513", "£2,600"],
         ["Outer London", "£45,672", "£2,772"],
         ["Inner London", "£47,961", "£2,864"],
-        ["Scotland (M4 on SNCT scale)", "£42,336", "£2,584"],
       ]},
-      { kind: "p", text: "The inner London M4 premium is £7,021 of gross but about £349 of extra net each month — roughly 60% survives deductions, as with any taxed uplift. A Scottish teacher on the equivalent point keeps slightly more of their salary than the raw tax bands suggest because Scottish thresholds differ in both directions; the full Scottish picture is in the [Scottish guide](/teacher-pension-scotland/)." },
+      { kind: "p", text: "The inner London M4 premium is £7,021 of gross but about £349 of extra net each month — roughly 60% survives deductions, as with any taxed uplift." },
 
       { kind: "h2", text: "Reading these figures off an actual payslip" },
       { kind: "p", text: "Schools run payroll monthly but annual figures divide unevenly across the year, which is why some months look wrong. Pension contributions are assessed per pay period on that month's pensionable pay; tax accumulates cumulatively on most codes, so a September pay rise produces one odd payslip and then settles. If your school divides salary into twelve equal payments, the figures here should match every month apart from transition months around a pay award or pay point change." },

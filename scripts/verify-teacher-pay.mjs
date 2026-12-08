@@ -29,7 +29,7 @@ require.extensions[".ts"] = function compileTypeScript(module, filename) {
   module._compile(output.outputText, filename);
 };
 
-const { leadershipSpine, pointsForScale } = require(path.join(root, "data/teacher-pay-scales.ts"));
+const { availableScales, leadershipSpine, pointsForScale, resolvePayPointId } = require(path.join(root, "data/teacher-pay-scales.ts"));
 const { studentLoanPlans, tpsScheme } = require(path.join(root, "data/tax-rates.ts"));
 const { calculateTakeHome, tpsRate } = require(path.join(root, "lib/payroll.ts"));
 const { projectTakeHome } = require(path.join(root, "lib/take-home-scenarios.ts"));
@@ -38,6 +38,7 @@ const { leadershipPages } = require(path.join(root, "content/pages/leadership.ts
 const { policyPages } = require(path.join(root, "content/pages/policy.ts"));
 const { planningPages } = require(path.join(root, "content/pages/planning.ts"));
 const { pensionExtras2Pages } = require(path.join(root, "content/pages/pension-extras-2.ts"));
+const { payScalePages } = require(path.join(root, "content/pages/pay-scales.ts"));
 const { calculatorPages } = require(path.join(root, "content/pages/calculators.ts"));
 
 const { calculatePensionCommutation, projectCarePension, statutoryRedundancy } = require(path.join(root, "lib/pension.ts"));
@@ -164,7 +165,7 @@ assert.doesNotMatch(partTimeContent, /TLR and SEN allowances are pro-rated in th
 assert.doesNotMatch(partTimeContent, /contribution rate is determined by your \*\*full-time equivalent\*\* salary/, "part-time TPS guidance must not use FTE as the tier basis");
 
 const teacherPayCalculatorSource = fs.readFileSync(path.join(root, "components/calculators/TeacherPayCalculator.tsx"), "utf8");
-assert.match(teacherPayCalculatorSource, /tlr: Number\(tlr\) \|\| 0/, "calculator must pass TLR separately from pro-rated allowances");
+assert.match(teacherPayCalculatorSource, /tlr: isScotland \? 0 : Number\(tlr\) \|\| 0/, "calculator must pass TLR separately from pro-rated allowances");
 assert.match(teacherPayCalculatorSource, /not automatically pro-rated by FTE/, "calculator must explain the England TLR1\/2 rule");
 
 for (const [region, expected] of Object.entries({
@@ -186,6 +187,36 @@ assert.deepEqual(
 );
 assert.equal(pointsForScale("leadership", "wales")[11]?.salary, 71507, "Wales L12");
 assert.equal(pointsForScale("lead-practitioner", "wales")[17]?.salary, 83295, "Wales LP18");
+
+const scottishMain = pointsForScale("main", "scotland");
+assert.deepEqual(
+  scottishMain.map(({ id, salary }) => [id, salary]),
+  [["0", 36159], ["1", 43383], ["2", 45843], ["3", 48504], ["4", 51582], ["5", 54453]],
+  "Scotland's published points from 1 August 2026",
+);
+assert.equal(scottishMain[0].label, "Point 0 (Probationer)");
+assert.deepEqual(availableScales("scotland"), [
+  "main", "scotland-chartered", "scotland-lead", "scotland-principal", "scotland-head",
+]);
+assert.equal(pointsForScale("scotland-chartered", "scotland")[5]?.salary, 66759);
+assert.equal(pointsForScale("scotland-lead", "scotland")[2]?.salary, 87810);
+assert.equal(pointsForScale("scotland-principal", "scotland")[7]?.salary, 76617);
+assert.equal(pointsForScale("scotland-head", "scotland")[18]?.salary, 124365);
+assert.equal(pointsForScale("upper", "scotland").length, 0);
+assert.equal(pointsForScale("scotland-chartered", "england").length, 0);
+
+const oldScottishTopPoint = resolvePayPointId("main", "scotland", "M6");
+assert.equal(oldScottishTopPoint, "5");
+assert.equal(resolvePayPointId("main", "scotland", "M1"), "0");
+assert.equal(resolvePayPointId("main", "england", "M6"), "M6");
+const scottishPartTime = calculateTakeHome({
+  fteSalary: scottishMain.find((point) => point.id === oldScottishTopPoint).salary,
+  fraction: 0.5, regime: "scotland", pensionRegion: "scotland", inPension: true,
+});
+assert.equal(scottishPartTime.grossAnnual, 27226.5, "50% FTE at Scotland's point 5");
+const scottishTable = payScalePages.find((page) => page.slug === "teacher-pay-scale-scotland")
+  .blocks.find((block) => block.caption === "SNCT Main Grade Scale from 1 August 2026");
+assert.deepEqual(scottishTable.rows[5], ["5", "£54,453", "£27,226.50"]);
 
 assert.equal(SMP_STANDARD_WEEKLY_2026, 194.32, "2026/27 SMP standard weekly rate");
 const maternityFull = calculateMaternityPay({
