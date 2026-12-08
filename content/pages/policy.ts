@@ -25,7 +25,7 @@ export const policyPages: PageContent[] = [
     intro:
       "A teacher pay rise does not arrive by accident or negotiation. It follows a fixed annual cycle: an independent review body takes evidence and recommends, the Secretary of State decides, and the new figures are published in the School Teachers' Pay and Conditions Document (STPCD), effective from 1 September. For 2026/27 that award was **3.5%**, applied to every pay point on the national scale. This guide explains who decides what, when the money actually lands in your payslip, why your personal increase is often bigger than the headline percentage, and what the award means in cash at each point of the [teacher pay scale](/teacher-pay-scale/).",
     keyTakeaways: [
-      "The government accepted a 3.5% September 2026 award for advisory pay points, except for a 5% Rest-of-England UQ1 increase; the Pay Order is due in October 2026.",
+      "The government accepted a 3.5% September 2026 award for advisory pay points, except for a 5% Rest-of-England UQ1 increase. The Order came into force on 6 November 2026 and applies from 1 September.",
       "Teacher pay awards run with the school year (1 September), not with the April tax year.",
       "Your own increase is usually larger than the headline figure because scale progression is applied on top of the award.",
       "The School Teachers' Review Body (STRB) recommends, but the Secretary of State makes the final decision and can depart from it.",
@@ -55,7 +55,7 @@ export const policyPages: PageContent[] = [
       { kind: "callout", tone: "info", title: "School year, not tax year", text: "Unlike almost every other public sector award, teacher pay rises take effect on 1 September rather than 1 April. That means the award crosses two financial years, and your P60 for any given tax year blends two different salaries." },
 
       { kind: "h2", text: "The 2026/27 award: 3.5% from 1 September" },
-      { kind: "p", text: "For 2026/27 the government accepted the STRB's recommendation of **3.5%** for all advisory points other than Rest-of-England UQ1, which receives **5%**. The Pay Order is due in October 2026, so these are government-accepted advisory points, not described here as in force before it is laid. Because the award is percentage-based, the cash value grows as you move up the scale. Here is what it means at the points most teachers occupy." },
+      { kind: "p", text: "For 2026/27 the government accepted the STRB's recommendation of **3.5%** for all advisory points other than Rest-of-England UQ1, which receives **5%**. The Order came into force on 6 November 2026, with pay provisions applying from 1 September. Because the award is percentage-based, the cash value grows as you move up the scale. Here is what it means at the points most teachers occupy." },
       { kind: "table", caption: "What the 3.5% award is worth in cash (England, excluding London)", head: ["Pay point", "2025/26 salary", "2026/27 salary", "Cash increase"], rows: [
         ["M1", "£32,916", "£34,069", "+£1,152"],
         ["M4", "£39,556", "£40,941", "+£1,384"],
@@ -92,7 +92,7 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "If November arrives and your salary still matches the old scale, chase it formally. Maintained schools have no discretion to postpone the award, and academy trusts that claim to follow the STPCD should honour it too. A quick comparison using the current [pay scale tables](/teacher-pay-scale/) is usually enough evidence to get it fixed." },
 
       { kind: "h2", text: "Wales, Scotland and Northern Ireland" },
-      { kind: "p", text: "England's STRB process and Wales's IWPRB process are separate. Wales publishes its own advisory values and implementation updates, so do not infer Welsh pay from the England award. Scotland and Northern Ireland also negotiate separately through their own systems." },
+      { kind: "p", text: "England's STRB process and Wales's IWPRB process are separate. Wales publishes its own statutory pay and conditions document, so do not infer Welsh pay from the England award. Scotland and Northern Ireland also negotiate separately through their own systems." },
       { kind: "p", text: "Practically, this means a 'UK teacher pay rise' headline is always really four stories. If you teach in England, only the STPCD figure matters for your contract if you work in a maintained school." },
 
       { kind: "h2", text: "Academies: bound in practice, not in law" },
@@ -105,11 +105,11 @@ export const policyPages: PageContent[] = [
     faq: [
       { question: "When does the teacher pay rise start?", answer: "The award takes effect on 1 September, the start of the school year. Depending on your school's payroll cut-off, it may appear on your September payslip or arrive as arrears in October or November." },
       { question: "When will the next teacher pay rise be announced?", answer: "In a typical year the STRB report and government decision arrive between March and July, and the updated STPCD is published in late August. The 2026/27 round was settled earlier than usual because it formed part of a two-year deal announced in summer 2026." },
-      { question: "What is the teacher pay rise for 2026?", answer: "The government-accepted September 2026 advisory award is 3.5%, except for a 5% Rest-of-England UQ1 increase; the Pay Order is due in October 2026. On the England main scale that lifts M1 to £34,069 and M6 to £46,940." },
+      { question: "What is the teacher pay rise for 2026?", answer: "The government-accepted September 2026 advisory award is 3.5%, except for a 5% Rest-of-England UQ1 increase. The Order came into force on 6 November 2026 and applies from 1 September. On the England main scale that lifts M1 to £34,069 and M6 to £46,940." },
       { question: "Will there be a teacher pay rise in 2027?", answer: "Yes. The 2026 settlement was a two-year deal worth around 6.6% across both years, which implies a further award of roughly 3% in September 2027. The exact figure will be confirmed in the 2027/28 STPCD." },
       { question: "Why is my pay rise bigger than 3.5%?", answer: "Because scale progression stacks on top of the award. A teacher moving up one point on the main pay range in the same September receives the 3.5% award plus the point increase — typically 6% to 7% in total." },
       { question: "Do academies have to give the pay rise?", answer: "Not legally. Academies are exempt from the STPCD's pay provisions, but most trusts adopt the national award voluntarily and many reference it in employment contracts. Check your trust's pay policy." },
-      { question: "Does the pay rise apply in Wales, Scotland and Northern Ireland?", answer: "Each nation has its own process. Wales's 2026/27 advisory figures come through the IWPRB and Welsh Government; Scotland and Northern Ireland also negotiate separately. Always check the relevant national publication." },
+      { question: "Does the pay rise apply in Wales, Scotland and Northern Ireland?", answer: "Each nation has its own process. Wales uses a separate statutory 2026/27 Core Pay Scale; Scotland and Northern Ireland also negotiate separately. Always check the relevant national publication." },
       { question: "Is the pay rise applied before or after tax?", answer: "Before. The award lifts your gross salary, and income tax, National Insurance and pension contributions are calculated on the new figure. Use a take-home calculator to see the net effect." },
       { question: "How much is the teacher pay rise per month after tax?", answer: "A mid-scale M4 teacher gains roughly £1,384 gross a year from the 2026/27 award, which is about £80–£90 extra take-home per month once tax, National Insurance and pension contributions are applied. The exact figure depends on your pension tier and student loan plan, so model your own position rather than relying on averages." },
       { question: "Do supply teachers get the pay rise?", answer: "Yes, where pay is linked to the national scale. Daily-rate supply cover calculated from the STPCD rises with the award, though agencies may take time to update their rates." },
@@ -211,7 +211,7 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "With a multi-year deal in place, the 2027/28 figure is largely signposted rather than open. That makes this a good year to plan promotion moves deliberately: crossing into the upper pay range or the leadership spine compounds every future award. Our [financial planning hub](/teacher-financial-planning/) sets out how the pieces fit together, and the [leadership pay scale guide](/leadership-pay-scale/) shows what the L-spine pays." },
     ],
     faq: [
-      { question: "What is the teacher pay rise for 2026?", answer: "The Government accepted a 3.5% award for England from 1 September 2026. The published England points are advisory until the relevant Pay Order is in force. On the rest-of-England main scale, M1 is £34,069 and M6 is £46,940." },
+      { question: "What is the teacher pay rise for 2026?", answer: "The Government accepted a 3.5% award for England from 1 September 2026. The England Order is in force, with pay provisions applying from 1 September 2026. On the rest-of-England main scale, M1 is £34,069 and M6 is £46,940." },
       { question: "When will the teacher pay rise be paid?", answer: "It takes effect from 1 September 2026. Some schools applied it to September payslips directly; others paid arrears in October or November depending on payroll cut-off dates." },
       { question: "Is there a teacher pay rise calculator for 2026/27?", answer: "Yes. Use the pay rise calculator on this site to see the 3.5% uplift applied to any pay point, including the effect on take-home pay after tax, National Insurance and pension contributions." },
       { question: "How much is M4 after the 2026 pay rise?", answer: "£40,941 in England outside London, up £1,384 from £39,556. Fringe, outer London and inner London figures are higher." },
@@ -370,21 +370,21 @@ export const policyPages: PageContent[] = [
     keyTakeaways: [
       "Qualified teacher pay starts at £34,069 (England/Wales outside London) but £41,729 in inner London.",
       "Scotland's Main Grade Scale starts at £36,159 for probationers with a different structure and negotiating body.",
-      "Northern Ireland remains the lowest-paying nation, from £32,188.",
+      "Northern Ireland remains the lowest-paying nation, from £32,916.",
       "Teachers' annual salaries are paid across twelve months, including school holidays.",
       "Take-home pay depends on tax, NI of 8%, pension contributions of 7.4% to 12%, and student loans.",
     ],
     blocks: [
       { kind: "h2", text: "The headline numbers by nation" },
-      { kind: "p", text: "Each nation sets its own scale, so the fastest way to answer 'how much do teachers get paid in the UK' is to compare starting and top-of-main-scale salaries side by side." },
-      { kind: "table", caption: "Main scale starting and top points by nation, 2026/27", head: ["Nation", "M1 start", "M6 top"], rows: [
+      { kind: "p", text: "Each nation sets its own scale, so the fastest way to answer 'how much do teachers get paid in the UK' is to compare starting pay and the top of each main or core scale." },
+      { kind: "table", caption: "Main or core scale starting and top points by nation", head: ["Nation", "Starting point", "Top main or core point"], rows: [
         ["England (excl. London)", "£34,069", "£46,940"],
-        ["Wales", "£34,069", "£46,940"],
+        ["Wales (Core Pay Scale)", "£34,912 (C1)", "£53,760 (C8)"],
         ["Inner London", "£41,729", "£54,131"],
         ["Scotland", "£36,159 (probationer)", "£54,453"],
-        ["Northern Ireland", "£32,188", "£44,342"],
+        ["Northern Ireland", "£32,916", "£43,830"],
       ]},
-      { kind: "p", text: "Above the main range the nations diverge further: England and Wales run an Upper Pay Range to £52,835 plus a leadership spine reaching £148,829, Scotland has no Upper Pay Range; its closed Chartered Teacher spine remains protected for existing holders, and Northern Ireland tops its upper range at £50,085. Our [UK-wide pay scale tables](/teacher-pay-scale/) list every point." },
+      { kind: "p", text: "Above the main range the nations diverge further: England’s Upper Pay Range reaches £52,835 outside London, while Wales’s Core Pay Scale reaches £53,760 at C8. Scotland has no Upper Pay Range, and Northern Ireland’s UPS 3 is £50,876. Our [UK-wide pay scale tables](/teacher-pay-scale/) list every point." },
 
       { kind: "h2", text: "England: ranges, regions and progression" },
       { kind: "p", text: "English teacher pay is organised into ranges rather than fixed steps: schools place teachers anywhere within the Main Pay Range based on experience, then move them annually through their pay policy. The [salary guides](/teacher-salary-uk/) break down what each role actually earns. Three structural features matter more than the raw numbers." },
@@ -415,11 +415,10 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "The four-band structure exists because recruitment economics differ radically across the country. Inner London's £41,729 starting salary sounds generous until housing costs are applied; the outer and fringe bands taper the premium as distance from the centre grows. Teachers comparing a fringe job against a suburban one should compare total packages — pensionable allowances like TLRs add to the gap, and travel costs eat into it differently at each band. The [part-time pay calculator](/part-time-teacher-pay-calculator/) handles pro-rata versions of these comparisons." },
 
       { kind: "h2", text: "Upper Pay Range across the nations" },
-      { kind: "table", caption: "Upper range points U1 to U3 by nation, 2026/27", head: ["Nation", "U1", "U3"], rows: [
+      { kind: "table", caption: "England and Northern Ireland upper ranges", head: ["Region", "First upper point", "Top upper point"], rows: [
         ["England (excl. London)", "£49,134", "£52,835"],
-        ["Inner London", "£59,649", "£64,683"],
-        ["Wales", "£49,134", "£52,835"],
-        ["Northern Ireland", "£46,589", "£50,085"],
+        ["Inner London", "£59,650", "£64,684"],
+        ["Northern Ireland", "£47,390", "£50,876"],
       ]},
       { kind: "p", text: "Scotland has no direct equivalent to the Upper Pay Range. It uses the [SNCT Main Grade Scale](/teacher-pay-scale-scotland/), with separate spines for promoted posts and protected Chartered Teacher pay for existing holders." },
 
@@ -435,12 +434,12 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "Independent schools set pay freely; many match or beat the state scale, others trade salary for prestige or smaller classes. International schools quoting in sterling-equivalents frequently advertise packages 20% to 50% above UK scales, though benefits vary wildly and pension access usually differs. When comparing any offer against UK state pay, anchor on the STPCD point you currently hold and adjust for pension value — the guaranteed TPS benefit is worth far more than its headline contribution rate suggests, as our [pension guide](/teacher-pension/) quantifies." },
     ],
     faq: [
-      { question: "How much do teachers get paid in the UK?", answer: "Starting salaries run from £32,188 in Northern Ireland to £41,729 in inner London for 2026/27. Most of England and Wales starts at £34,069, rising to £46,940 at the top of the main range." },
+      { question: "How much do teachers get paid in the UK?", answer: "Starting salaries run from £32,916 in Northern Ireland to £41,729 in inner London for 2026/27. Outside London, England starts at £34,069 and reaches £46,940 at M6. Wales uses C1–C8, from £34,912 to £53,760." },
       { question: "Do teachers get paid during school holidays?", answer: "Yes. Salaried teachers receive their annual salary in twelve equal monthly payments, so summer and other holidays are fully paid. Only daily-rate supply work goes unpaid during breaks." },
       { question: "Which UK nation pays teachers the most?", answer: "Inner London pays the highest headline salaries, followed by outer London and the fringe. Scotland's scale edges out equivalent non-London England points at the top of the main range." },
       { question: "How much is a qualified teacher's salary after tax?", answer: "An M1 teacher on £34,069 keeps roughly £2,180 a month after tax, National Insurance and pension contributions. Higher points and student loans shift the figure; use a take-home calculator for precision." },
       { question: "Is Scottish teacher pay different from England?", answer: "Yes. Scotland negotiates through the SNCT and uses a Main Grade Scale from point 0 (probationer) to point 5, not England’s main or upper pay ranges." },
-      { question: "Do teachers in Wales earn the same as England?", answer: "No. Wales has its own IWPRB-negotiated advisory scale. For 2026/27, the Wales values and main-range labels differ from England's." },
+      { question: "Do teachers in Wales earn the same as England?", answer: "No. Wales uses its own statutory Core Pay Scale C1–C8, with different values and labels from England." },
       { question: "What is the highest teacher salary in the UK?", answer: "Classroom teachers top out around £52,835 to £64,683 depending on region. Leadership posts extend to £148,829 at L43 in England, with inner London heads reaching higher still." },
       { question: "Are teachers paid weekly or monthly?", answer: "Almost universally monthly, typically on the same date each month. Supply teachers engaged daily are the main exception, being paid per session worked." },
       { question: "Does the London weighting apply to pensions?", answer: "Yes. Regional weighting forms part of pensionable salary, so inner London teachers build slightly larger TPS benefits for the same service length." },

@@ -8,6 +8,7 @@ import {
   pointsForScale,
   regionLabel,
   resolvePayPointId,
+  resolvePayScaleId,
   type Region,
   type ScaleId,
 } from "@/data/teacher-pay-scales";
@@ -81,12 +82,12 @@ export default function TeacherPayCalculator({
       const nextRegion = sharedRegion && allRegions.includes(sharedRegion) && !preset.lockRegion ? sharedRegion : region;
       const available = availableScales(nextRegion);
       const requestedScale = sharedScale && !preset.lockScale ? sharedScale : scale;
-      // Old Scottish links for unavailable scales had no salary; open the main grade instead.
-      const nextScale = available.includes(requestedScale) ? requestedScale : "main";
+      const resolvedScale = resolvePayScaleId(requestedScale, nextRegion);
+      const nextScale = available.includes(resolvedScale) ? resolvedScale : "main";
       const sharedPoint = params.get("point");
       if (nextRegion !== region) setRegion(nextRegion);
       if (nextScale !== scale) setScale(nextScale);
-      if (sharedPoint && requestedScale === nextScale) {
+      if (sharedPoint && resolvedScale === nextScale) {
         const resolvedId = resolvePayPointId(nextScale, nextRegion, sharedPoint);
         if (pointsForScale(nextScale, nextRegion).some((point) => point.id === resolvedId)) setPointId(resolvedId);
       }
@@ -233,7 +234,8 @@ export default function TeacherPayCalculator({
               onChange={(e) => {
                 const next = e.target.value as Region;
                 setRegion(next);
-                const nextScale = availableScales(next).includes(scale) ? scale : "main";
+                const resolvedScale = resolvePayScaleId(scale, next);
+                const nextScale = availableScales(next).includes(resolvedScale) ? resolvedScale : "main";
                 setScale(nextScale);
                 const first = pointsForScale(nextScale, next)[0];
                 if (first) setPointId(first.id);
@@ -300,7 +302,7 @@ export default function TeacherPayCalculator({
           {!isScotland && (
             <>
               <div>
-                <label className="field-label" htmlFor="tp-tlr">TLR payment actually awarded (£/yr)</label>
+                <label className="field-label" htmlFor="tp-tlr">{region === "northern-ireland" ? "Teaching allowance actually awarded (£/yr)" : "TLR payment actually awarded (£/yr)"}</label>
                 <input
                   id="tp-tlr"
                   className="field-input"
@@ -312,7 +314,7 @@ export default function TeacherPayCalculator({
                 <p className="mt-1 text-xs text-ink/55">
                   {region === "england" || region === "fringe" || region === "outer-london" || region === "inner-london"
                     ? "For England TLR1/2, enter the payment awarded for your responsibility share. From 1 September 2026, it is not automatically pro-rated by FTE."
-                    : "Enter the yearly TLR payment actually awarded by your employer."
+                    : "Enter the annual payment actually awarded by your employer."
                   }
                 </p>
               </div>
@@ -414,7 +416,7 @@ export default function TeacherPayCalculator({
           <p className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-ink/75">
             {region === "scotland"
               ? "Scotland uses SNCT pay scales and Scottish Teachers’ Pension Scheme rates. Separate Scottish allowances are not included."
-              : "Northern Ireland uses its own pay scale and Teachers’ Pension Scheme rates."}
+              : "Northern Ireland uses the grant-aided school scales effective 1 September 2025 (DE Circular 2026/07) and its own Teachers’ Pension Scheme rates."}
           </p>
         )}
 

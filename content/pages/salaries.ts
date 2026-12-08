@@ -41,7 +41,7 @@ export const salaryPages: PageContent[] = [
     keyTakeaways: [
       "Qualified classroom pay in England runs £34,069 (M1) to £52,835 (U3) outside London, and £41,729 to £64,683 in inner London.",
       "Scotland’s Main Grade Scale runs from £36,159 during probation to £54,453 at point 5.",
-      "Northern Ireland pays the least of the four nations, starting at £32,188 and topping out at £50,085.",
+      "Northern Ireland pays the least of the four nations, starting at £32,916 and topping out at £50,876.",
       "The average classroom teacher earns around £45,000, but that headline hides a gap of more than £7,000 between inner London and much of the rest of England.",
       "Allowances change lives: a TLR 1 adds £10,531 to £17,819, SEN allowances add up to £5,690, and an M6 teacher with a mid-range TLR 1 out-earns many assistant heads.",
       "Take-home is roughly 76% of gross on M1, falling to about 71% by U3 as pension tiers and higher-rate tax bite.",
@@ -50,13 +50,13 @@ export const salaryPages: PageContent[] = [
       { kind: "h2", text: "How much does a teacher make a year?" },
       { kind: "p", text: "A teacher in England makes £34,069 a year at the start of their career (M1) and up to £52,835 a year at the top of the classroom scale (U3) outside London in 2026/27 — £41,729 to £64,683 in inner London. That is gross, full-time pay before pension, tax and National Insurance; take-home is roughly £26,000 to £37,700 a year. TLRs and leadership posts lift earnings above those figures, as the tables below set out." },
       { kind: "h2", text: "Teacher salary UK at a glance" },
-      { kind: "p", text: "There is no single UK teacher salary. Pay is set by four separate systems: England and Wales follow the School Teachers' Pay and Conditions Document (STPCD), Scotland negotiates through the SNCT, and Northern Ireland runs its own scale. The same job, done to the same standard, pays materially different amounts depending on which side of a border you teach." },
+      { kind: "p", text: "There is no single UK teacher salary. Pay is set by four separate systems: England and Wales use separate statutory pay and conditions documents, Scotland negotiates through the SNCT, and Northern Ireland runs its own scale. The same job, done to the same standard, pays materially different amounts depending on which side of a border you teach." },
       { kind: "table", caption: "Qualified teacher salary range by nation, 2026/27", head: ["Nation", "Starting salary", "Top of classroom scale", "Gap"], rows: [
         ["England (outside London)", "£34,069", "£52,835", "£18,767"],
         ["England (inner London)", "£41,729", "£64,683", "£22,955"],
-        ["Wales", "£34,069", "£52,835", "£18,767"],
+        ["Wales (Core Pay Scale)", "£34,912", "£53,760", "£18,848"],
         ["Scotland (Main Grade)", "£36,159 (probationer)", "£54,453 (point 5)", "£18,294"],
-        ["Northern Ireland", "£32,188", "£50,085", "£17,897"],
+        ["Northern Ireland", "£32,916", "£50,876", "£17,960"],
       ]},
       { kind: "p", text: "All figures are full-time gross before deductions. To see what any point on any nation's scale looks like after tax, pension and National Insurance, run it through the [teacher pay calculator](/teacher-pay-calculator/)." },
 
@@ -132,7 +132,7 @@ export const salaryPages: PageContent[] = [
       { question: "How much does a teacher earn per month in the UK?", answer: "Roughly £2,169 net per month on M1 outside London, £2,809 on M6, and £3,138 on U3, assuming full-time work and membership of the Teachers' Pension Scheme. Inner London adds several hundred pounds a month at every point." },
       { question: "What is an M6 teacher salary?", answer: "£46,940 outside London in 2026/27 — the top of the Main Pay Range, normally reached after about six years. Inner London pays £54,131 at M6, outer London £52,241. M6 matters because moving to the Upper Pay Range requires a threshold application from there." },
       { question: "Do private school teachers earn more than state school teachers?", answer: "Sometimes, but not reliably. Independent schools set their own pay, and leading schools pay well above state scales, while smaller ones pay similar or less. They also frequently offer smaller class sizes and accommodation instead of headline salary. There is no statutory scale to compare against." },
-      { question: "Is teacher pay different in Scotland, Wales and Northern Ireland?", answer: "Yes. Wales publishes its own 2026/27 advisory scale, with £34,912 at M2 to £48,226 at M6. Scotland and Northern Ireland use separate scales and negotiating systems." },
+      { question: "Is teacher pay different in Scotland, Wales and Northern Ireland?", answer: "Yes. Wales uses the statutory Core Pay Scale, from £34,912 at C1 to £53,760 at C8. Scotland and Northern Ireland use separate scales and negotiating systems." },
       { question: "What is the highest a classroom teacher can earn without leadership?", answer: "In England, £52,835 (U3) outside London and £64,683 in inner London. Lead Practitioner roles extend that to £81,860 outside London for teachers who stay classroom-based, and TLRs add £727 to £17,819 on top of any point." },
       { question: "Do teachers get paid during the summer holidays?", answer: "Salaried classroom teachers are paid a monthly twelfth all year, so yes — holiday periods are paid as normal. Supply teachers engaged day-to-day are not: they only earn for days worked, which is why their effective annual income varies enormously." },
       { question: "Is the unqualified teacher salary different?", answer: "Yes. Unqualified teachers earned £23,732 to £36,494 outside London in 2026/27 on a six-point range. Many academies pay above this, and unqualified staff who gain QTS move straight onto the main range." },
@@ -245,7 +245,7 @@ export const salaryPages: PageContent[] = [
       { question: "Why do Glassdoor and Indeed show different averages?", answer: "They blend advertised vacancies (which skew towards shortage posts), agency supply rates (which annualise unreliably) and adjacent roles like teaching assistants. Official DfE workforce statistics are the accurate source for actual earnings." },
       { question: "Is the average teacher salary higher than the UK median wage?", answer: "Yes, modestly. The full-time UK median sits around £37,000, so the average classroom teacher out-earns it by roughly £8,000 — though the comparison weakens once you account for teachers' longer working hours during term time and the postgraduate study required to enter." },
       { question: "Does the average include allowances like TLRs?", answer: "Official averages count all taxable pay including allowances, since TLR recipients report them as salary. That lifts the average slightly: roughly a third of classroom teachers receive a TLR or SEN allowance at any given time." },
-      { question: "Which country of the UK pays teachers the most on average?", answer: "England, driven by London weighting. Inner London's scale tops out at £64,683 for classroom teachers against £52,839 in Scotland and £50,085 in Northern Ireland. Scotland starts higher but caps lower, so career-stage changes who wins the comparison." },
+      { question: "Which country of the UK pays teachers the most on average?", answer: "England, driven by London weighting. Inner London reaches £64,684 at U3. For comparison, the top rates are £54,453 on Scotland’s Main Grade Scale, £53,760 at C8 in Wales and £50,876 at UPS 3 in Northern Ireland. These scale points do not establish actual average earnings." },
     ],
     updated: "2026-10-09",
     sources: SOURCES,
@@ -314,7 +314,7 @@ export const salaryPages: PageContent[] = [
         ["M6", "£46,940", "£48,479", "£52,241", "£54,131"],
         ["Top classroom (U3)", "£52,835", "£54,327", "£58,119", "£64,683"],
       ]},
-      { kind: "p", text: "Wales has its own IWPRB-negotiated advisory scale, so use the Wales table rather than a rest-of-England point when comparing a primary teaching salary. Scotland and Northern Ireland also use separate systems." },
+      { kind: "p", text: "Wales has its own statutory Welsh scale, so use the Wales table rather than a rest-of-England point when comparing a primary teaching salary. Scotland and Northern Ireland also use separate systems." },
 
       { kind: "h2", text: "The average primary teacher salary, decoded" },
       { kind: "p", text: "Average primary school teacher salary searches return figures around £44,000-£45,000, marginally below secondary. Three compositional effects explain it: higher part-time share lowers FTE-weighted averages, thinner TLR distribution removes allowance income, and the primary workforce skews slightly younger in many trusts. None of this means primary teachers are paid less per point — they are not." },
@@ -363,12 +363,12 @@ export const salaryPages: PageContent[] = [
     faq: [
       { question: "How much does a primary school teacher earn in the UK?", answer: "Between £34,069 (starting) and £52,835 (top classroom point) outside London in 2026/27, with inner London paying £41,729 to £64,683. Add-ons like TLRs of £3,651 to £17,819 sit on top for teachers holding responsibility posts." },
       { question: "Do primary teachers earn less than secondary teachers?", answer: "No — both phases use identical national scales. Secondary average earnings run slightly higher only because more TLR and leadership posts exist per teacher there, and fewer primary staff work full-time." },
-      { question: "What is the starting salary for a primary school teacher?", answer: "£34,069 outside London, £41,729 in inner London, paid from day one of the ECT induction year. Wales matches England's figures; Scotland starts probationers at £36,159 on its own scale." },
+      { question: "What is the starting salary for a primary school teacher?", answer: "£34,069 outside London, £41,729 in inner London, paid from day one of the ECT induction year. Wales starts at £34,912 at C1; Scotland starts probationers at £36,159 on its own scale." },
       { question: "Can a primary teacher earn over £50,000?", answer: "Yes. Reaching U3 gives £52,835 outside London and £58,119+ in London without any management duties. With a TLR 1 or a leadership post, £60,000-£75,000+ is achievable while remaining school-based." },
       { question: "Is a reception teacher paid differently?", answer: "No. Reception is taught by teachers on the same pay scale as Year 6 staff. Some schools attach TLRs to early years leadership, but the base salary is identical." },
       { question: "How does part-time primary pay work?", answer: "Your pay point is multiplied by your FTE fraction. A 0.6 FTE teacher on M4 receives £24,564. Progression, threshold access and pension accrual all continue proportionally without penalty." },
       { question: "What do primary headteachers earn?", answer: "Anywhere from about £55,000 at a very small school to £90,000+ at a large primary, set within the £53,586-£148,829 leadership spine according to school size and the governing body's chosen range." },
-      { question: "Do primary teachers in Wales and Scotland earn differently?", answer: "Yes. Wales's 2026/27 advisory main range is £34,912 at M2 to £48,226 at M6. Scotland uses a separate SNCT scale, and Northern Ireland has its own settlement." }
+      { question: "Do primary teachers in Wales and Scotland earn differently?", answer: "Yes. Wales's statutory Core Pay Scale runs from £34,912 at C1 to £53,760 at C8. Scotland uses a separate SNCT scale, and Northern Ireland has its own settlement." }
     ],
     updated: "2026-10-09",
     sources: SOURCES,
@@ -438,7 +438,7 @@ export const salaryPages: PageContent[] = [
         ["U3", "£52,835", "£54,327", "£58,119", "£64,683"],
         ["U3 + mid TLR 1", "≈£65,000", "≈£66,500", "≈£70,300", "≈£76,800"],
       ]},
-      { kind: "p", text: "Wales matches the rest-of-England column. Scottish secondary teachers at the top of the SNCT Main Grade Scale earn £54,453 before any additional pay. Northern Ireland uses a separate scale." },
+      { kind: "p", text: "Wales has its own Core Pay Scale, from £34,912 at C1 to £53,760 at C8. Scottish secondary teachers at the top of the SNCT Main Grade Scale earn £54,453 before any additional pay. Northern Ireland uses a separate scale." },
 
       { kind: "h2", text: "Sixth form and 'high school' questions" },
       { kind: "p", text: "Teaching A-levels attracts no separate rate: sixth-form duties fall inside the standard contract, though 11-18 schools often attach their biggest TLRs to sixth-form-facing roles like heads of year 13 or UCAS coordinators. Searches for high school teacher salary uk mostly arrive from readers using American vocabulary — England has no 'high school' category, and any page quoting US dollar figures or $60k averages describes a different system entirely. The correct comparison set is the [secondary phase data here](/secondary-school-teacher-salary/) and the [average across all phases](/average-teacher-salary-uk/)." },
@@ -519,15 +519,15 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "What is the starting salary for teachers in the UK?" },
-      { kind: "p", text: "In England and Wales the answer is fixed by statute: **£34,069** outside London, £35,602 on the fringe, £39,196 outer London and £41,729 inner London. Every qualified teacher enters at point M1 of the [main pay range](/main-pay-range/) regardless of phase or subject. The Scottish probationer rate is £36,159; Northern Ireland starts lowest at £32,188." },
+      { kind: "p", text: "For maintained schools in England the minimum is: **£34,069** outside London, £35,602 on the fringe, £39,196 outer London and £41,729 inner London. England's [Main Pay Range](/main-pay-range/) starts at M1; Wales uses its own Core Pay Scale, starting at £34,912 at C1. The Scottish probationer rate is £36,159; Northern Ireland starts lowest at £32,916." },
       { kind: "table", caption: "Teacher starting salary by nation and region, 2026/27", head: ["Where you teach", "Starting salary"], rows: [
         ["England (outside London)", "£34,069"],
         ["England (London fringe)", "£35,602"],
         ["England (outer London)", "£39,196"],
         ["England (inner London)", "£41,729"],
-        ["Wales", "£34,069"],
+        ["Wales (C1)", "£34,912"],
         ["Scotland (probation)", "£36,159"],
-        ["Northern Ireland", "£32,188"],
+        ["Northern Ireland", "£32,916"],
       ]},
 
       { kind: "h2", text: "ECT salary: your first two years" },
@@ -600,7 +600,7 @@ export const salaryPages: PageContent[] = [
 { kind: "p", text: "Finally, protect your induction-year finances with two small habits. First, screenshot every payslip into a dedicated folder — payroll errors around reduced-timetable funding and pension tiering surface months later, and contemporaneous records resolve them instantly. Second, diarise your progression conversation for each autumn term; automatic does not mean unattended, and the ECTs who mention M2 movement explicitly are never the ones who discover it was skipped." },
     ],
     faq: [
-      { question: "What is the starting salary for a teacher in the UK?", answer: "£34,069 in England and Wales outside London in 2026/27, rising to £41,729 in inner London. Scotland pays probationers £36,159; Northern Ireland starts at £32,188. All figures are full-time gross." },
+      { question: "What is the starting salary for a teacher in the UK?", answer: "£34,069 in England outside London in 2026/27, rising to £41,729 in inner London. Wales starts at £34,912 on C1. Scotland pays probationers £36,159; Northern Ireland starts at £32,916. All figures are full-time gross." },
       { question: "How much does a newly qualified teacher earn?", answer: "A newly qualified teacher earns £34,069 in England outside London in 2026/27 (M1), rising to £36,042 in year two (M2). Inner London NQTs start at £41,729. Take-home is roughly £2,169 net per month outside London." },
       { question: "Do ECTs earn less than qualified teachers?", answer: "No. ECTs are fully qualified and paid at the standard M1 and M2 points, £34,069 then £36,042. The reduced timetable they receive is funded separately and does not reduce salary." },
       { question: "How much does a newly qualified teacher take home per month?", answer: "Roughly £2,169 net per month outside London on M1, or about £2,560 inner London, assuming full-time work and Teachers' Pension Scheme membership." },
@@ -1399,7 +1399,7 @@ export const salaryPages: PageContent[] = [
         ["Outer London", "£39,196", "≈£62,100"],
         ["Inner London", "£41,729", "≈£68,700"],
       ]},
-      { kind: "p", text: "Wales publishes its own advisory pay and allowance figures; Scotland's SNCT structure includes its own additional-support-needs arrangements rather than the English allowance mechanism." },
+      { kind: "p", text: "Wales publishes its own statutory pay and allowance figures; Scotland's SNCT structure includes its own additional-support-needs arrangements rather than the English allowance mechanism." },
 
       { kind: "h2", text: "Common mistakes SEN teachers make with pay" },
       { kind: "ul", items: [
