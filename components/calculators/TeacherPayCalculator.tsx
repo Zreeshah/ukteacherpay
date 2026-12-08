@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   allRegions,
+  availableScales,
+  labelForScale,
   pointsForScale,
   regionLabel,
-  scaleLabel,
+  resolvePayPointId,
   type Region,
   type ScaleId,
 } from "@/data/teacher-pay-scales";
@@ -14,14 +16,6 @@ import { calculateTakeHome, type TakeHomeInput } from "@/lib/payroll";
 import { projectTakeHome } from "@/lib/take-home-scenarios";
 import { gbp, gbp2, pct } from "@/lib/format";
 import PlannerCta from "@/components/PlannerCta";
-
-const SCALES: ScaleId[] = [
-  "main",
-  "upper",
-  "unqualified",
-  "lead-practitioner",
-  "leadership",
-];
 
 const LOAN_PLANS: Exclude<StudentLoanPlan, "none">[] = [
   "plan1",
@@ -45,8 +39,11 @@ export default function TeacherPayCalculator({
   preset?: CalcPreset;
 }) {
   const [region, setRegion] = useState<Region>(preset.region ?? "england");
-  const [scale, setScale] = useState<ScaleId>(preset.scale ?? "main");
-  const [pointId, setPointId] = useState<string>(preset.point ?? "M1");
+  const [scale, setScale] = useState<ScaleId>(() => {
+    const choices = availableScales(preset.region ?? "england");
+    return preset.scale && choices.includes(preset.scale) ? preset.scale : "main";
+  });
+  const [pointId, setPointId] = useState<string>(preset.point ?? "");
   const [ftePercent, setFtePercent] = useState("100");
   const [tlr, setTlr] = useState("");
   const [sen, setSen] = useState("");
@@ -64,10 +61,13 @@ export default function TeacherPayCalculator({
   const points = useMemo(() => pointsForScale(scale, region), [scale, region]);
 
   const active = useMemo(() => {
-    return points.find((p) => p.id === pointId) ?? points[0];
-  }, [points, pointId]);
+    const resolvedId = resolvePayPointId(scale, region, pointId);
+    return points.find((p) => p.id === resolvedId) ?? points[0];
+  }, [points, pointId, scale, region]);
+  const activeId = active?.id;
 
-  const scotlandOrNi = region === "scotland" || region === "northern-ireland";
+  const isScotland = region === "scotland";
+  const scotlandOrNi = isScotland || region === "northern-ireland";
   const pensionRegion = region === "scotland" || region === "northern-ireland" ? region : "england-wales";
   const pensionLabel = teacherPensionConfigs[pensionRegion].label;
   const regime = taxResidence === "auto" ? (region === "scotland" ? "scotland" : "ruk") : taxResidence;
@@ -79,11 +79,17 @@ export default function TeacherPayCalculator({
       const sharedRegion = params.get("region") as Region | null;
       const sharedScale = params.get("scale") as ScaleId | null;
       const nextRegion = sharedRegion && allRegions.includes(sharedRegion) && !preset.lockRegion ? sharedRegion : region;
-      const nextScale = sharedScale && SCALES.includes(sharedScale) && !preset.lockScale ? sharedScale : scale;
+      const available = availableScales(nextRegion);
+      const requestedScale = sharedScale && !preset.lockScale ? sharedScale : scale;
+      // Old Scottish links for unavailable scales had no salary; open the main grade instead.
+      const nextScale = available.includes(requestedScale) ? requestedScale : "main";
       const sharedPoint = params.get("point");
       if (nextRegion !== region) setRegion(nextRegion);
       if (nextScale !== scale) setScale(nextScale);
-      if (sharedPoint && pointsForScale(nextScale, nextRegion).some((point) => point.id === sharedPoint)) setPointId(sharedPoint);
+      if (sharedPoint && requestedScale === nextScale) {
+        const resolvedId = resolvePayPointId(nextScale, nextRegion, sharedPoint);
+        if (pointsForScale(nextScale, nextRegion).some((point) => point.id === resolvedId)) setPointId(resolvedId);
+      }
       const fields: Array<[string, (value: string) => void]> = [
         ["fte", setFtePercent], ["tlr", setTlr], ["sen", setSen], ["avc", setAvc],
         ["compareSalary", setComparisonSalary], ["compareFte", setComparisonFtePercent], ["growth", setAnnualBasePayChange],
@@ -111,10 +117,10 @@ export default function TeacherPayCalculator({
       const params = new URLSearchParams();
       params.set("region", region);
       params.set("scale", scale);
-      params.set("point", pointId);
+      if (activeId !== undefined) params.set("point", activeId);
       params.set("fte", ftePercent);
-      if (tlr) params.set("tlr", tlr);
-      if (sen) params.set("sen", sen);
+      if (!isScotland && tlr) params.set("tlr", tlr);
+      if (!isScotland && sen) params.set("sen", sen);
       if (avc) params.set("avc", avc);
       params.set("pension", String(inPension));
       if (taxResidence !== "auto") params.set("tax", taxResidence);
@@ -126,15 +132,15 @@ export default function TeacherPayCalculator({
       window.history.replaceState(null, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
     }, 0);
     return () => window.clearTimeout(timeout);
-  }, [region, scale, pointId, ftePercent, tlr, sen, avc, inPension, taxResidence, loan, postgrad, comparisonSalary, comparisonFtePercent, annualBasePayChange]);
+  }, [region, scale, activeId, ftePercent, isScotland, tlr, sen, avc, inPension, taxResidence, loan, postgrad, comparisonSalary, comparisonFtePercent, annualBasePayChange]);
 
   const calculatorInput = useMemo<TakeHomeInput | null>(() => {
     if (!active) return null;
     return {
       fteSalary: active.salary,
       fraction: Math.max(0, Math.min(150, Number(ftePercent) || 0)) / 100,
-      allowances: Number(sen) || 0,
-      tlr: Number(tlr) || 0,
+      allowances: isScotland ? 0 : Number(sen) || 0,
+      tlr: isScotland ? 0 : Number(tlr) || 0,
       regime,
       pensionRegion,
       inPension,
@@ -142,7 +148,7 @@ export default function TeacherPayCalculator({
       postgradLoan: postgrad,
       avcAnnual: (Number(avc) || 0) * 12,
     };
-  }, [active, ftePercent, tlr, sen, regime, pensionRegion, inPension, loan, postgrad, avc]);
+  }, [active, ftePercent, isScotland, tlr, sen, regime, pensionRegion, inPension, loan, postgrad, avc]);
 
   const result = useMemo(() => calculatorInput && calculateTakeHome(calculatorInput), [calculatorInput]);
   const comparison = useMemo(() => {
@@ -172,18 +178,18 @@ export default function TeacherPayCalculator({
     return (
       <div className="card p-6">
         <p className="text-sm text-ink/70">
-          {scaleLabel[scale]} is not published for {regionLabel[region]}. Choose
+          {labelForScale(scale, region)} is not published for {regionLabel[region]}. Choose
           another scale or region.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {SCALES.map((s) => (
+          {availableScales(region).map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setScale(s)}
               className="rounded-lg border border-ink/15 px-3 py-1.5 text-sm hover:border-accent-strong"
             >
-              {scaleLabel[s]}
+              {labelForScale(s, region)}
             </button>
           ))}
         </div>
@@ -227,7 +233,9 @@ export default function TeacherPayCalculator({
               onChange={(e) => {
                 const next = e.target.value as Region;
                 setRegion(next);
-                const first = pointsForScale(scale, next)[0];
+                const nextScale = availableScales(next).includes(scale) ? scale : "main";
+                setScale(nextScale);
+                const first = pointsForScale(nextScale, next)[0];
                 if (first) setPointId(first.id);
               }}
             >
@@ -251,8 +259,8 @@ export default function TeacherPayCalculator({
                 if (first) setPointId(first.id);
               }}
             >
-              {SCALES.map((s) => (
-                <option key={s} value={s}>{scaleLabel[s]}</option>
+              {availableScales(region).map((s) => (
+                <option key={s} value={s}>{labelForScale(s, region)}</option>
               ))}
             </select>
           </div>
@@ -289,35 +297,39 @@ export default function TeacherPayCalculator({
             </p>
           </div>
 
-          <div>
-            <label className="field-label" htmlFor="tp-tlr">TLR payment actually awarded (£/yr)</label>
-            <input
-              id="tp-tlr"
-              className="field-input"
-              inputMode="decimal"
-              placeholder="e.g. 3651"
-              value={tlr}
-              onChange={(e) => setTlr(e.target.value)}
-            />
-            <p className="mt-1 text-xs text-ink/55">
-              {region === "england" || region === "fringe" || region === "outer-london" || region === "inner-london"
-                ? "For England TLR1/2, enter the payment awarded for your responsibility share. From 1 September 2026, it is not automatically pro-rated by FTE."
-                : "Enter the yearly TLR payment actually awarded by your employer."
-              }
-            </p>
-          </div>
+          {!isScotland && (
+            <>
+              <div>
+                <label className="field-label" htmlFor="tp-tlr">TLR payment actually awarded (£/yr)</label>
+                <input
+                  id="tp-tlr"
+                  className="field-input"
+                  inputMode="decimal"
+                  placeholder="e.g. 3651"
+                  value={tlr}
+                  onChange={(e) => setTlr(e.target.value)}
+                />
+                <p className="mt-1 text-xs text-ink/55">
+                  {region === "england" || region === "fringe" || region === "outer-london" || region === "inner-london"
+                    ? "For England TLR1/2, enter the payment awarded for your responsibility share. From 1 September 2026, it is not automatically pro-rated by FTE."
+                    : "Enter the yearly TLR payment actually awarded by your employer."
+                  }
+                </p>
+              </div>
 
-          <div>
-            <label className="field-label" htmlFor="tp-sen">SEN allowance (£/yr)</label>
-            <input
-              id="tp-sen"
-              className="field-input"
-              inputMode="decimal"
-              placeholder="e.g. 2885"
-              value={sen}
-              onChange={(e) => setSen(e.target.value)}
-            />
-          </div>
+              <div>
+                <label className="field-label" htmlFor="tp-sen">SEN allowance (£/yr)</label>
+                <input
+                  id="tp-sen"
+                  className="field-input"
+                  inputMode="decimal"
+                  placeholder="e.g. 2885"
+                  value={sen}
+                  onChange={(e) => setSen(e.target.value)}
+                />
+              </div>
+            </>
+          )}
 
           <div>
             <label className="field-label" htmlFor="tp-loan">Student loan plan</label>
@@ -401,7 +413,7 @@ export default function TeacherPayCalculator({
         {scotlandOrNi && (
           <p className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-ink/75">
             {region === "scotland"
-              ? "Scotland uses SNCT pay scales and Scottish Teachers’ Pension Scheme rates."
+              ? "Scotland uses SNCT pay scales and Scottish Teachers’ Pension Scheme rates. Separate Scottish allowances are not included."
               : "Northern Ireland uses its own pay scale and Teachers’ Pension Scheme rates."}
           </p>
         )}

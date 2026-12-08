@@ -74,7 +74,7 @@ export const extraPages: PageContent[] = [
         "**Deferred service stays put** — you can leave STPS service deferred in Scotland while accruing in the TPS, claiming each separately.",
         "**Election windows** — transfer elections have time limits after joining the new scheme, so raise it with the new administrator in your first term, not your last.",
       ]},
-      { kind: "callout", tone: "info", title: "Chartered Teacher changes the salary input", text: "Scotland's Chartered Teacher route (currently £52,539) pays more than England's UPS3, which flows straight into bigger 1/57ths. The salary side is covered in the [Scottish pay scale guide](/teacher-pay-scale-scotland/); the pension side follows the same 1/57th mechanics." },
+      { kind: "callout", tone: "info", title: "Chartered Teacher changes the salary input", text: "Existing holders on the protected Chartered Teacher spine should use their own pensionable pay. The [Scottish pay scale guide](/teacher-pay-scale-scotland/) lists the current rates. The Chartered Teacher programme is closed." },
 
       { kind: "h2", text: "The projection caveat that matters most" },
       { kind: "p", text: "The [pension calculator](/teacher-pension-calculator/) models the shared CARE mechanics accurately for Scottish teachers — accrual, revaluation and retirement ages are the same. What it cannot model is the Scottish contribution band or any SPPA-specific factor. Use it for the pension projection; use SPPA's own tools and statements for contribution and reduction figures." },

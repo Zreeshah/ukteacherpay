@@ -1,4 +1,6 @@
 import { teacherPaySources } from "@/data/teacher-pay-source-ledger";
+import { scotlandScaleSource, scotlandTeacherSpines } from "@/data/teacher-pay-scales";
+import { gbp, gbp2 } from "@/lib/format";
 import type { PageContent } from "../types";
 
 const UPDATED = "2026-08-23";
@@ -35,7 +37,7 @@ export const payScalePages: PageContent[] = [
       "The government accepted a 3.5% September 2026 advisory award for all points other than Rest-of-England UQ1, which has a 5% increase; the Pay Order is due in October.",
       "Classroom teacher pay in England runs from £34,069 (M1, rest of England) to £64,684 (U3, inner London).",
       "England has four pay bands: rest of England, London fringe, outer London and inner London — worth up to £7,660 more at M1.",
-      "Scotland uses the separate SNCT scale (£34,539 to £48,516 on the main scale) with no upper pay range; Northern Ireland runs lower at £32,188 to £44,342.",
+      "Scotland uses the separate SNCT Main Grade Scale (£36,159 to £54,453) with no upper pay range; Northern Ireland runs lower at £32,188 to £44,342.",
       "Academies can set their own pay scales, but many track the government-accepted advisory points.",
     ],
     blocks: [
@@ -55,17 +57,17 @@ export const payScalePages: PageContent[] = [
       { kind: "p", text: "For context across recent years, the pattern has been large awards in 2023 and 2024 followed by smaller ones, so a teacher who started in 2021 has seen their scale point rise materially faster than inflation over some stretches and fall behind over others. Our [teacher pay rise guide](/teacher-pay-rise/) tracks the full history and the arithmetic behind each award." },
       { kind: "callout", tone: "info", title: "Use a Wales-specific table", text: "Wales negotiates through the Independent Welsh Pay Review Body and publishes distinct 2026/27 advisory points, including a main range labelled M2–M6. Use the [Wales pay-scale guide](/teacher-pay-scale-wales/) rather than England's table." },
 
-      { kind: "h2", text: "Main Pay Range 2026/27: all regions" },
+      { kind: "h2", text: "Main Pay Range 2026/27: England and Northern Ireland" },
       { kind: "p", text: "The main pay range is where nearly every qualified teacher starts. Progression is normally automatic, one point per year based on performance management, so most teachers reach M6 within six years." },
-      { kind: "table", caption: "Main Pay Range (M1–M6) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "Scotland*", "N. Ireland"], rows: [
-        ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "£34,539", "£32,188"],
-        ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£36,426", "£34,037"],
-        ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£38,361", "£36,271"],
-        ["M4", "£40,941", "£42,513", "£45,673", "£47,961", "£42,336", "£38,669"],
-        ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£45,468", "£41,109"],
-        ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£48,516", "£44,342"],
+      { kind: "table", caption: "Main Pay Range (M1–M6) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
+        ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "£32,188"],
+        ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£34,037"],
+        ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£36,271"],
+        ["M4", "£40,941", "£42,513", "£45,673", "£47,961", "£38,669"],
+        ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£41,109"],
+        ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£44,342"],
       ]},
-      { kind: "p", text: "*Scotland's points are the nearest SNCT equivalents; the Scottish spine is negotiated separately and has its own structure. A full-time **M6 teacher salary is £46,940** in the rest of England — the figure most people mean by the top of the \"ordinary\" classroom scale. What that turns into after tax is covered in our take-home pay breakdowns." },
+      { kind: "p", text: "Scotland uses [SNCT points 0–5](/teacher-pay-scale-scotland/) and Wales uses its own [M2–M6 scale](/teacher-pay-scale-wales/); neither appears in this table. A full-time **M6 teacher salary is £46,940** in the rest of England — the figure most people mean by the top of the \"ordinary\" classroom scale. What that turns into after tax is covered in our take-home pay breakdowns." },
 
       { kind: "h2", text: "Upper Pay Range 2026/27" },
       { kind: "p", text: "Teachers who demonstrate sustained high-quality teaching cross the threshold onto the upper pay range. There are only three points, and movement along them is performance-based rather than automatic." },
@@ -74,7 +76,7 @@ export const payScalePages: PageContent[] = [
         ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£48,303"],
         ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,085"],
       ]},
-      { kind: "p", text: "Scotland has no upper pay range; experienced teachers progress instead towards the Chartered Teacher grade at **£52,539**. The mechanics of crossing the threshold, and how schools justify refusing applications, are on the [upper pay range page](/upper-pay-range/)." },
+      { kind: "p", text: "Scotland has no upper pay range. The separate [SNCT Chartered Teacher spine](/teacher-pay-scale-scotland/) is protected for existing holders, not open to new entrants. The mechanics of crossing the threshold, and how schools justify refusing applications, are on the [upper pay range page](/upper-pay-range/)." },
 
       { kind: "h2", text: "Unqualified teachers and other ranges" },
       { kind: "p", text: "The unqualified teacher range starts far lower — **£23,732 (UQ1)** in the rest of England — but six points take it to **£36,494**, which overlaps the bottom of the qualified main range. Inner London unqualified teachers run from £29,336 to £42,429." },
@@ -127,10 +129,10 @@ export const payScalePages: PageContent[] = [
     ],
     faq: [
       { question: "What are the teacher pay scales for 2026/27?", answer: "In England the main pay range runs from £34,069 (M1) to £46,940 (M6) in the rest of England, rising to £41,729–£54,131 in inner London. The upper pay range runs £49,134–£52,835 outside London. All advisory points rose 3.5% from September 2026, except Rest-of-England UQ1, which rose 5%; the 2026 Pay Order is due in October." },
-      { question: "What is an M6 teacher salary?", answer: "A full-time M6 teacher earns £46,940 in the rest of England, £48,479 on the London fringe, £52,241 in outer London and £54,131 in inner London for 2026/27. Scotland's top main-scale point is equivalent at £48,516 and Northern Ireland's at £44,342." },
+      { question: "What is an M6 teacher salary?", answer: "A full-time M6 teacher earns £46,940 in the rest of England, £48,479 on the London fringe, £52,241 in outer London and £54,131 in inner London for 2026/27. The top of Scotland's separate Main Grade Scale is point 5 (£54,453); Northern Ireland's top main-scale rate is £44,342." },
       { question: "Do academies have to follow the teacher pay scale?", answer: "No. The STPCD ranges are statutory for maintained schools; academies and free schools can set their own pay policies. In practice most academies continue to track the statutory points, but some use them as reference points rather than fixed steps." },
       { question: "How often do teachers move up the pay scale?", answer: "Qualified teachers normally progress one main-range point per year for six years (M1 to M6), subject to passing appraisal. Movement onto and within the upper pay range is discretionary and performance-based, so many teachers stay longer on a single upper point." },
-      { question: "Is the teacher pay scale the same in Scotland?", answer: "No. Scotland negotiates through the Scottish Negotiating Committee for Teachers. Its 2026/27 main scale runs £34,539 to £48,516, there is no upper pay range, and experienced teachers instead progress towards the Chartered Teacher grade at £52,539." },
+      { question: "Is the teacher pay scale the same in Scotland?", answer: "No. Scotland negotiates through the Scottish Negotiating Committee for Teachers. Its Main Grade Scale runs £36,159 to £54,453 across points 0–5 from 1 August 2026. There is no Upper Pay Range; the separate Chartered Teacher spine is protected for existing holders." },
       { question: "What is the highest classroom teacher salary without leadership?", answer: "On the mainstream scales, U3 in inner London at £64,684 is the highest standard classroom rate in the UK. Lead practitioner roles push higher — up to £92,043 in inner London — while remaining classroom-based." },
       { question: "Do teachers get paid more in London?", answer: "Yes. Inner London pays £7,660 more than the rest of England at M1 and £11,848 more at U3. Outer London and the fringe sit in between. The bands are set by the school's location, not where the teacher lives." },
       { question: "Are TLR payments added to basic scale salary?", answer: "Yes. TLR 1, 2 and 3 payments (£727 to £17,819 depending on tier) and SEN allowances (£2,885 to £5,690) are paid on top of scale salary, and both count as pensionable pay in the Teachers' Pension Scheme." },
@@ -229,7 +231,7 @@ export const payScalePages: PageContent[] = [
       { kind: "h2", text: "Scotland, Wales and NI: different settlements" },
       { kind: "ul", items: [
         "**Wales** negotiates through the IWPRB and publishes separate advisory points; see the [Wales table](/teacher-pay-scale-wales/).",
-        "**Scotland** runs the SNCT negotiating machinery with its own spine: the main scale runs £34,539 to £48,516, with Chartered Teacher at £52,539.",
+        "**Scotland** runs the SNCT negotiating machinery with its own spine: the main scale runs £36,159 to £54,453 across points 0–5 from 1 August 2026.",
         "**Northern Ireland** remains lowest: £32,188 at the bottom of the main range rising to £44,342 at the top, with an upper range of £46,589 to £50,085.",
       ]},
       { kind: "p", text: "Because the devolved settlements are negotiated separately, the 3.5% headline is not guaranteed to match outside England and Wales. We keep dedicated pages for [Scotland](/teacher-pay-scale-scotland/) and [Northern Ireland](/ni-teacher-pay-scale/) so you can track each settlement separately." },
@@ -249,7 +251,7 @@ export const payScalePages: PageContent[] = [
         ["Outer London", "£39,196", "≈£1,325"],
         ["London Fringe", "£35,602", "≈£1,204"],
         ["Rest of England & Wales", "£34,069", "≈£1,152"],
-        ["Scotland", "£34,539", "separate settlement"],
+        ["Scotland (probationer)", "£36,159", "separate settlement"],
         ["N. Ireland", "£32,188", "separate settlement"],
       ]},
       { kind: "callout", tone: "info", title: "Percentages preserve relativities by design", text: "Because everyone moves together, no region gains ground on another from the award itself. Regional gaps only shift when negotiating bodies settle different percentages — which is why devolved years matter." },
@@ -320,7 +322,7 @@ export const payScalePages: PageContent[] = [
         ["M5", "£43,529", "£45,070", "£48,438", "£50,666", "£43,529", "£41,109"],
         ["M6", "£46,940", "£48,479", "£52,241", "£54,131", "£46,940", "£44,342"],
       ]},
-      { kind: "p", text: "Scotland negotiates separately through the SNCT; its nearest equivalents run £34,539 to £48,516. Wales also publishes a separate advisory scale; see the [Wales pay table](/teacher-pay-scale-wales/)." },
+      { kind: "p", text: "Scotland negotiates separately through the SNCT; its separate Main Grade Scale runs £36,159 to £54,453 across points 0–5. Wales also publishes a separate advisory scale; see the [Wales pay table](/teacher-pay-scale-wales/)." },
 
       { kind: "h2", text: "What each step from M1 to M6 is worth" },
       { kind: "p", text: "This is where the main range quietly outperforms most careers' early earnings. Annual progression steps are worth two to three times the typical cost-of-living award:" },
@@ -401,7 +403,7 @@ export const payScalePages: PageContent[] = [
       { question: "Can a school refuse my M-point increment?", answer: "It can, but only by applying its published pay policy criteria after appraisal. A refusal must follow due process — evidence, moderation and the right to appeal to the pay committee — not just a head's discretion." },
       { question: "Does part-time work affect progression through the main range?", answer: "No. You progress a point each year like anyone else; only your pay is pro-rated by your FTE fraction. A 0.6 FTE teacher on M4 earns £24,564 (derived from the £40,941 full-time point)." },
       { question: "How long do teachers stay on the main pay range?", answer: "Most reach M6 within six years of qualifying. From M6 you either remain a classroom teacher, apply to cross the threshold onto the upper range, or take on TLR or leadership responsibilities that raise pay further." },
-      { question: "Is the main pay range different in Scotland?", answer: "Yes. Scotland uses the SNCT scale with nearest-equivalent points from £34,539 to £48,516, plus a Chartered Teacher grade at £52,539 instead of England's upper pay range structure." },
+      { question: "Is the main pay range different in Scotland?", answer: "Yes. Scotland uses SNCT points 0–5, from £36,159 to £54,453, and does not use England's Upper Pay Range." },
       { question: "Do TLR payments stack onto main range salary?", answer: "Yes. TLR 2 payments (£3,651–£8,913) and TLR 1 payments (£10,531–£17,819) are paid on top of your scale point and count as pensionable pay in the Teachers' Pension Scheme." },
     ],
     sources: [
@@ -438,7 +440,7 @@ export const payScalePages: PageContent[] = [
       "Inner London tops out at £64,684 — the highest standard classroom salary in UK state schools.",
       "Crossing from M6 to U1 delivers an immediate £2,195 rise in the rest of England.",
       "Movement within the upper range is discretionary: many teachers stay years on a single point.",
-      "Scotland has no UPS equivalent; Chartered Teacher at £52,539 plays the nearest role.",
+      "Scotland has no UPS equivalent. The separate Chartered Teacher spine is protected for existing holders.",
     ],
     blocks: [
       { kind: "h2", text: "What the upper pay range is" },
@@ -451,7 +453,7 @@ export const payScalePages: PageContent[] = [
         ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£48,303"],
         ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,085"],
       ]},
-      { kind: "p", text: "Wales currently matches the England figures. Scotland has no upper range at all — its experienced teachers progress towards the SNCT Chartered Teacher grade of £52,539 instead, which sits between England's U2 and U3 outside London." },
+      { kind: "p", text: "Wales currently matches the England figures. Scotland has no Upper Pay Range. Existing holders on the closed SNCT Chartered Teacher spine have protected pay." },
 
       { kind: "h2", text: "Crossing the threshold: M6 to U1" },
       { kind: "p", text: "Application happens through your school's threshold round, normally after your sixth year. The statutory bar is **sustained high-quality teaching** judged against your school's published criteria — typically two successful appraisal cycles plus evidence across teaching quality, outcomes and professional development." },
@@ -515,7 +517,7 @@ export const payScalePages: PageContent[] = [
       { kind: "table", caption: "Experienced classroom ceilings compared, 2026/27", head: ["Nation", "Mechanism", "Ceiling"], rows: [
         ["England & Wales", "Upper Pay Range", "£52,835 (U3)"],
         ["Inner London", "Upper Pay Range", "£64,684 (U3)"],
-        ["Scotland", "Chartered Teacher", "£52,539"],
+        ["Scotland", "Chartered Teacher (protected spine)", "£56,142–£66,759"],
         ["Northern Ireland", "Upper range", "£50,085"],
       ]},
 
@@ -540,7 +542,7 @@ export const payScalePages: PageContent[] = [
       { question: "How do I move from M6 to the upper pay range?", answer: "Apply through your school's threshold round, normally after six years. You must show sustained high-quality teaching against published criteria — usually two successful appraisal cycles of evidence. Success moves you to U1 with an immediate pay rise of roughly £2,200 outside London." },
       { question: "Do teachers automatically progress from U1 to U3?", answer: "No. Unlike the main range, all upper-range progression is discretionary and performance-based. Many teachers remain on one point for years; moving schools is the most common trigger for a fresh assessment." },
       { question: "Can my school refuse my upper pay range application?", answer: "Yes, if you don't meet its published criteria, but the refusal must be evidence-based, linked to the pay policy, and open to appeal. Indefinite deferrals without reasons are challengeable via grievance." },
-      { question: "Is there an upper pay range in Scotland?", answer: "No. Scotland's SNCT structure has no UPS. Experienced teachers instead work towards Chartered Teacher status, which pays £52,539 in 2026/27 — between England's U2 and U3 rates outside London." },
+      { question: "Is there an upper pay range in Scotland?", answer: "No. Scotland's SNCT structure has no UPS. The separate Chartered Teacher spine pays £56,142–£66,759 for protected existing holders from 1 August 2026, but is not open to new entrants." },
       { question: "Does part-time work affect the upper pay range?", answer: "Your UPR status is unaffected and you apply like anyone else. Salary is simply the relevant point multiplied by your FTE fraction, and progression decisions use the same appraisal standards." },
       { question: "Is UPS3 more than some leadership jobs pay?", answer: "Often yes at entry level. The leadership spine begins at £53,586 in the rest of England — barely above U3 — so experienced classroom teachers with a TLR 1 can out-earn assistant heads on lower leadership points." },
     ],
@@ -1275,7 +1277,7 @@ export const payScalePages: PageContent[] = [
       { kind: "ul", items: [
         "**Assuming Wales follows whatever England does automatically** — Wales has a separate body, separate point structure and separate decision.",
         "**Applying London banding logic** — none exists in Wales; national rates apply everywhere in the country.",
-        "**Mixing up Scottish comparisons** — Scotland's SNCT structure differs fundamentally, including Chartered Teacher instead of UPS.",
+        "**Mixing up Scottish comparisons** — Scotland uses separate SNCT pay points and has no Upper Pay Range.",
         "**Reading English-only union pages** — several unions publish separate Welsh tables; check the document's scope before quoting figures.",
       ]},
 
@@ -1357,104 +1359,44 @@ export const payScalePages: PageContent[] = [
     calculator: "pay-scale",
     calculatorPreset: { region: "scotland" },
     intro:
-      "Scotland runs its own teaching world: a separate negotiating committee, a different scale structure and no upper pay range at all. For 2026/27 the SNCT main scale runs from £34,539 to £48,516, with Chartered Teacher status reaching £52,539. This page maps every figure and explains what makes the Scottish system genuinely distinct.",
+      "From 1 August 2026, Scotland’s SNCT Main Grade Scale runs from £36,159 at point 0 (probationer) to £54,453 at point 5. These are full-time gross salaries. Scotland uses its own pay points, not England’s M1–M6 or Upper Pay Range.",
     keyTakeaways: [
-      "Scottish main scale 2026/27 runs £34,539 to £48,516 across six points.",
-      "Chartered Teacher pays £52,539 — Scotland's route beyond the classroom ceiling instead of England's UPS.",
-      "Pay is negotiated by the Scottish Negotiating Committee for Teachers (SNCT), not England's STRB.",
-      "One national scale applies everywhere from Edinburgh to Shetland — no regional banding.",
-      "Probationer teachers complete a paid induction year, unlike England's ECT two-year structure.",
+      "The probationer rate is £36,159; points 1–5 run from £43,383 to £54,453.",
+      "At point 5, 50% FTE gives £27,226.50 gross a year before deductions or any additional payments.",
+      "The Chartered Teacher spine remains in place for protected existing holders; the programme is closed.",
+      "Lead Teacher, Principal Teacher and headship posts have separate SNCT spines.",
     ],
     blocks: [
-      { kind: "h2", text: "How Scottish teacher pay is negotiated" },
-      { kind: "p", text: "The **Scottish Negotiating Committee for Teachers** brings together COSLA employers, the Scottish Government and unions including the EIS. Agreements land in the SNCT Handbook rather than any UK-wide document, so Scottish settlements can and do diverge from English ones. The EIS publishes current [salary scales](https://www.eis.org.uk/pay-and-conditions-of-service/salary-scales) each round." },
-
-      { kind: "h2", text: "The Scottish main pay scale 2026/27" },
-      { kind: "table", caption: "SNCT main scale 2026/27 vs England & Wales equivalents", head: ["Point", "Scotland", "England & Wales", "Difference"], rows: [
-        ["1 (M1)", "£34,539", "£34,069", "+£471"],
-        ["2 (M2)", "£36,426", "£36,042", "+£384"],
-        ["3 (M3)", "£38,361", "£38,400", "−£39"],
-        ["4 (M4)", "£42,336", "£40,941", "+£1,396"],
-        ["5 (M5)", "£45,468", "£43,529", "+£1,939"],
-        ["6 (M6)", "£48,516", "£46,940", "+£1,577"],
+      { kind: "h2", text: "The Scottish Main Grade Scale 2026/27" },
+      { kind: "table", caption: "SNCT Main Grade Scale from 1 August 2026", head: ["SNCT point", "Full-time annual gross", "Annual gross at 50% FTE"], rows:
+        scotlandTeacherSpines.main.map((salary, point) => [
+          point === 0 ? "0 (Probationer)" : String(point), gbp(salary), gbp2(salary / 2),
+        ]),
+      },
+      { kind: "p", text: "Use the point on your contract or payslip. Apply your contracted FTE to the full-time salary to estimate base pay: at point 5, £54,453 × 0.50 = £27,226.50 gross a year. Gross pay is not the amount paid into your bank: Scottish income tax, National Insurance and any pension deductions still apply." },
+      { kind: "p", text: "The SNCT negotiates national pay for Scottish council schools. This table uses the 1 August 2026 rates; older payslips may use a previous column in the SNCT salary tables. If you’re comparing an offer in England, compare actual pay rather than mapping an SNCT point to an M point." },
+      { kind: "h2", text: "Scottish pay spines beyond the Main Grade Scale" },
+      { kind: "table", caption: "Other SNCT classroom and promoted-post spines from 1 August 2026", head: ["Spine", "Points", "Full-time annual gross"], rows: [
+        ["Chartered Teacher (protected spine)", "1–6", "£56,142–£66,759"],
+        ["Lead Teacher", "1–3", "£61,818–£87,810"],
+        ["Principal Teacher", "1–8", "£59,367–£76,617"],
+        ["Depute Headteachers and Headteachers", "1–19", "£67,332–£124,365"],
       ]},
-      { kind: "p", text: "Point labels differ between systems, so treat the comparison as nearest-equivalent rather than exact mapping. The pattern matters: Scotland starts slightly ahead and pulls clearly in front mid-scale." },
-
-      { kind: "h2", text: "Beyond point 6: Chartered Teacher, not UPS" },
-      { kind: "p", text: "There is no upper pay range in Scotland. Experienced teachers who want progression without management pursue **Chartered Teacher** status, paying **£52,539** for 2026/27 — sitting between England's U2 (£50,956) and U3 (£52,835). The route involves sustained professional learning and accreditation rather than a single threshold application." },
-      { kind: "table", caption: "Where Scotland sits against England's experienced rates", head: ["Stage", "Scotland", "England equivalent"], rows: [
-        ["Top of main scale", "£48,516", "£46,940 (M6)"],
-        ["Experienced classroom grade", "£52,539 (Chartered Teacher)", "£49,134–£52,835 (U1–U3)"],
-      ]},
-
-      { kind: "h2", text: "What else works differently in Scotland" },
-      { kind: "ul", items: [
-        "**One national scale** — no London-style zones; Glasgow and Galashiels pay identically.",
-        "**Paid probation year** — new teachers complete a guaranteed induction year with salary, rather than England's two-year ECT period on the main range.",
-        "**35-hour week agreement** — contractual hours differ from England's structures, changing the effective hourly picture.",
-        "**Different union landscape** — the EIS dominates negotiation, versus NEU/NASUWT pluralism in England.",
-      ]},
-      { kind: "callout", tone: "info", title: "Pension differences exist too", text: "Scottish teachers are in the Scottish Teachers' Superannuation Scheme, administered separately from the TPS. Our pension guides cover the English scheme; check SPPA materials for Scottish specifics." },
-
-      { kind: "h2", text: "Common mistakes when reading Scottish salaries" },
-      { kind: "ul", items: [
-        "**Mapping points 1-to-1 onto M-points** — the spines evolved separately and step sizes differ.",
-        "**Expecting UPS terminology** — 'UPS' searches in a Scottish context usually mean Chartered Teacher questions.",
-        "**Assuming England's pay award percentages apply** — each SNCT round settles independently.",
-        "**Ignoring the probation year** — first-year earnings patterns differ fundamentally from England's ECT years.",
-      ]},
-
-      { kind: "h2", text: "Step values up the Scottish scale" },
-      { kind: "table", caption: "Progression gains on the SNCT main scale, 2026/27", head: ["Step", "Salary change", "Gain"], rows: [
-        ["1 → 2", "£34,539 → £36,426", "+£1,887"],
-        ["2 → 3", "£36,426 → £38,361", "+£1,935"],
-        ["3 → 4", "£38,361 → £42,336", "+£3,975"],
-        ["4 → 5", "£42,336 → £45,468", "+£3,132"],
-        ["5 → 6", "£45,468 → £48,516", "+£3,048"],
-      ]},
-      { kind: "callout", tone: "info", title: "The point 3 to 4 jump dwarfs the rest", text: "Nearly £4,000 separates points 3 and 4 — the Scottish spine concentrates reward mid-career rather than tapering evenly. Teachers approaching point 3 should treat the following year's appraisal as their highest-stakes of the main scale." },
-      { kind: "h2", text: "The Chartered Teacher route in practice" },
-      { kind: "p", text: "Chartered Teacher status is Scotland's answer to a question England answers with the UPS: how do excellent classroom teachers progress without becoming managers? The Scottish route demands sustained accredited professional learning beyond standard CLPL, assessed against national expectations rather than a single threshold application. It pays £52,539 for 2026/27 and carries genuine standing in Scottish schools. Weigh the investment honestly: it competes for the same evenings as depute-headship training, and unlike England's discretionary upper-range movement, Chartered Teacher accreditation travels with you nationally once earned." },
-      { kind: "h2", text: "Moving between the Scottish and English systems" },
-      { kind: "p", text: "Cross-border moves happen constantly, so the mechanics are well trodden. Your scale history transfers as experience credit rather than a literal point mapping — Scottish point 4 lands near English M4/M5 depending on the school's assessment. Pension schemes differ: the Scottish Teachers' Superannuation Scheme is administered separately from the Teachers' Pension Scheme covering England and Wales, so a mid-career border crossing creates two pots with different rules rather than one continuous record. Take scheme-specific advice before resigning either side; our [pension guides](/teacher-pension/) cover the English scheme's side of that conversation. Salary-wise, compare destinations using the [UK regional map](/teacher-pay-map/) rather than headline averages." },
-
-      { kind: "h2", text: "Probationer-year finances, Scottish style" },
-      { kind: "p", text: "Scotland's guaranteed induction year gives probationers salaried, supported teaching at the first SNCT point — £34,539 for 2026/27 — rather than England's two-year ECT structure with its appraisal intensivity. Financial planning differs accordingly: one known salary from day one simplifies budgeting, though temporary-post uncertainty after the induction year catches many new teachers off guard. Build the job-search into spring of the induction year itself. New teachers arriving from English ITT should also note pension enrolment starts immediately under the Scottish scheme, beginning a separate accrual record that matters enormously decades later." },
-      { kind: "h2", text: "The SNCT calendar and when settlements land" },
-      { kind: "p", text: "Scottish negotiations typically conclude with implementation alongside the April academic-financial year rather than England's September cycle — a structural difference that surprises south-of-the-border readers checking Scottish tables in autumn expecting movement. Interim arrangements and multi-year deals have occasionally shifted timing further. Practical implication: Scottish salary planning runs half a year offset from English comparisons, so align months carefully when benchmarking offers across the border using our [England tables](/teacher-pay-scale/) and [regional map](/teacher-pay-map/)." },
-      { kind: "h2", text: "Leadership beyond the classroom spine" },
-      { kind: "p", text: "Scotland structures promoted-post salaries around specific roles — principal teacher, faculty head, depute headteacher, headteacher — with duties-based definitions rather than England's generic 43-point leadership group. Progression therefore follows job changes more visibly than spine movement, and acting-up arrangements carry defined rates. Aspiring leaders should map expected vacancy flow in their subject and region early; Scottish promotion timing concentrates where faculties consolidate. None of this touches classroom-scale entitlements covered above, but it shapes the decade after point 6 — and the Chartered Teacher alternative remains the classroom-bound answer to that same decade." },
-      { kind: "h2", text: "Island and remote realities" },
-      { kind: "p", text: "One national scale means Shetland pays identically to Shawlands. Remote schools combat resulting recruitment gaps through discretionary inducements — relocation support, remote-allowance experiments, housing assistance via local authorities — varying dramatically by council. Teachers considering island posts should negotiate practicalities explicitly: housing availability dominates salary in those calculations, and councils hold differing schemes. The national uniformity cuts both ways: unmatched simplicity for most, unresolved friction for the periphery." },
-
-      { kind: "h2", text: "Comparing Scottish offers: subject and scarcity effects" },
-      { kind: "p", text: "National uniformity notwithstanding, Scottish schools deploy the same discretionary toolkit as anywhere else when scarcity bites. STEM vacancies in particular attract packages combining placement credit for industry experience, accelerated access to responsibility payments, and occasional relocation assistance via council schemes. Because the SNCT spine fixes classroom rates tightly, differentiation concentrates in those discretionary channels rather than base pay — meaning candidates who negotiate quietly and document carefully capture real value without disturbing collegiality. Bring evidence of prior relevant work, request written confirmation of placement decisions, and treat any verbal inducement as pending until contracted. The pattern will feel familiar to anyone who has read our England guides closely: statute sets the floor, discretion sets the deal, documentation decides the disputes. Scotland simply runs narrower discretion over a firmer floor, which cuts both ways depending on your negotiating appetite and subject area." },
-
-      { kind: "h2", text: "Scottish scale questions answered briefly" },
-      { kind: "ul", items: [
-        "**'Why does point 4 jump so much?'** SNCT spine design concentrates reward at the mid-career step; plan appraisals accordingly.",
-        "**'Do I keep UPS if moving north?'** There is no UPS to keep — experience transfers as credit toward Scottish placement instead.",
-        "**'Is Chartered Teacher worth the study load?'** It is the only classroom-bound route past point 6 in Scotland, so the alternative is management.",
-        "**'When do Scottish awards apply?'** Typically April-aligned rather than September — check each settlement's circular for its effective date.",
-      ]},
+      { kind: "p", text: "The Chartered Teacher programme was discontinued. Under the SNCT rules, teachers already on the spine have personal pay protection conditional on undertaking the extended role. It is not an automatic progression route from point 5 and not the Scottish equivalent of applying for England’s Upper Pay Range." },
+      { kind: "p", text: "The national rates do not vary by city. Check your contract for any separate payments and use the [Scottish Public Pensions Agency](https://pensions.gov.scot/teachers) for pension scheme details." },
     ],
     faq: [
-      { question: "What is the teacher pay scale in Scotland for 2026/27?", answer: "The SNCT main scale runs from £34,539 at point 1 to £48,516 at point 6, with Chartered Teacher status at £52,539. One national scale applies across all of Scotland with no regional variations." },
-      { question: "Do Scottish teachers earn more than English ones?", answer: "At the top of the main scale yes — £48,516 versus £46,940 — though the very start of the scale is within £500. Beyond the classroom ceiling, Chartered Teacher (£52,539) sits inside England's upper range span (£49,134–£52,835)." },
-      { question: "Why does Scotland not have an upper pay scale?", answer: "The SNCT structure never adopted England's UPS model. Instead, experienced teachers progress towards Chartered Teacher accreditation, which rewards sustained professional learning rather than a threshold application after six years." },
-      { question: "Who decides teacher pay in Scotland?", answer: "The Scottish Negotiating Committee for Teachers — employers (COSLA), the Scottish Government and teaching unions — agrees pay through collective bargaining recorded in the SNCT Handbook, entirely separately from England's STRB process." },
-      { question: "What do newly qualified teachers earn in Scotland?", answer: "Probationer teachers start on the first SNCT point, £34,539 for 2026/27, completing a salaried induction year. In England the comparable first main-range point is £34,069 but within a two-year ECT framework." },
-      { question: "Is there London weighting for Scottish teachers?", answer: "No remote-area or city weighting exists on the SNCT scale — one national rate applies from Dumfries to Lerwick. Housing cost differences between Scottish cities are far smaller than London's gradient in any case." },
-      { question: "Which union represents Scottish teachers on pay?", answer: "The Educational Institute of Scotland (EIS) is the largest and sits on the SNCT, alongside other unions. Its published salary scales are the practical reference most Scottish teachers use each year." },
-      { question: "Does the Scottish scale include leadership pay?", answer: "Yes — Scottish headship and depute posts sit on separate SNCT salary arrangements outside the classroom spine, structured differently from England's 43-point leadership group. Check the SNCT Handbook for current ranges." },
+      { question: "What is the teacher pay scale in Scotland for 2026/27?", answer: "From 1 August 2026 the SNCT Main Grade Scale runs from £36,159 at point 0 (probationer) to £54,453 at point 5. Points 1–5 start at £43,383." },
+      { question: "What does a teacher on Scottish point 5 earn at 50% FTE?", answer: "The full-time point 5 salary is £54,453. At 50% FTE, that gives £27,226.50 annual base pay before tax, pension or other deductions." },
+      { question: "Does Scotland have an Upper Pay Range?", answer: "No. Scotland doesn’t use England’s Upper Pay Range. The SNCT still publishes a Chartered Teacher spine for protected existing holders, but the programme is closed." },
+      { question: "Who decides Scottish teacher pay?", answer: "The Scottish Negotiating Committee for Teachers (SNCT) brings together teaching unions, local government and the Scottish Government. Its handbook publishes the agreed rates and effective dates." },
     ],
     sources: [
-      { label: "SNCT — Scottish Negotiating Committee for Teachers", url: "https://www.snct.org.uk/" },
-      { label: "EIS — Current Salary Scales", url: "https://www.eis.org.uk/pay-and-conditions-of-service/salary-scales" },
-      { label: "SSTA — Salary Scales", url: "https://ssta.org.uk/salaryscales/" },
-      { label: "STPCD 2026 (comparison figures)", url: "https://www.gov.uk/government/publications/school-teachers-pay-and-conditions" },
+      { label: "SNCT Handbook, Appendix 2.1: Salary tables", url: scotlandScaleSource },
+      { label: "SNCT Handbook, §1.28: Chartered Teacher pay protection", url: "https://www.snct.org.uk/wiki/details/part-2-section-1" },
+      { label: "EIS: Current Salary Scales", url: "https://www.eis.org.uk/pay-and-conditions-of-service/salary-scales" },
     ],
-    updated: UPDATED,
+    updated: "2026-12-08",
   },
  // ─────────────────────────────────────────────────────────────────────────
   // 12. NORTHERN IRELAND
@@ -2041,7 +1983,7 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
     ],
     calculator: "pay-scale",
     intro:
-      "One job, seven different pay packets. A newly qualified teacher earns £41,729 in Hackney, £39,196 in Croydon, £35,602 in Dartford, £34,069 in Cardiff or Leeds, £34,539 in Glasgow and just £32,188 in Belfast. This regional map lays out every UK rate side by side so you can see exactly what geography does to a teaching career.",
+      "One job, seven different pay packets. A newly qualified teacher earns £41,729 in Hackney, £39,196 in Croydon, £35,602 in Dartford, £34,069 in Cardiff or Leeds, £36,159 in Glasgow during probation and just £32,188 in Belfast. This regional map lays out every UK rate side by side so you can see exactly what geography does to a teaching career.",
     keyTakeaways: [
       "UK classroom pay spans £32,188 (NI) to £64,684 (inner London U3) in 2026/27.",
       "Four separate systems apply: STPCD England & Wales, SNCT Scotland and DE-led Northern Ireland.",
@@ -2057,8 +1999,8 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
       { kind: "table", caption: "Newly qualified (M1-equivalent) pay by region, 2026/27", head: ["Rank", "Region", "Starting salary"], rows: [
         ["1", "Inner London", "£41,729"],
         ["2", "Outer London", "£39,196"],
-        ["3", "London Fringe", "£35,602"],
-        ["4", "Scotland", "£34,539"],
+        ["3", "Scotland (probationer)", "£36,159"],
+        ["4", "London Fringe", "£35,602"],
         ["5=", "England (rest of) & Wales", "£34,069"],
         ["7", "Northern Ireland", "£32,188"],
       ]},
@@ -2069,11 +2011,11 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
         ["Inner London", "£54,131 (M6)", "£64,684 (U3)"],
         ["Outer London", "£52,241 (M6)", "£58,120 (U3)"],
         ["London Fringe", "£48,479 (M6)", "£54,328 (U3)"],
-        ["Scotland", "£48,516 (pt 6)", "£52,539 (Chartered Teacher)"],
+        ["Scotland", "£54,453 (point 5)", "No Upper Pay Range"],
         ["Rest of England & Wales", "£46,940 (M6)", "£52,835 (U3)"],
         ["Northern Ireland", "£44,342 (pt 6)", "£50,085 (upper)"],
       ]},
-      { kind: "p", text: "Scotland's position is interesting: it leads England & Wales on the main scale but its Chartered Teacher ceiling sits below England's U3 outside London. Details differ in our [Scottish](/teacher-pay-scale-scotland/) and [main range](/main-pay-range/) guides." },
+      { kind: "p", text: "Scotland’s main scale tops out at £54,453 and does not use an Upper Pay Range. Details differ in our [Scottish](/teacher-pay-scale-scotland/) and [main range](/main-pay-range/) guides." },
 
       { kind: "h2", text: "Leadership endpoints by region" },
       { kind: "table", caption: "Leadership spine endpoints (L1–L43), 2026/27", head: ["Region", "L1 minimum", "L43 maximum"], rows: [
@@ -2106,7 +2048,7 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
       { kind: "ul", items: [
         "**Treating 'UK average teacher salary' as meaningful** — it blends incompatible systems and hides the £9,500+ entry spread.",
         "**Assuming London rules apply everywhere near London** — the fringe band exists precisely because they don't.",
-        "**Forgetting Scotland's structure** — no UPS, Chartered Teacher instead, different pension scheme.",
+        "**Forgetting Scotland's structure** — no Upper Pay Range, separate SNCT spines and a different pension scheme.",
         "**Ignoring allowances** — TLR values are national, so they dilute as a percentage of high-region salaries.",
       ]},
 
@@ -2144,7 +2086,7 @@ answer: "NASUWT publishes a dedicated NI table reflecting the Northern Ireland s
       { question: "Where do teachers get paid the least?", answer: "Northern Ireland: £32,188 at entry and £44,342 at the top of the main range, roughly £1,900–£2,600 below rest-of-England equivalents. Lower living costs offset part of the gap." },
       { question: "Is teacher pay the same across the UK?", answer: "No. England and Wales share the STPCD figures (with four English regional bands), while Scotland and Northern Ireland each negotiate entirely separate scales through their own bodies." },
       { question: "How much more do London teachers earn than others?", answer: "Between £7,021 and £11,848 a year more than rest-of-England equivalents depending on point and band, with the fringe premium much smaller at around £1,500." },
-      { question: "Does Scotland pay teachers more than England?", answer: "At the top of the main range yes — £48,516 versus £46,940 — though entry points differ by under £500 and Scotland has no upper range, capping experienced classroom pay at £52,539 via Chartered Teacher status." },
+      { question: "Does Scotland pay teachers more than England?", answer: "Scotland’s top Main Grade point (point 5) is £54,453 versus £46,940 at M6 outside London. Scotland does not have an Upper Pay Range; the two structures are not equivalent." },
       { question: "Can I transfer my teaching salary if I move regions?", answer: "You transfer to the same point in the destination region's scale, taking whatever rate applies there. Between some nations the pension scheme differs too, which needs checking before any cross-border move." },
       { question: "Do TLR payments vary by region?", answer: "No. TLR and SEN allowance ranges are set nationally, so a £5,000 TLR 2 buys the same amount whether the school is in Sunderland or Sutton — only base scale pay varies geographically." },
       { question: "Which region offers the best real-terms teaching salary?", answer: "It depends on housing: outer London and Wales frequently win once rent enters the calculation, since their premiums or parity come with far cheaper accommodation than inner zones." },
