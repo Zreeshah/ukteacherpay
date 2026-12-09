@@ -6,6 +6,8 @@ import {
   upperRange2027,
 } from "@/data/teacher-pay-scales";
 
+import { teacherPaySources } from "@/data/teacher-pay-source-ledger";
+
 const englandPaySlugs = new Set([
   "teacher-pay-rise",
   "teacher-pay-rise-2026-27",
@@ -73,11 +75,12 @@ export default function PayAwardNotice({ slug }: { slug: string }) {
         England pay award status
       </h2>
       <p className="mt-2 text-sm text-ink/80">
-        The government has accepted advisory pay points:{" "}
-        <strong>3.5% from September 2026</strong>, except for a{" "}
-        <strong>5% increase to Rest-of-England UQ1</strong>. The STPCD 2026 Pay
-        Order is due in October 2026. These are government-accepted advisory
-        points, not described here as “in force” before that order is laid.
+        The <a className="text-accent-strong underline" href={teacherPaySources.englandPayOrder2026.url}>2026 England Pay Order</a>{" "}
+        came into force on <strong>6 November 2026</strong>, with pay provisions
+        applying from <strong>1 September 2026</strong>. The uplift is 3.5%,
+        except for the 5% increase to the rest-of-England unqualified minimum.
+        The national ranges are statutory for covered schools; intermediate
+        classroom reference points remain advisory.
       </p>
       <p className="mt-2 text-sm text-ink/80">
         The accepted 2027 award is 3%, with an indicative 3% for September 2028
@@ -87,13 +90,13 @@ export default function PayAwardNotice({ slug }: { slug: string }) {
       {showProjection && (
         <div className="mt-4 overflow-x-auto">
           <p className="mb-2 text-sm font-medium">
-            Projected 2027/28 advisory values: {regionLabel[region]}
+            Published September 2027 advisory points: {regionLabel[region]}
           </p>
           <table className="w-full text-sm">
             <thead className="bg-paper text-left">
               <tr>
                 <th className="px-3 py-2">Point</th>
-                <th className="px-3 py-2 text-right">Projected salary</th>
+                <th className="px-3 py-2 text-right">Future salary</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/10">
@@ -113,11 +116,11 @@ export default function PayAwardNotice({ slug }: { slug: string }) {
         Source:{" "}
         <a
           className="text-accent-strong underline"
-          href="https://www.gov.uk/government/publications/school-teachers-review-body-36th-report-2026"
+          href={teacherPaySources.stpcd.url}
           target="_blank"
           rel="noopener noreferrer"
         >
-          School Teachers’ Review Body, Thirty-Sixth Report (2026)
+          DfE School Teachers’ Pay and Conditions Document 2026, Annex 5
         </a>
         .
       </p>

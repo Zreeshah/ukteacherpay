@@ -186,7 +186,7 @@ export const allowances = {
 export const payAward2026 = 0.035;
 export const payAward2027 = 0.03;
 
-/** STRB's government-accepted 2027/28 advisory points, rounded up to £1. */
+/** England STPCD 2026, Annex 5: advisory points from September 2027, not current rates. */
 export const mainRange2027: Record<Region, number[]> = {
   england: [35092, 37124, 39552, 42170, 44835, 48349],
   fringe: [36671, 38777, 41179, 43789, 46423, 49934],
@@ -270,7 +270,7 @@ export function pointsForScale(scale: ScaleId, region: Region): PayPoint[] {
       const ratio = Math.pow(range.max / range.min, 1 / (steps - 1));
       return Array.from({ length: steps }, (_, i) => ({
         id: `LP${i + 1}`,
-        label: `LP${i + 1}`,
+        label: i === 0 ? "Range minimum" : i === steps - 1 ? "Range maximum" : `Illustrative LP${i + 1}`,
         scale,
         region,
         salary: Math.round(range.min * Math.pow(ratio, i)),

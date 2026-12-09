@@ -268,7 +268,7 @@ export default function TeacherPayCalculator({
           </div>
 
           <div>
-            <label className="field-label" htmlFor="tp-point">Pay point</label>
+            <label className="field-label" htmlFor="tp-point">{scale === "lead-practitioner" && region !== "wales" ? "Salary example" : "Pay point"}</label>
             <select
               id="tp-point"
               className="field-input"
@@ -281,6 +281,9 @@ export default function TeacherPayCalculator({
                 </option>
               ))}
             </select>
+            {scale === "lead-practitioner" && region !== "wales" && (
+              <p className="mt-1 text-xs text-ink/55">England publishes the range, not national LP points. Check your school’s offer for the actual salary.</p>
+            )}
           </div>
 
           <div>

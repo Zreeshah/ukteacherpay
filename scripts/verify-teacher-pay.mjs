@@ -280,4 +280,22 @@ assert.deepEqual(regionalTable?.rows, [
   ["L14", "£73,827", "£75,310", "£78,074", "£83,960"],
 ], "assistant-head regional table must match source data");
 
+const englandLp = pointsForScale("lead-practitioner", "england");
+assert.deepEqual(
+  [englandLp[0], englandLp.at(-1)].map(({ id, salary, label }) => [id, salary, label]),
+  [["LP1", 53847, "Range minimum"], ["LP17", 81861, "Range maximum"]],
+  "England LP endpoints follow STPCD Table 10; saved LP IDs stay stable",
+);
+assert.equal(englandLp[8]?.id, "LP9");
+assert.match(englandLp[8]?.label ?? "", /^Illustrative /);
+assert.equal(pointsForScale("lead-practitioner", "wales")[0]?.salary, 54792);
+assert.equal(calculateTakeHome({ fteSalary: 81861, fraction: 0.6 }).grossAnnual, 49116.6);
+assert.equal(calculateTakeHome({ fteSalary: 81861 }).grossAnnual, 81861);
+const lpPage = leadershipPages.find(({ slug }) => slug === "lead-practitioner-pay-scale");
+const lpRanges = lpPage?.blocks.find((block) => block.kind === "table" && block.caption === "Lead practitioner national range 2026/27");
+assert.deepEqual(lpRanges?.rows.at(-1), ["Wales", "£54,792", "£83,295"]);
+assert.match(lpPage?.faq.find(({ question }) => question.includes("PPA"))?.answer ?? "", /do not apply/);
+const pensionConsultation = pensionExtras2Pages.find(({ slug }) => slug === "teachers-pension-contribution-changes-2027");
+assert.match(pensionConsultation?.intro ?? "", /consultation has closed/);
+assert.doesNotMatch(fs.readFileSync(path.join(root, "components/PayAwardNotice.tsx"), "utf8"), /Order is due/);
 console.log("Teacher-pay and maternity verification passed.");
