@@ -37,9 +37,9 @@ export const salaryPages: PageContent[] = [
     ],
     calculator: "take-home",
     intro:
-      "A qualified teacher in England starts on £34,069 and can reach £52,835 without ever leaving the classroom — £64,683 in inner London. This guide sets out what teachers actually earn across all four UK nations in 2026/27: every pay point, every region, every allowance, and what lands in your bank account after pension, tax and National Insurance.",
+      "A qualified teacher in England starts on £34,069 and can reach £52,835 without ever leaving the classroom — £64,684 in inner London. This guide sets out what teachers actually earn across all four UK nations in 2026/27: every pay point, every region, every allowance, and what lands in your bank account after pension, tax and National Insurance.",
     keyTakeaways: [
-      "Qualified classroom pay in England runs £34,069 (M1) to £52,835 (U3) outside London, and £41,729 to £64,683 in inner London.",
+      "Qualified classroom pay in England runs £34,069 (M1) to £52,835 (U3) outside London, and £41,729 to £64,684 in inner London.",
       "Scotland’s Main Grade Scale runs from £36,159 during probation to £54,453 at point 5.",
       "Northern Ireland pays the least of the four nations, starting at £32,916 and topping out at £50,876.",
       "The average classroom teacher earns around £45,000, but that headline hides a gap of more than £7,000 between inner London and much of the rest of England.",
@@ -48,12 +48,12 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much does a teacher make a year?" },
-      { kind: "p", text: "A teacher in England makes £34,069 a year at the start of their career (M1) and up to £52,835 a year at the top of the classroom scale (U3) outside London in 2026/27 — £41,729 to £64,683 in inner London. That is gross, full-time pay before pension, tax and National Insurance; take-home is roughly £26,000 to £37,700 a year. TLRs and leadership posts lift earnings above those figures, as the tables below set out." },
+      { kind: "p", text: "A teacher in England makes £34,069 a year at the start of their career (M1) and up to £52,835 a year at the top of the classroom scale (U3) outside London in 2026/27 — £41,729 to £64,684 in inner London. That is gross, full-time pay before pension, tax and National Insurance; take-home is roughly £26,000 to £37,700 a year. TLRs and leadership posts lift earnings above those figures, as the tables below set out." },
       { kind: "h2", text: "Teacher salary UK at a glance" },
       { kind: "p", text: "There is no single UK teacher salary. Pay is set by four separate systems: England and Wales use separate statutory pay and conditions documents, Scotland negotiates through the SNCT, and Northern Ireland runs its own scale. The same job, done to the same standard, pays materially different amounts depending on which side of a border you teach." },
       { kind: "table", caption: "Qualified teacher salary range by nation, 2026/27", head: ["Nation", "Starting salary", "Top of classroom scale", "Gap"], rows: [
-        ["England (outside London)", "£34,069", "£52,835", "£18,767"],
-        ["England (inner London)", "£41,729", "£64,683", "£22,955"],
+        ["England (outside London)", "£34,069", "£52,835", "£18,766"],
+        ["England (inner London)", "£41,729", "£64,684", "£22,955"],
         ["Wales (Core Pay Scale)", "£34,912", "£53,760", "£18,848"],
         ["Scotland (Main Grade)", "£36,159 (probationer)", "£54,453 (point 5)", "£18,294"],
         ["Northern Ireland", "£32,916", "£50,876", "£17,960"],
@@ -74,7 +74,7 @@ export const salaryPages: PageContent[] = [
         ["U3", "£52,835", "Top of classroom scale"],
       ]},
       { kind: "p", text: "Two points on that table generate a disproportionate share of search traffic because they mark real milestones. An **M6 teacher salary** of £46,940 is the ceiling of the main range — if your school has not moved you past it after six or seven years, you are leaving money on the table. A **UPS3 teacher salary** of £52,835 is the maximum any classroom teacher can earn outside London without a TLR, leadership post or specialist role. Both are covered in depth in the [main pay range](/main-pay-range/) and [upper pay range](/upper-pay-range/) guides." },
-      { kind: "p", text: "Beyond U3, three routes exist: the Lead Practitioner range (£53,847 to £81,860 outside London) for teachers who stay classroom-focused, the Leadership Group (£53,586 to £148,829) for heads and deputies, and TLR payments layered onto your existing point. The [leadership pay scale guide](/leadership-pay-scale/) covers both ranges." },
+      { kind: "p", text: "Beyond U3, three routes exist: the Lead Practitioner range (£53,847 to £81,861 outside London) for teachers who stay classroom-focused, the Leadership Group (£53,586 to £148,829) for heads and deputies, and TLR payments layered onto your existing point. The [leadership pay scale guide](/leadership-pay-scale/) covers both ranges." },
       { kind: "callout", tone: "info", title: "Academies can depart from this", text: "Academies and free schools set their own pay scales. Most mirror the STPCD closely because they recruit from the same pool, but some pay more for shortage subjects and a few pay less. Your contract and the school's published pay policy always beat the national document." },
 
       { kind: "h2", text: "London weighting: the biggest regional difference in UK teaching" },
@@ -82,10 +82,10 @@ export const salaryPages: PageContent[] = [
       { kind: "table", caption: "Key pay points across all four England bands, 2026/27", head: ["Point", "Rest of England", "Fringe", "Outer London", "Inner London"], rows: [
         ["M1", "£34,069", "£35,602", "£39,196", "£41,729"],
         ["M6", "£46,940", "£48,479", "£52,241", "£54,131"],
-        ["U1", "£49,134", "£50,625", "£54,047", "£59,649"],
-        ["U3", "£52,835", "£54,327", "£58,119", "£64,683"],
+        ["U1", "£49,134", "£50,625", "£54,047", "£59,650"],
+        ["U3", "£52,835", "£54,328", "£58,120", "£64,684"],
       ]},
-      { kind: "p", text: "The inner London premium is £7,660 at M1 — 22% above the rest-of-England figure — and widens to £11,848 by U3. Whether it survives contact with London rents is a fair question; our regional comparison addresses exactly that trade-off." },
+      { kind: "p", text: "The inner London premium is £7,660 at M1 — 22% above the rest-of-England figure — and widens to £11,849 by U3. Whether it survives contact with London rents is a fair question; our regional comparison addresses exactly that trade-off." },
 
       { kind: "h2", text: "Salary by career stage" },
       { kind: "h3", text: "Trainee and unqualified teachers" },
@@ -127,13 +127,13 @@ export const salaryPages: PageContent[] = [
       { kind: "p", text: "If you are weighing teaching against another career, count the pension alongside the salary: the [teachers' pension guide](/teacher-pension/) shows how 1/57th of pay accrues every year, inflation-linked, which few private-sector packages match." },
     ],
     faq: [
-      { question: "How much does a teacher make a year?", answer: "£34,069 a year at entry (M1) rising to £52,835 at the top of the classroom scale (U3) outside London in 2026/27, or £41,729 to £64,683 in inner London. Take-home is roughly £26,032 to £37,657 a year full-time after pension, tax and National Insurance." },
-      { question: "What is the average teacher salary in the UK?", answer: "England's published 2026/27 advisory classroom points run from £34,069 to £52,835 outside London, with the average near £45,000. Inner London runs £41,729 to £64,683. Job-board averages differ because they mix roles and include allowances inconsistently." },
+      { question: "How much does a teacher make a year?", answer: "£34,069 a year at entry (M1) rising to £52,835 at the top of the classroom scale (U3) outside London in 2026/27, or £41,729 to £64,684 in inner London. Take-home is roughly £26,032 to £37,657 a year full-time after pension, tax and National Insurance." },
+      { question: "What is the average teacher salary in the UK?", answer: "England's published 2026/27 advisory classroom points run from £34,069 to £52,835 outside London, with the average near £45,000. Inner London runs £41,729 to £64,684. Job-board averages differ because they mix roles and include allowances inconsistently." },
       { question: "How much does a teacher earn per month in the UK?", answer: "Roughly £2,169 net per month on M1 outside London, £2,809 on M6, and £3,138 on U3, assuming full-time work and membership of the Teachers' Pension Scheme. Inner London adds several hundred pounds a month at every point." },
       { question: "What is an M6 teacher salary?", answer: "£46,940 outside London in 2026/27 — the top of the Main Pay Range, normally reached after about six years. Inner London pays £54,131 at M6, outer London £52,241. M6 matters because moving to the Upper Pay Range requires a threshold application from there." },
       { question: "Do private school teachers earn more than state school teachers?", answer: "Sometimes, but not reliably. Independent schools set their own pay, and leading schools pay well above state scales, while smaller ones pay similar or less. They also frequently offer smaller class sizes and accommodation instead of headline salary. There is no statutory scale to compare against." },
       { question: "Is teacher pay different in Scotland, Wales and Northern Ireland?", answer: "Yes. Wales uses the statutory Core Pay Scale, from £34,912 at C1 to £53,760 at C8. Scotland and Northern Ireland use separate scales and negotiating systems." },
-      { question: "What is the highest a classroom teacher can earn without leadership?", answer: "In England, £52,835 (U3) outside London and £64,683 in inner London. Lead Practitioner roles extend that to £81,860 outside London for teachers who stay classroom-based, and TLRs add £727 to £17,819 on top of any point." },
+      { question: "What is the highest a classroom teacher can earn without leadership?", answer: "In England, £52,835 (U3) outside London and £64,684 in inner London. Lead Practitioner roles extend that to £81,861 outside London for teachers who stay classroom-based, and TLRs add £727 to £17,819 on top of any point." },
       { question: "Do teachers get paid during the summer holidays?", answer: "Salaried classroom teachers are paid a monthly twelfth all year, so yes — holiday periods are paid as normal. Supply teachers engaged day-to-day are not: they only earn for days worked, which is why their effective annual income varies enormously." },
       { question: "Is the unqualified teacher salary different?", answer: "Yes. Unqualified teachers earned £23,732 to £36,494 outside London in 2026/27 on a six-point range. Many academies pay above this, and unqualified staff who gain QTS move straight onto the main range." },
     ],
@@ -198,7 +198,7 @@ export const salaryPages: PageContent[] = [
       { kind: "ul", items: [
         "**ECT (year 1):** £34,069 outside London — the [starting salary](/teacher-starting-salary/) is now just below the wider graduate median.",
         "**M6 after six years:** £46,940 outside London, £54,131 inner London.",
-        "**Top of classroom scale (U3):** £52,835 outside London, £64,683 inner London.",
+        "**Top of classroom scale (U3):** £52,835 outside London, £64,684 inner London.",
         "**With middle leadership:** add a TLR of £3,651 to £17,819 on top of your pay point.",
         "**Headteacher:** anywhere from about £55,000 at a small primary to well into six figures at a large secondary.",
       ]},
@@ -271,7 +271,7 @@ export const salaryPages: PageContent[] = [
       "A primary school teacher earns £34,069 to £52,835 outside London in 2026/27 — exactly what a secondary teacher earns on paper, because the national scale is identical — yet primary careers play out very differently in practice. Fewer TLRs, more part-time posts, and headships that arrive earlier at smaller schools all reshape what primary staff actually take home. Here is the complete 2026/27 picture.",
     keyTakeaways: [
       "Primary teachers are paid on the same STPCD scales as everyone else: £34,069 to £52,835 outside London in 2026/27.",
-      "Inner London primary teachers start at £41,729 and can reach £64,683 without leaving the classroom.",
+      "Inner London primary teachers start at £41,729 and can reach £64,684 without leaving the classroom.",
       "The average primary classroom teacher sits near £44,000-£45,000, slightly below secondary averages because of composition, not rate.",
       "TLRs are scarcer and smaller in primaries: most schools offer one or two, typically £3,651 to £8,913.",
       "Roughly a third of primary teachers work part-time; their pay point is pro-rated but progression rights are identical.",
@@ -279,7 +279,7 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much do primary school teachers earn?" },
-      { kind: "p", text: "Short answer: between **£34,069 and £52,835** outside London across a classroom career in 2026/27, rising to £41,729–£64,683 in inner London. Primary teaching has no separate pay scale. The moment someone quotes you a distinct 'primary rate', they are describing an average of who happens to work where, not a different system. The underlying structure is the [national teacher pay scale](/teacher-pay-scale/) every state-school teacher in England and Wales shares." },
+      { kind: "p", text: "Short answer: between **£34,069 and £52,835** outside London across a classroom career in 2026/27, rising to £41,729–£64,684 in inner London. Primary teaching has no separate pay scale. The moment someone quotes you a distinct 'primary rate', they are describing an average of who happens to work where, not a different system. The underlying structure is the [national teacher pay scale](/teacher-pay-scale/) every state-school teacher in England and Wales shares." },
       { kind: "table", caption: "Primary teacher salary by career stage, rest of England 2026/27", head: ["Stage", "Pay point", "Salary"], rows: [
         ["ECT year 1", "M1", "£34,069"],
         ["ECT year 2", "M2", "£36,042"],
@@ -312,7 +312,7 @@ export const salaryPages: PageContent[] = [
       { kind: "table", caption: "Primary teacher pay points by England band, 2026/27", head: ["Point", "Rest of England", "Fringe", "Outer London", "Inner London"], rows: [
         ["Starting (M1)", "£34,069", "£35,602", "£39,196", "£41,729"],
         ["M6", "£46,940", "£48,479", "£52,241", "£54,131"],
-        ["Top classroom (U3)", "£52,835", "£54,327", "£58,119", "£64,683"],
+        ["Top classroom (U3)", "£52,835", "£54,328", "£58,120", "£64,684"],
       ]},
       { kind: "p", text: "Wales has its own statutory Welsh scale, so use the Wales table rather than a rest-of-England point when comparing a primary teaching salary. Scotland and Northern Ireland also use separate systems." },
 
@@ -361,10 +361,10 @@ export const salaryPages: PageContent[] = [
 { kind: "p", text: "One structural point closes most primary pay confusion: every figure in this guide describes full-time equivalents, and primary teaching contains more part-time practice than any other phase. When comparing your situation against published averages, convert honestly — your M4 point is worth £40,941 whether you work it across five days or three, and no comparison is meaningful until FTE adjustments are applied on both sides." },
     ],
     faq: [
-      { question: "How much does a primary school teacher earn in the UK?", answer: "Between £34,069 (starting) and £52,835 (top classroom point) outside London in 2026/27, with inner London paying £41,729 to £64,683. Add-ons like TLRs of £3,651 to £17,819 sit on top for teachers holding responsibility posts." },
+      { question: "How much does a primary school teacher earn in the UK?", answer: "Between £34,069 (starting) and £52,835 (top classroom point) outside London in 2026/27, with inner London paying £41,729 to £64,684. Add-ons like TLRs of £3,651 to £17,819 sit on top for teachers holding responsibility posts." },
       { question: "Do primary teachers earn less than secondary teachers?", answer: "No — both phases use identical national scales. Secondary average earnings run slightly higher only because more TLR and leadership posts exist per teacher there, and fewer primary staff work full-time." },
       { question: "What is the starting salary for a primary school teacher?", answer: "£34,069 outside London, £41,729 in inner London, paid from day one of the ECT induction year. Wales starts at £34,912 at C1; Scotland starts probationers at £36,159 on its own scale." },
-      { question: "Can a primary teacher earn over £50,000?", answer: "Yes. Reaching U3 gives £52,835 outside London and £58,119+ in London without any management duties. With a TLR 1 or a leadership post, £60,000-£75,000+ is achievable while remaining school-based." },
+      { question: "Can a primary teacher earn over £50,000?", answer: "Yes. Reaching U3 gives £52,835 outside London and £58,120+ in London without any management duties. With a TLR 1 or a leadership post, £60,000-£75,000+ is achievable while remaining school-based." },
       { question: "Is a reception teacher paid differently?", answer: "No. Reception is taught by teachers on the same pay scale as Year 6 staff. Some schools attach TLRs to early years leadership, but the base salary is identical." },
       { question: "How does part-time primary pay work?", answer: "Your pay point is multiplied by your FTE fraction. A 0.6 FTE teacher on M4 receives £24,564. Progression, threshold access and pension accrual all continue proportionally without penalty." },
       { question: "What do primary headteachers earn?", answer: "Anywhere from about £55,000 at a very small school to £90,000+ at a large primary, set within the £53,586-£148,829 leadership spine according to school size and the governing body's chosen range." },
@@ -392,7 +392,7 @@ export const salaryPages: PageContent[] = [
     intro:
       "A secondary school teacher earns £34,069 to £52,835 outside London in 2026/27, starting on exactly the same national scale as every other state-school teacher — but their earning ceiling is the most flexible in teaching. Dense TLR structures, sixth-form responsibilities and shortage-subject premiums mean an experienced secondary classroom teacher can legitimately earn more than some assistant heads. Here is what that looks like across 2026/27.",
     keyTakeaways: [
-      "Base pay runs £34,069 to £52,835 outside London and £41,729 to £64,683 inner London — identical to all phases.",
+      "Base pay runs £34,069 to £52,835 outside London and £41,729 to £64,684 inner London — identical to all phases.",
       "TLRs are far denser in secondaries: heads of department commonly hold TLR 1s worth £10,531 to £17,819.",
       "An M6 teacher with a mid TLR 1 earns around £60,000 while remaining classroom-based.",
       "Shortage subjects (maths, physics, computing, chemistry) increasingly attract recruitment and retention premiums on top of scale.",
@@ -435,7 +435,7 @@ export const salaryPages: PageContent[] = [
       { kind: "table", caption: "Key points across England's four bands, 2026/27", head: ["Point", "Rest of England", "Fringe", "Outer London", "Inner London"], rows: [
         ["M1", "£34,069", "£35,602", "£39,196", "£41,729"],
         ["M6", "£46,940", "£48,479", "£52,241", "£54,131"],
-        ["U3", "£52,835", "£54,327", "£58,119", "£64,683"],
+        ["U3", "£52,835", "£54,328", "£58,120", "£64,684"],
         ["U3 + mid TLR 1", "≈£65,000", "≈£66,500", "≈£70,300", "≈£76,800"],
       ]},
       { kind: "p", text: "Wales has its own Core Pay Scale, from £34,912 at C1 to £53,760 at C8. Scottish secondary teachers at the top of the SNCT Main Grade Scale earn £54,453 before any additional pay. Northern Ireland uses a separate scale." },
@@ -462,7 +462,7 @@ export const salaryPages: PageContent[] = [
         "**Years 6-8:** apply for threshold formally; negotiate TLRs in writing, permanent and pensionable.",
         "**Years 9+:** choose deliberately between deepening classroom pay (U3, lead practitioner) and formal leadership.",
       ]},
-      { kind: "callout", tone: "tip", title: "Lead practitioner is the quiet third route", text: "Schools wanting to keep excellent teachers classroom-side use lead practitioner ranges up to £81,860 outside London. If your strength is pedagogy rather than management, ask whether your trust operates one — many do, quietly." },
+      { kind: "callout", tone: "tip", title: "Lead practitioner is the quiet third route", text: "Schools wanting to keep excellent teachers classroom-side use lead practitioner ranges up to £81,861 outside London. If your strength is pedagogy rather than management, ask whether your trust operates one — many do, quietly." },
       { kind: "p", text: "Whatever the path, verify offers against net figures using the [take-home calculator](/teacher-pay-calculator/) — a £3,000 gross difference narrows to about £180 monthly after deductions."},
       { kind: "h2", text: "How inspection cycles and results change pay conversations" },
       { kind: "p", text: "Secondary pay reviews cluster around accountability events. Departments posting strong Progress 8 contributions enter appraisal season holding evidence no portfolio can match; departments flagged for improvement often freeze allowances instead. Practical timing follows:" },
@@ -484,7 +484,7 @@ export const salaryPages: PageContent[] = [
       { question: "Is there a different rate for sixth form teaching?", answer: "No. A-level teaching sits inside the normal contract. Schools often reward sixth-form coordination roles through TLRs instead." },
       { question: "What does a head of department earn?", answer: "Their scale point plus a TLR 1. An M6 head of department outside London earns roughly £57,500-£64,800 depending on the allowance size set by the school within the £10,531-£17,819 band." },
       { question: "How much does a head of year earn in a secondary school?", answer: "A head of year is a classroom teacher on the main or upper pay range plus a TLR, typically a TLR 2. That works out at roughly £54,500 to £61,700 outside London in 2026/27, depending on the teacher's pay point and the allowance the school sets within the £3,651 to £8,913 TLR 2 band." },
-      { question: "Is secondary teacher pay higher in London?", answer: "By scale yes: inner London pays £41,729 at entry against £34,069 elsewhere, widening to an £11,848 gap at U3. Whether it outpaces London living costs is a separate judgement covered in our regional comparisons." },
+      { question: "Is secondary teacher pay higher in London?", answer: "By scale yes: inner London pays £41,729 at entry against £34,069 elsewhere, widening to an £11,849 gap at U3. Whether it outpaces London living costs is a separate judgement covered in our regional comparisons." },
       { question: "How quickly does a secondary teacher progress up the scale?", answer: "Main range progression is normally annual subject to performance appraisal — six years from M1 to M6. Moving to the upper range then requires a threshold application judged against the post-threshold standards." },
       { question: "Do supply and agency secondary teachers earn the same?", answer: "Daily rates often match or exceed pro-rated scale pay, but without holiday retention, sick pay or pension contributions unless arranged separately. Day-to-day supply income varies hugely across the year." },
     ],
@@ -647,7 +647,7 @@ export const salaryPages: PageContent[] = [
         ["M4", "£40,941", "≈£209.95"],
         ["M6", "£46,940", "≈£240.71"],
         ["U3", "£52,835", "≈£270.95"],
-        ["Inner London U3", "£64,683", "≈£331.71"],
+        ["Inner London U3", "£64,684", "≈£331.71"],
       ]},
       { kind: "callout", tone: "info", title: "Your experience sets your point", text: "Directly engaged supply teachers must be placed on the pay point their experience warrants, not automatically dropped to M1. If a school offers you the unqualified rate despite your QTS and service history, that is unlawful in maintained schools." },
 
@@ -1234,7 +1234,7 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much do maths teachers earn?" },
-      { kind: "p", text: "Base salary follows the national structure exactly: **£34,069 at M1 rising to £52,835 at U3** outside London, and £41,729-£64,683 inner London. Search results claiming maths teachers earn dramatically more are describing the add-ons — bursaries, retention payments and premiums — not a different payscale. The [main pay range guide](/main-pay-range/) explains the base ladder." },
+      { kind: "p", text: "Base salary follows the national structure exactly: **£34,069 at M1 rising to £52,835 at U3** outside London, and £41,729-£64,684 inner London. Search results claiming maths teachers earn dramatically more are describing the add-ons — bursaries, retention payments and premiums — not a different payscale. The [main pay range guide](/main-pay-range/) explains the base ladder." },
       { kind: "table", caption: "Maths teacher salary by career stage, rest of England 2026/27", head: ["Stage", "Pay point", "Salary"], rows: [
         ["ECT year 1", "M1", "£34,069"],
         ["ECT year 2", "M2", "£36,042"],
@@ -1483,7 +1483,7 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much do school music teachers earn?" },
-      { kind: "p", text: "A qualified music teacher in a state secondary earns on the [national scale](/teacher-pay-scale/): **£34,069 at M1 rising to £52,835 at U3** outside London, up to £64,683 inner London. Music departments are small, so TLRs are fewer than in maths or English, but head-of-music posts still carry TLR 2s (£3,651-£8,913) and occasionally TLR 1s in larger schools." },
+      { kind: "p", text: "A qualified music teacher in a state secondary earns on the [national scale](/teacher-pay-scale/): **£34,069 at M1 rising to £52,835 at U3** outside London, up to £64,684 inner London. Music departments are small, so TLRs are fewer than in maths or English, but head-of-music posts still carry TLR 2s (£3,651-£8,913) and occasionally TLR 1s in larger schools." },
       { kind: "table", caption: "Classroom music teacher salary by stage, rest of England 2026/27", head: ["Stage", "Pay point", "Salary"], rows: [
         ["ECT year 1", "M1", "£34,069"],
         ["ECT year 2", "M2", "£36,042"],
@@ -1607,7 +1607,7 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much do PE teachers earn?" },
-      { kind: "p", text: "The statutory answer is uniform: **£34,069 at M1 through £52,835 at U3** outside London, reaching £64,683 inner London at the top. No subject premium exists anywhere on the [national ranges](/teacher-pay-scale/) — the differences in PE earnings come from leadership allowances and income generated outside timetabled lessons." },
+      { kind: "p", text: "The statutory answer is uniform: **£34,069 at M1 through £52,835 at U3** outside London, reaching £64,684 inner London at the top. No subject premium exists anywhere on the [national ranges](/teacher-pay-scale/) — the differences in PE earnings come from leadership allowances and income generated outside timetabled lessons." },
       { kind: "table", caption: "PE teacher salary by career stage, rest of England 2026/27", head: ["Stage", "Pay point", "Salary"], rows: [
         ["ECT year 1", "M1", "£34,069"],
         ["Mid-career", "M4-M5", "£40,941 – £43,529"],
@@ -1745,7 +1745,7 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much do English teachers earn?" },
-      { kind: "p", text: "The statutory structure treats English identically to every subject: **£34,069 at entry rising to £52,835** outside London across the [main and upper ranges](/main-pay-range/), with inner London paying £41,729-£64,683. Claims of 'English teacher premium' confuse the subject's large leadership allowances with base-rate differences that do not exist." },
+      { kind: "p", text: "The statutory structure treats English identically to every subject: **£34,069 at entry rising to £52,835** outside London across the [main and upper ranges](/main-pay-range/), with inner London paying £41,729-£64,684. Claims of 'English teacher premium' confuse the subject's large leadership allowances with base-rate differences that do not exist." },
       { kind: "table", caption: "English teacher salary by career stage, rest of England 2026/27", head: ["Stage", "Pay point", "Salary"], rows: [
         ["ECT year 1", "M1", "£34,069"],
         ["Mid-career", "M4-M5", "£40,941 – £43,529"],
@@ -1882,7 +1882,7 @@ export const salaryPages: PageContent[] = [
     ],
     blocks: [
       { kind: "h2", text: "How much do art teachers earn?" },
-      { kind: "p", text: "Statutory pay follows the [national structure](/teacher-pay-scale/) exactly: **£34,069 at M1 rising through M6 (£46,940) to U3 (£52,835)** outside London, with inner London reaching £64,683. Nothing about the subject changes a single point. What changes is everything layered around it." },
+      { kind: "p", text: "Statutory pay follows the [national structure](/teacher-pay-scale/) exactly: **£34,069 at M1 rising through M6 (£46,940) to U3 (£52,835)** outside London, with inner London reaching £64,684. Nothing about the subject changes a single point. What changes is everything layered around it." },
       { kind: "table", caption: "Art teacher salary by career stage, rest of England 2026/27", head: ["Stage", "Pay point", "Salary"], rows: [
         ["ECT year 1", "M1", "£34,069"],
         ["Mid-career", "M4-M5", "£40,941 – £43,529"],

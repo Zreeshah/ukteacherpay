@@ -1,8 +1,18 @@
-import { leadershipSpine, type Region } from "@/data/teacher-pay-scales";
+import { leadershipSpine, leadPractitionerRange, type Region } from "@/data/teacher-pay-scales";
 import { teacherPaySources } from "@/data/teacher-pay-source-ledger";
 import { gbp, pct } from "@/lib/format";
 import { calculateTakeHome } from "@/lib/payroll";
 import type { PageContent } from "../types";
+
+const leadPractitionerRegionRows = (["england", "fringe", "outer-london", "inner-london", "wales"] as const).map((region, i) => {
+  const range = leadPractitionerRange[region]!;
+  return [["Rest of England", "London Fringe", "Outer London", "Inner London", "Wales"][i], gbp(range.min), gbp(range.max)];
+});
+
+const leadPractitionerExamples = [53847, 63000, 73700, 81861].map((salary) => {
+  const quote = calculateTakeHome({ fteSalary: salary });
+  return [gbp(salary), pct(quote.pensionRate, 1), gbp(quote.netMonthly)];
+});
 
 const PAY_AWARD_REVIEWED = "2026-10-19";
 
@@ -576,7 +586,7 @@ const leadPractitionerPage: PageContent = {
   title: "Lead Practitioner Pay Scale 2026/27",
   metaTitle: "Lead Practitioner Pay Scale 2026/27 — LP Range & Salary",
   metaDescription:
-    "The lead practitioner pay range for 2026/27: £53,847 to £81,860 outside London. What the role is, how the range is set, and how it compares with leadership pay.",
+    "The lead practitioner pay range for 2026/27: £53,847 to £81,861 outside London. What the role is, how the range is set, and how it compares with leadership pay.",
   primaryKeyword: "lead practitioner pay scale",
   secondaryKeywords: [
     "lead practitioner", "lead practitioner teacher",
@@ -589,9 +599,9 @@ const leadPractitionerPage: PageContent = {
   calculator: "pay-scale",
   calculatorPreset: { scale: "lead-practitioner" },
   intro:
-    "Lead practitioner is the pay route for outstanding classroom teachers who want to stay in the classroom rather than move into management. The range runs from £53,847 to £81,860 in the rest of England for 2026/27 — higher than the upper pay range and overlapping the leadership spine.",
+    "Lead practitioner is the pay route for outstanding classroom teachers who want to stay in the classroom rather than move into management. The range runs from £53,847 to £81,861 in the rest of England for 2026/27 — higher than the upper pay range and overlapping the leadership spine.",
   keyTakeaways: [
-    "The lead practitioner range is £53,847 to £81,860 in the rest of England, and £64,023 to £92,043 in inner London.",
+    "The lead practitioner range is £53,847 to £81,861 in the rest of England, and £64,024 to £92,043 in inner London.",
     "It is a separate range from both the upper pay range and the leadership spine, though it overlaps the bottom of leadership.",
     "The role exists to reward excellent teaching and modelling of practice, not line management.",
     "Schools set an individual range within the national minimum and maximum, as they do for leadership posts.",
@@ -605,26 +615,8 @@ const leadPractitionerPage: PageContent = {
 
     { kind: "h2", text: "Lead practitioner pay scale 2026/27" },
     { kind: "p", text: "The STPCD sets a national minimum and maximum for the lead practitioner range. Individual schools then set a range within those boundaries for each post." },
-    { kind: "table", caption: "Lead practitioner national range 2026/27", head: ["Region", "Minimum", "Maximum"], rows: [
-      ["Rest of England", "£53,847", "£81,860"],
-      ["London Fringe", "£55,331", "£83,346"],
-      ["Outer London", "£58,119", "£86,136"],
-      ["Inner London", "£64,023", "£92,043"],
-      ["Wales", "£53,847", "£81,860"],
-    ]},
-    { kind: "p", text: "Unlike the leadership group, the lead practitioner range is not divided into nationally numbered points. Schools commonly create their own scale of points within the range. The table below shows an even progression across the range for benchmarking purposes." },
-    { kind: "table", caption: "Indicative lead practitioner progression, 2026/27", head: ["Point", "Rest of England", "Fringe", "Outer London", "Inner London"], rows: [
-      ["LP1", "£53,847", "£55,331", "£58,119", "£64,023"],
-      ["LP3", "£56,741", "£58,238", "£61,049", "£66,995"],
-      ["LP5", "£59,791", "£61,298", "£64,126", "£70,105"],
-      ["LP7", "£63,005", "£64,519", "£67,359", "£73,360"],
-      ["LP9", "£66,392", "£67,909", "£70,754", "£76,765"],
-      ["LP11", "£69,961", "£71,477", "£74,321", "£80,329"],
-      ["LP13", "£73,722", "£75,233", "£78,067", "£84,058"],
-      ["LP15", "£77,684", "£79,185", "£82,002", "£87,960"],
-      ["LP17", "£81,860", "£83,346", "£86,136", "£92,043"],
-    ]},
-    { kind: "callout", tone: "warn", title: "These intermediate points are indicative", text: "The STPCD publishes only the minimum and maximum of the lead practitioner range. The points shown here are an even progression between those figures for comparison. Your school defines its own points within the range." },
+    { kind: "table", caption: "Lead practitioner national range 2026/27", head: ["Region", "Minimum", "Maximum"], rows: leadPractitionerRegionRows },
+    { kind: "p", text: "England does not publish a nationally numbered lead practitioner spine. The calculator offers illustrative salaries inside the statutory range; for an actual offer use the salary that the school has set. Wales publishes its own range." },
 
     { kind: "h2", text: "Lead practitioner versus the upper pay range" },
     { kind: "p", text: "The lead practitioner range starts just above the top of the upper pay range and extends far beyond it. For an outstanding classroom teacher, it is by some distance the highest-paying route that keeps you teaching." },
@@ -632,10 +624,10 @@ const leadPractitionerPage: PageContent = {
       ["Main pay range", "£34,069 – £46,940", "£46,940"],
       ["Upper pay range", "£49,134 – £52,835", "£52,835"],
       ["U3 plus TLR 1", "£63,365 – £70,654", "£70,654"],
-      ["Lead practitioner", "£53,847 – £81,860", "£81,860"],
+      ["Lead practitioner", "£53,847 – £81,861", "£81,861"],
       ["Leadership spine", "£53,586 – £148,829", "£148,829"],
     ]},
-    { kind: "p", text: "A lead practitioner at the top of the range earns £81,860 — more than most primary headteachers and comparable with a deputy head in a large secondary. Details of the classroom route below it are on the [upper pay range page](/upper-pay-range/)." },
+    { kind: "p", text: "A lead practitioner at the top of the range earns £81,861 — more than most primary headteachers and comparable with a deputy head in a large secondary. Details of the classroom route below it are on the [upper pay range page](/upper-pay-range/)." },
 
     { kind: "h2", text: "How to become a lead practitioner" },
     { kind: "p", text: "There is no application route or qualification that leads to lead practitioner status — it is an appointment to a post, exactly like leadership. Schools create LP posts when they want to invest in teaching quality across the institution, and they recruit into them through normal advert and interview processes." },
@@ -648,16 +640,16 @@ const leadPractitionerPage: PageContent = {
     { kind: "p", text: "Some schools use the title \u201cleading practitioner\u201d for essentially the same role. If you are comparing adverts, check whether the post sits on the lead practitioner range or is actually a TLR-carrying classroom post dressed up with a similar title — the difference in ceiling is tens of thousands of pounds." },
 
     { kind: "h2", text: "Lead practitioner versus leadership" },
-    { kind: "p", text: "The two ranges overlap substantially. A lead practitioner at LP9 (£66,392) earns roughly the same as an assistant head at L10 (£66,956). The difference is in the nature of the job rather than the money." },
+    { kind: "p", text: "The two ranges overlap substantially. An illustrative lead practitioner salary of around £66,400 is close to assistant head point L10 (£66,956) outside London. The difference is in the nature of the job rather than the money." },
     { kind: "table", caption: "Comparing the two routes", head: ["Factor", "Lead practitioner", "Leadership group"], rows: [
       ["Primary purpose", "Modelling excellent teaching", "Whole-school accountability"],
       ["Teaching commitment", "Substantial, usually majority", "Reduced, sometimes minimal"],
       ["Line management", "Limited or coaching-based", "Extensive"],
-      ["Directed time limit", "Applies (classroom teacher)", "Does not apply"],
-      ["Guaranteed PPA", "Yes", "No statutory entitlement"],
-      ["Pay ceiling", "£81,860", "£148,829"],
+      ["1,265-hour limit under England STPCD", "Does not apply", "Does not apply"],
+      ["PPA arrangements", "Check the contract", "Check the contract"],
+      ["Pay ceiling", "£81,861", "£148,829"],
     ]},
-    { kind: "callout", tone: "info", title: "The conditions difference is significant", text: "Lead practitioners remain classroom teachers for conditions of service purposes, so the 1,265-hour directed time limit and guaranteed PPA entitlement still apply. Leadership group members lose both. For many people this is the deciding factor." },
+    { kind: "callout", tone: "info", title: "The conditions difference is significant", text: "England’s STPCD excludes leading practitioners and the leadership group from the specified working-time provisions, including the 1,265-hour limit. Ask the school to set out planning time in writing." },
 
     { kind: "h2", text: "How schools set the range" },
     { kind: "p", text: "Governing bodies must set an individual range for each lead practitioner post within the national minimum and maximum, and must be able to justify the level. Factors that push a range higher include working across multiple schools or a whole trust, leading a priority improvement area, holding a specialism in a shortage subject, and formal responsibility for ECT or trainee development." },
@@ -665,22 +657,17 @@ const leadPractitionerPage: PageContent = {
 
     { kind: "h2", text: "Pension and take-home at lead practitioner level" },
     { kind: "p", text: "Lead practitioner salaries fall into the higher [Teachers' Pension](/teacher-pension/) contribution tiers, and the top of the range crosses into the 40% income tax band." },
-    { kind: "table", caption: "Indicative deductions at lead practitioner salaries, rest of England 2026/27", head: ["Salary", "Pension tier", "Approx. monthly take-home"], rows: [
-      ["£53,847 (minimum)", "9.9%", "£3,197"],
-      ["£63,005", "10.5%", "£3,604"],
-      ["£73,722", "11.6%", "£4,012"],
-      ["£81,860 (maximum)", "11.6%", "£4,357"],
-    ]},
+    { kind: "table", caption: "Estimated take-home, rest of England 2026/27, with TPS and no student loan", head: ["Salary", "Pension tier", "Approx. monthly take-home"], rows: leadPractitionerExamples },
     { kind: "p", text: "Crossing £76,572.99 moves you into the 11.6% pension tier, which noticeably flattens the net gain from progression at the top of the range. Model your exact position with the [teacher pay calculator](/teacher-pay-calculator/)." },
 
     { kind: "h2", text: "Applying for a lead practitioner post and negotiating the range" },
-    { kind: "p", text: "Lead practitioner posts are advertised far less often than leadership vacancies, so how much you can earn depends heavily on finding the right vacancy. Trusts expanding CPD provision, National Centre for Excellence for Language Pedagogy-style partnerships and schools with strong initial teacher training intakes are the most common sources of well-funded posts. When you read an advert, the single most important number is the individual range the governing body has set, not the national maximum of £81,860." },
+    { kind: "p", text: "Lead practitioner posts are advertised far less often than leadership vacancies, so how much you can earn depends heavily on finding the right vacancy. Trusts expanding CPD provision, National Centre for Excellence for Language Pedagogy-style partnerships and schools with strong initial teacher training intakes are the most common sources of well-funded posts. When you read an advert, the single most important number is the individual range the governing body has set, not the national maximum of £81,861." },
     { kind: "ul", items: [
       "**Ask where in the range the school expects to appoint.** Like leadership posts, schools often fund only the lower points in practice.",
       "**Evidence impact on other teachers' practice**, not just your own results — this is what distinguishes LP appointments from excellent classroom teachers.",
       "**Clarify the teaching commitment in writing**, because it determines whether the role genuinely leaves time for the development work you are paid for.",
       "**Check whether the post spans multiple schools.** Cross-trust briefs are the strongest justification for ranges towards the top of the spine.",
-      "**Confirm conditions of service in the contract.** You should keep directed time limits and PPA entitlement as a lead practitioner.",
+      "**Confirm conditions of service in the contract.** Ask what teaching load, protected planning time and working hours the contract provides.",
     ]},
     { kind: "callout", tone: "tip", title: "Compare against a TLR route before accepting", text: "A U3 teacher with a TLR 1 at £14,000 earns £66,835 — close to a mid-range lead practitioner. The LP post usually offers a higher ceiling and real development work, but check both packages through the [teacher pay calculator](/teacher-pay-calculator/) before deciding." },
 
@@ -690,17 +677,21 @@ const leadPractitionerPage: PageContent = {
   ],
   faq: [
     { question: "How do you become a lead practitioner?", answer: "You apply for an advertised lead practitioner post — there is no separate qualification or route. Successful candidates typically arrive from a substantial TLR role such as head of department with strong evidence of improving other teachers' practice. An NPQ in Leading Teaching or Leading Teacher Development helps but is not required." },
-    { question: "What is the lead practitioner pay scale for 2026/27?", answer: "The national range is £53,847 to £81,860 in the rest of England and Wales, £55,331 to £83,346 in the London fringe, £58,119 to £86,136 in outer London, and £64,023 to £92,043 in inner London. Schools set an individual range within those boundaries." },
+    { question: "What is the lead practitioner pay scale for 2026/27?", answer: "The national range is £53,847 to £81,861 in the rest of England, £55,332 to £83,347 in the London fringe, £58,120 to £86,136 in outer London and £64,024 to £92,043 in inner London. Wales has a separate range of £54,792 to £83,295. Schools set an individual range within those boundaries." },
     { question: "What is a lead practitioner in a school?", answer: "A lead practitioner is a teacher whose main purpose is modelling and leading improvement in teaching across a school or group of schools. The role keeps a substantial teaching commitment and focuses on coaching, CPD and curriculum development rather than line management." },
-    { question: "Is lead practitioner higher than UPS3?", answer: "Yes. The lead practitioner minimum of £53,847 is just above the U3 figure of £52,835, and the range extends to £81,860 — nearly £29,000 above the top of the upper pay range." },
-    { question: "Is a lead practitioner part of the leadership team?", answer: "Not necessarily. Lead practitioners are paid on a separate range and remain classroom teachers for conditions of service purposes, keeping directed time protections and guaranteed PPA. Some schools include them in wider leadership meetings, but they are not part of the leadership group." },
-    { question: "Do lead practitioners keep their PPA time?", answer: "Yes. Because they remain classroom teachers under the STPCD, lead practitioners keep guaranteed PPA time and the 1,265-hour directed time limit. Leadership group members lose both protections." },
-    { question: "How much do lead practitioners earn compared with head of year roles?", answer: "A head of year typically earns U3 plus a TLR of roughly £3,651 to £8,913, giving around £56,500 to £61,750. Lead practitioners start above U3 at £53,847 and commonly reach the high £60,000s to low £70,000s, with top-of-range posts paying up to £81,860 in the rest of England." },
+    { question: "Is lead practitioner higher than UPS3?", answer: "Yes. The lead practitioner minimum of £53,847 is just above the U3 figure of £52,835, and the range extends to £81,861 — nearly £29,000 above the top of the upper pay range." },
+    { question: "Is a lead practitioner part of the leadership team?", answer: "Not necessarily. Lead practitioners are on a separate pay range. In England, the STPCD’s specified working-time provisions do not apply to the role. Some schools include them in wider leadership meetings, but they are not part of the leadership group." },
+    { question: "Do lead practitioners keep their PPA time?", answer: "In England, the specified working-time provisions for classroom teachers do not apply to leading practitioners. A school may still provide protected planning time; check the contract." },
+    { question: "How much do lead practitioners earn compared with head of year roles?", answer: "A head of year typically earns U3 plus a TLR of roughly £3,651 to £8,913, giving around £56,500 to £61,750. Lead practitioners start above U3 at £53,847 and commonly reach the high £60,000s to low £70,000s, with top-of-range posts paying up to £81,861 in the rest of England." },
     { question: "What happened to Advanced Skills Teachers?", answer: "The Advanced Skills Teacher and Excellent Teacher schemes were abolished in 2013 and replaced by the single lead practitioner range. Teachers on the old scales were generally transitioned onto lead practitioner ranges or protected arrangements." },
-    { question: "How does lead practitioner pay compare with an assistant head?", answer: "They overlap closely. A lead practitioner at around £66,392 is on a similar salary to an assistant head at L10 (£66,956). The lead practitioner keeps classroom teacher conditions; the assistant head takes on whole-school accountability with no directed time limit." },
+    { question: "How does lead practitioner pay compare with an assistant head?", answer: "They overlap closely. A lead practitioner at around £66,392 is on a similar salary to an assistant head at L10 (£66,956). Neither role is covered by the England STPCD’s specified working-time provisions; the assistant head typically takes on broader management accountability." },
   ],
-  sources: SOURCES,
-  updated: PAY_AWARD_REVIEWED,
+  sources: [
+    teacherPaySources.stpcd,
+    teacherPaySources.walesPayDocument2026,
+    teacherPaySources.tpsMemberContributions2026,
+  ],
+  updated: "2026-12-09",
 };
 
 const progressionPage: PageContent = {
