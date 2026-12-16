@@ -97,6 +97,16 @@ export const teacherPaySources = {
     label: "SNCT — Scottish Negotiating Committee for Teachers",
     url: "https://www.snct.org.uk/",
   },
+  snctDistantIslands2026: {
+    label: "SNCT 26/112 — Distant Islands Allowance",
+    url: "https://www.snct.org.uk/library/3732/SNCT%2026-112%20-%20Distant%20Islands%20Allowance.pdf",
+    jurisdiction: "Eligible teachers under SNCT Handbook Part 2, Appendix 2.5, paragraph 1.6",
+    effectiveFrom: "2026-10-01",
+    status: "in force",
+    sourceChecked: "2026-12-16",
+    annualRate: 3105,
+    affectedPages: ["teacher-pay-scale-scotland"],
+  },
   nasuwtWales: {
     label: "NASUWT — pay scales Wales",
     url: "https://www.nasuwt.org.uk/advice/pay-pensions/pay-scales/pay-scales-wales.html",
