@@ -233,6 +233,14 @@ const scottishTable = payScalePages.find((page) => page.slug === "teacher-pay-sc
   .blocks.find((block) => block.caption === "SNCT Main Grade Scale from 1 August 2026");
 assert.deepEqual(scottishTable.rows[5], ["5", "£54,453", "£27,226.50"]);
 
+const scottishFullTime = calculateTakeHome({
+  fteSalary: 54453, fraction: 1, regime: "scotland", pensionRegion: "scotland", inPension: true,
+});
+assert.equal(scottishFullTime.grossAnnual, 54453, "Scottish base pay excludes separate allowances");
+const scottishGuide = payScalePages.find((page) => page.slug === "teacher-pay-scale-scotland");
+assert(scottishGuide.blocks.some((block) => block.kind === "p" && block.text.includes("£3,105 a year from 1 October 2026") && block.text.includes("not included in this calculator")));
+assert(scottishGuide.sources.some((source) => source.label.includes("SNCT 26/112")));
+
 assert.equal(SMP_STANDARD_WEEKLY_2026, 194.32, "2026/27 SMP standard weekly rate");
 const maternityFull = calculateMaternityPay({
   annualSalary: 40941,
