@@ -1,3 +1,4 @@
+import { teacherPaySources } from "@/data/teacher-pay-source-ledger";
 import { leadershipSpine, niPaySource, niUnqualifiedSource, pointsForScale, scotlandScaleSource, scotlandTeacherSpines } from "@/data/teacher-pay-scales";
 import { gbp, gbp2 } from "@/lib/format";
 import type { PageContent } from "../types";
@@ -1301,6 +1302,7 @@ export const payScalePages: PageContent[] = [
         ["Depute Headteachers and Headteachers", "1–19", "£67,332–£124,365"],
       ]},
       { kind: "p", text: "The Chartered Teacher programme was discontinued. Under the SNCT rules, teachers already on the spine have personal pay protection conditional on undertaking the extended role. It is not an automatic progression route from point 5 and not the Scottish equivalent of applying for England’s Upper Pay Range." },
+      { kind: "p", text: `The SNCT Distant Islands Allowance increased to ${gbp(teacherPaySources.snctDistantIslands2026.annualRate)} a year from 1 October 2026 for eligible teachers. It is separate from the national pay scale and is not included in this calculator. Ask your employer whether it applies to your post and what amount is payable at your contracted FTE.` },
       { kind: "p", text: "The national rates do not vary by city. Check your contract for any separate payments and use the [Scottish Public Pensions Agency](https://pensions.gov.scot/teachers) for pension scheme details." },
     ],
     faq: [
@@ -1311,10 +1313,11 @@ export const payScalePages: PageContent[] = [
     ],
     sources: [
       { label: "SNCT Handbook, Appendix 2.1: Salary tables", url: scotlandScaleSource },
+      teacherPaySources.snctDistantIslands2026,
       { label: "SNCT Handbook, §1.28: Chartered Teacher pay protection", url: "https://www.snct.org.uk/wiki/details/part-2-section-1" },
       { label: "EIS: Current Salary Scales", url: "https://www.eis.org.uk/pay-and-conditions-of-service/salary-scales" },
     ],
-    updated: "2026-12-08",
+    updated: "2026-12-16",
   },
  // ─────────────────────────────────────────────────────────────────────────
   // 12. NORTHERN IRELAND
