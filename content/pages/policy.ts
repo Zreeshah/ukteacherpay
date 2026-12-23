@@ -1,4 +1,5 @@
 import { teacherPaySources } from "@/data/teacher-pay-source-ledger";
+import { burgundyHalfPayWithSsp } from "@/lib/sick-pay";
 import type { PageContent } from "../types";
 
 export const policyPages: PageContent[] = [
@@ -591,7 +592,7 @@ export const policyPages: PageContent[] = [
       "Entitlement scales with aggregated service: 25/50 days (full/half) in year one, rising to 100/100 after four years.",
       "Only working days count against your entitlement — weekends, half-terms and summer do not reduce it.",
       "The sick pay year runs 1 April to 31 March, and entitlement is not refreshed until you return to work.",
-      "Statutory Sick Pay sits inside full pay and is added on top of half pay, capped at 28 weeks.",
+      "Eligible Statutory Sick Pay (SSP) can supplement half pay while both entitlements overlap, but combined pay cannot exceed ordinary contractual pay.",
       "Service aggregates across local authorities — moving schools does not reset your clock.",
       "Academies, independent schools and agency supply can set their own terms.",
     ],
@@ -607,14 +608,14 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "In rough month terms, a fourth-year teacher can receive six months at full pay followed by six months at half pay within a single sick-pay year. Employers have discretion to extend beyond these minima, and some local authority policies enhance them — check your contract. Because this scheme governs maintained schools, academy trusts and independent schools may set their own arrangements instead, though many choose to mirror Burgundy Book terms." },
 
       { kind: "h2", text: "How statutory sick pay fits underneath" },
-      { kind: "p", text: "Statutory Sick Pay (SSP) is not extra money while you are on full pay — it forms part of your occupational entitlement. Where the scheme matters most is at **half pay**: SSP is paid on top of your half salary until you have received 28 weeks of it in one absence period. After SSP exhausts, you can apply for Employment and Support Allowance, and your employer must issue form SSP1 to support the claim." },
-      { kind: "p", text: "This layering is particularly important for first-year teachers, whose occupational entitlement is thinnest: 25 working days at full pay, then up to 50 at half pay once four calendar months of service are complete. SSP keeps something flowing through much of that first year even as occupational pay tapers." },
+      { kind: "p", text: "Statutory Sick Pay (SSP) forms part of occupational full pay. From 6 April 2026 to 5 April 2027, eligible employees receive the lower of £123.25 a week or 80% of their average weekly earnings, starting from the first full qualifying working day of sickness. There is no minimum earnings threshold under these rules. Earlier absences may fall under transitional rules. During occupational **half pay**, eligible SSP can be added while both entitlements overlap, but the Burgundy Book caps combined sick pay at ordinary contractual full pay. SSP is payable for up to 28 weeks, including relevant linked absences; occupational pay may end sooner or later. When SSP ends or is unavailable, form SSP1 can support a claim for benefits such as Employment and Support Allowance, if eligible." },
+      { kind: "p", text: "This layering is particularly important for first-year teachers, whose occupational entitlement is thinnest: 25 working days at full pay, then up to 50 at half pay once four calendar months of service are complete. SSP may supplement occupational half pay or continue on its own if occupational entitlement ends first, provided the teacher remains eligible." },
       { kind: "table", caption: "Notification and evidence timeline", head: ["When", "What you must do"], rows: [
         ["Day 1 of absence", "Alert the school and indicate likely duration"],
         ["Calendar day 4", "Self-certificate form on return if still absent"],
         ["Calendar day 8", "Fit note from doctor required, repeated until fit"],
         ["Day 25 / 50 / 75 / 100", "Full pay expires depending on service length"],
-        ["28 weeks", "SSP ends; employer issues SSP1 for ESA claim"],
+        ["Up to 28 weeks", "SSP entitlement ends independently of occupational pay; employer provides SSP1 when SSP ends or is unavailable"],
       ]},
 
       { kind: "h2", text: "The April-to-March trap" },
@@ -628,15 +629,20 @@ export const policyPages: PageContent[] = [
       { kind: "p", text: "Absence caused by an accident, injury or assault sustained in the course of duty attracts a separate, better provision: **full pay for up to six calendar months**, regardless of the ordinary sliding scale. This covers playground accidents, assaults by pupils and road traffic collisions on duty journeys. Documenting that an injury happened at work matters enormously here — report it formally on the day it happens, however minor it seems, because retrospective reclassification is difficult." },
 
       { kind: "h2", text: "What half pay looks like in cash" },
-      { kind: "p", text: "The transition to half pay is the moment most people underestimate. Deductions do not halve neatly: pension contributions recalculate downward on the reduced salary, but fixed commitments stay put. These indicative monthly figures show the gap for a mid-scale teacher." },
-      { kind: "table", caption: "Indicative monthly net pay during sickness (M4 £40,941, rest of England)", head: ["Phase", "Gross monthly", "Approx. net"], rows: [
-        ["Full pay", "£3,412", "≈£2,430"],
-        ["Half pay plus SSP", "£1,706 + £194/wk", "≈£1,560"],
-        ["After entitlement ends", "£0 + ESA if eligible", "varies"],
+      { kind: "p", text: "The transition to half pay can make budgeting difficult. The example below divides annual contractual salary by 52 and assumes steady earnings before absence, no allowances and a full qualifying week. It illustrates gross pay before deductions while occupational half pay and SSP overlap; actual payroll amounts depend on qualifying days, prior earnings and eligibility." },
+      { kind: "table", caption: "Illustrative gross weekly pay during sickness (M4 £40,941, rest of England)", head: ["Phase", "100% FTE", "50% FTE"], rows: [
+        ["Full pay (including any SSP)", "£787.33", "£393.66"],
+        ["Occupational half pay alone", "£393.66", "£196.83"],
+        ["Half pay plus eligible SSP", ...[1, 0.5].map((fte) => {
+          const weeklyPay = 40941 * fte / 52;
+          return "£" + burgundyHalfPayWithSsp(weeklyPay, weeklyPay).toFixed(2);
+        })],
+        ["SSP only, if occupational pay ends first", "£123.25", "£123.25"],
+        ["After both entitlements end", "£0", "£0"],
       ]},
 
       { kind: "h2", text: "Long-term sickness and your contract" },
-      { kind: "p", text: "Once full and half pay both expire within a sick-pay year, pay stops entirely even though employment continues. Schools should review positions before entitlement expires and consider ill-health retirement routes through the Teachers' Pension Scheme for serious long-term conditions — our [pension guides](/teacher-pension/) explain how early ill-health benefits differ from normal retirement. Capability procedures run separately from sick pay and should accommodate reasonable adjustments; being signed fit by your GP while the school delays a return meeting generally means medical suspension on full pay pending resolution." },
+      { kind: "p", text: "Once occupational full and half pay expire, SSP may continue if the teacher is still eligible. Sick pay stops once both entitlements have ended, even though employment may continue. Schools should review positions before entitlement expires and consider ill-health retirement routes through the Teachers' Pension Scheme for serious long-term conditions — our [pension guides](/teacher-pension/) explain how early ill-health benefits differ from normal retirement. Capability procedures run separately from sick pay and should accommodate reasonable adjustments; being signed fit by your GP while the school delays a return meeting generally means medical suspension on full pay pending resolution." },
 
       { kind: "h2", text: "Supply teachers and other gaps" },
       { kind: "p", text: "Agency supply teachers are not covered by the Burgundy Book's sick provisions at all — entitlement depends entirely on the agency contract, and many offer statutory minimums only. Directly engaged daily supply sits similarly outside the scheme. Teachers in Scotland operate under SNCT arrangements with their own scale, and Northern Ireland runs separate machinery again. If you are comparing offers mid-career, sick pay rarely features in the decision until it suddenly matters, yet the gap between 25-day and 100-day entitlements represents thousands of pounds of income security." },
@@ -646,9 +652,9 @@ export const policyPages: PageContent[] = [
     ],
     faq: [
       { question: "How much sick pay do teachers get?", answer: "Under Burgundy Book terms, entitlement rises with service: 25 working days at full pay plus 50 at half pay in your first year, climbing to 100 full and 100 half after four years of aggregated teaching service." },
-      { question: "Do teachers get paid sick leave in the first year?", answer: "Yes, but modestly: 25 working days at full pay, and 50 days at half pay once you have completed four calendar months of service. Statutory Sick Pay continues on top during the half-pay phase." },
+      { question: "Do teachers get paid sick leave in the first year?", answer: "Yes, but modestly: 25 working days at full pay, and 50 days at half pay once you have completed four calendar months of service. Eligible SSP may supplement half pay while the entitlements overlap, up to ordinary contractual pay." },
       { question: "Do school holidays count against teacher sick pay?", answer: "No. Only working days consume entitlement. If you are on sick pay when a holiday starts, pay continues through the break without using up your allowance." },
-      { question: "What happens when teacher sick pay runs out?", answer: "After full and half pay expire within the April-to-March year, pay stops although employment continues. After 28 weeks SSP ends too, at which point Employment and Support Allowance becomes the route." },
+      { question: "What happens when teacher sick pay runs out?", answer: "Occupational sick pay and SSP can end on different dates. If occupational pay ends first, eligible SSP may continue up to its own limit. After both end, you may qualify for benefits such as Employment and Support Allowance." },
       { question: "Does sick pay reset every year for teachers?", answer: "A new entitlement year starts each 1 April, but you must be back at work to access it. Someone still absent on 1 April continues on the previous year's exhausted entitlement." },
       { question: "Do supply teachers get sick pay?", answer: "Agency supply teachers are not covered by the Burgundy Book sick pay scheme. Any entitlement comes from the agency's own contract, which is often statutory minimum only." },
       { question: "Is teacher sick pay different in academies?", answer: "It can be. Academies and independent schools may set their own schemes, though many mirror the Burgundy Book. Check your trust's sick pay policy and your contract." },
@@ -660,10 +666,12 @@ export const policyPages: PageContent[] = [
     sources: [
       { label: "NEU — Teachers' sick pay and sick leave entitlement", url: "https://neu.org.uk/advice/your-rights-work/contracts/sick-leave/teachers-sick-pay-and-sick-leave-entitlement" },
       { label: "NASUWT — Sick leave and sick pay entitlement for teachers", url: "https://www.nasuwt.org.uk/advice/health-safety/sickness-absence/sick-leave-pay-entitlement-teachers-england-wales.html" },
-      { label: "GOV.UK — Statutory Sick Pay", url: "https://www.gov.uk/statutory-sick-pay" },
+      teacherPaySources.statutorySickPay2026,
+      { label: "HMRC — SSP eligibility and SSP1", url: "https://www.gov.uk/employers-sick-pay/eligibility-and-form-ssp1" },
+      { label: "HMRC — transitional SSP rules", url: "https://www.gov.uk/guidance/sickness-absences-that-start-before-and-end-on-or-after-6-april-2026" },
       { label: "Burgundy Book — Conditions of Service for School Teachers (NEU library)", url: "https://neu.org.uk/latest/library/burgundy-book" },
     ],
-    updated: "2026-08-23",
+    updated: "2026-12-23",
   },
 
   // ------------------------------------------------------------ STRB
