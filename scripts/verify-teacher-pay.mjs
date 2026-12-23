@@ -271,6 +271,20 @@ const maternityMa = calculateMaternityPay({
 assert.equal(maternityMa.route, "ma-only", "Maternity Allowance route");
 assert.equal(maternityMa.estimatedTotal, undefined, "do not guess Maternity Allowance");
 
+const { weeklySsp2026, burgundyHalfPayWithSsp } = require(path.join(root, "lib/sick-pay.ts"));
+approx(weeklySsp2026(100), 80, "SSP below old earnings minimum");
+assert.equal(weeklySsp2026(154), 123.2);
+assert.equal(weeklySsp2026(154.0625), 123.25);
+assert.equal(weeklySsp2026(155), 123.25);
+assert.equal(burgundyHalfPayWithSsp(100, 100), 100, "ordinary pay cap");
+approx(burgundyHalfPayWithSsp(40941 / 52, 40941 / 52), 516.9134615, "100% FTE");
+approx(burgundyHalfPayWithSsp(40941 / 104, 40941 / 104), 320.0817308, "50% FTE");
+const sickPayPage = policyPages.find(({ slug }) => slug === "teacher-sick-pay");
+const sickPayExample = sickPayPage?.blocks.find((block) => block.kind === "table" && block.caption?.startsWith("Illustrative gross weekly pay"));
+assert.deepEqual(sickPayExample?.rows[2], ["Half pay plus eligible SSP", "£516.91", "£320.08"]);
+assert.doesNotMatch(JSON.stringify(sickPayPage), /£194\/wk/);
+assert.match(JSON.stringify(sickPayPage), /ordinary contractual full pay/);
+
 const maternityPage = policyPages.find((page) => page.slug === "teacher-maternity-pay");
 assert.equal(maternityPage?.calculator, "maternity", "maternity guide must retain the calculator on its existing URL");
 

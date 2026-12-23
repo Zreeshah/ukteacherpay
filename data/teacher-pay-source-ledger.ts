@@ -56,6 +56,18 @@ export const teacherPaySources = {
     sourceChecked: "2026-10-19",
     affectedPages: ["teacher-pay-calculator", "teacher-take-home-pay", "student-loan-repayment-calculator"],
   },
+  statutorySickPay2026: {
+    label: "HMRC — Statutory Sick Pay manual calculation, 2026/27",
+    url: "https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments",
+    jurisdiction: "Eligible UK employees; transitional rules for absences before 6 April 2026",
+    effectiveFrom: "2026-04-06",
+    effectiveTo: "2027-04-05",
+    status: "in force",
+    sourceChecked: "2026-12-23",
+    weeklyMaximum: 123.25,
+    earningsFraction: 0.8,
+    affectedPages: ["teacher-sick-pay"],
+  },
   tpsRegulationsConsultation2027: {
     label: "DfE — Teachers’ Pension Scheme regulations: 2027 proposed amendments",
     url: "https://www.gov.uk/government/consultations/teachers-pension-scheme-regulations-2027-proposed-amendments",
