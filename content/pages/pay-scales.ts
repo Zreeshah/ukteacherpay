@@ -33,6 +33,22 @@ export const payScalePages: PageContent[] = [
     calculator: "pay-scale",
     intro:
       "Teacher pay scales for 2026/27 run from £34,069 at M1 to £52,835 at U3 outside London, and £41,729 to £64,684 in inner London. England’s 2026 Order is in force with pay applying from 1 September 2026; Scotland and Northern Ireland use separate scales. Pick your region below or calculate your take-home pay.",
+    introductoryBlocks: [
+      { kind: "h2", text: "England teacher pay scales 2026/27" },
+      { kind: "p", text: "Full-time annual salaries from 1 September 2026. The main and upper range minimums and maximums are statutory for maintained schools; intermediate points are advisory. Academies and free schools may set their own pay policies. Source: [NEU England pay scales](https://neu.org.uk/advice/your-rights-work/pay-advice/pay-scales/pay-scales-england)." },
+      { kind: "table", caption: "Main and upper pay points 2026/27, England", head: ["Point", "Rest of England", "London fringe", "Outer London", "Inner London"], rows: [
+        ["M1", "£34,069", "£35,602", "£39,196", "£41,729"],
+        ["M2", "£36,042", "£37,647", "£41,246", "£43,713"],
+        ["M3", "£38,400", "£39,979", "£43,403", "£45,787"],
+        ["M4", "£40,941", "£42,513", "£45,673", "£47,961"],
+        ["M5", "£43,529", "£45,070", "£48,438", "£50,666"],
+        ["M6", "£46,940", "£48,479", "£52,241", "£54,131"],
+        ["U1", "£49,134", "£50,625", "£54,047", "£59,650"],
+        ["U2", "£50,956", "£52,442", "£56,047", "£62,581"],
+        ["U3", "£52,835", "£54,328", "£58,120", "£64,684"],
+      ]},
+      { kind: "p", text: "Different scales apply in [Wales](/teacher-pay-scale-wales/), [Scotland](/teacher-pay-scale-scotland/) and [Northern Ireland](https://www.education-ni.gov.uk/articles/pay-circulars). New to teaching? See [starting salaries and ECT pay](/teacher-starting-salary/), or use the calculator below for an estimate after deductions." },
+    ],
     keyTakeaways: [
       "The government accepted a 3.5% September 2026 award for all points other than Rest-of-England UQ1, which has a 5% increase; the Order came into force on 6 November 2026.",
       "Classroom teacher pay in England runs from £34,069 (M1, rest of England) to £64,684 (U3, inner London).",
@@ -119,7 +135,7 @@ export const payScalePages: PageContent[] = [
 
       { kind: "h2", text: "Common mistakes when reading the pay scale" },
       { kind: "ul", items: [
-        "**Comparing gross salaries across regions without tax** — higher London pay is partly clawed back by rent, not tax; income tax is identical across the UK for the same salary.",
+        "**Comparing gross salaries without deductions or living costs** — tax depends on circumstances and where you live; Scotland has different income-tax rates and bands.",
         "**Assuming academies must use these figures** — the 2026 Pay Order applies to maintained schools; academies can use different scales.",
         "**Reading old blog posts** — pre-September 2026 articles show 2025/26 numbers. Always check the effective date; the difference is 3.5%.",
         "**Ignoring the FTE rule** — part-time pay is quoted pro-rata; job ads sometimes show full-time equivalents.",

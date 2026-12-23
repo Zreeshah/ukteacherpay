@@ -62,6 +62,10 @@ export default function Home() {
           <Link href="/teacher-pay-scale/" className="font-medium text-accent-strong hover:underline">
             See every region and scale
           </Link>
+          {" "}or compare{" "}
+          <Link href="/teacher-starting-salary/" className="font-medium text-accent-strong hover:underline">
+            teacher starting salaries
+          </Link>
           .
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -93,6 +93,12 @@ export default async function ContentPage({
         <p className="mt-3 text-sm text-ink/55">Reviewed {reviewedDate}</p>
       </header>
 
+      {page.introductoryBlocks && (
+        <section className="mt-8 max-w-3xl" aria-label="Pay at a glance">
+          <Prose blocks={page.introductoryBlocks} />
+        </section>
+      )}
+
       <PayAwardNotice slug={page.slug} />
 
       {hasCalc && (

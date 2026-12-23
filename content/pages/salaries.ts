@@ -508,16 +508,16 @@ export const salaryPages: PageContent[] = [
     ],
     calculator: "take-home",
     intro:
-      "A new teacher in England starts on £34,069 — £41,729 in inner London — from their very first day of induction, with annual progression to £36,042 built into year two. This guide covers what ECTs and NQTs actually earn in every nation, why trainee bursaries are not salary, and exactly what lands in a first-year teacher's bank account each month.",
+      "In 2026/27, a qualified teacher in an England maintained school starts on at least £34,069 outside London or £41,729 in inner London. The next advisory point outside London is £36,042, but progression depends on the school's pay policy and review. Compare starting pay across the UK and estimate your take-home pay below.",
     keyTakeaways: [
       "The teacher starting salary is £34,069 outside London in 2026/27 — there is no separate ECT scale.",
       "Inner London ECTs start at £41,729; outer London at £39,196.",
-      "Year two brings £36,042 automatically subject to passing induction, then progression continues annually on merit.",
+      "The next advisory point outside London is £36,042; progression depends on the school's pay policy and annual review.",
       "Trainee bursaries up to £29,000 (tax-free) are separate from any salary and only apply to fee-funded routes in shortage subjects.",
       "Net monthly take-home for a first-year teacher outside London is about £2,169 including pension membership.",
       "Starting pay has risen faster than most graduate salaries since 2023, closing the gap with the wider graduate median.",
     ],
-    blocks: [
+    introductoryBlocks: [
       { kind: "h2", text: "What is the starting salary for teachers in the UK?" },
       { kind: "p", text: "For maintained schools in England the minimum is: **£34,069** outside London, £35,602 on the fringe, £39,196 outer London and £41,729 inner London. England's [Main Pay Range](/main-pay-range/) starts at M1; Wales uses its own Core Pay Scale, starting at £34,912 at C1. The Scottish probationer rate is £36,159; Northern Ireland starts lowest at £32,916." },
       { kind: "table", caption: "Teacher starting salary by nation and region, 2026/27", head: ["Where you teach", "Starting salary"], rows: [
@@ -529,13 +529,16 @@ export const salaryPages: PageContent[] = [
         ["Scotland (probation)", "£36,159"],
         ["Northern Ireland", "£32,916"],
       ]},
+      { kind: "p", text: "Full-time gross pay. England and Wales figures apply from 1 September 2026; Scotland's probationer point applies from 1 August 2026. The Northern Ireland figure is the latest listed rate from 1 September 2025. Check your employer's policy and pay point. Sources: [Get Into Teaching](https://getintoteaching.education.gov.uk/life-as-a-teacher/pay-and-benefits/teacher-pay), [Welsh Government](https://www.gov.wales/school-teachers-pay-and-conditions-wales-document-2026), [SNCT](https://www.snct.org.uk/) and [Department of Education NI](https://www.education-ni.gov.uk/articles/pay-circulars). See the [full teacher pay scales](/teacher-pay-scale/) or estimate take-home pay below." },
+    ],
+    blocks: [
 
       { kind: "h2", text: "ECT salary: your first two years" },
-      { kind: "p", text: "Early Career Teachers sometimes expect a discounted 'probationary' rate because the two-year induction carries extra mentoring and a reduced timetable. It does not exist. An ECT salary equals full M1 and M2 pay:" },
+      { kind: "p", text: "Early career teachers are qualified teachers, not a separate discounted pay grade. These are the first two advisory points in England; the point and progression depend on the school's pay policy:" },
       { kind: "ul", items: [
         "**ECT year one:** £34,069 (£41,729 inner London) with a 10% reduced timetable funded by the school.",
-        "**ECT year two:** £36,042 (£43,712 inner London) with a 5% reduced timetable.",
-        "Progression between them is automatic provided induction is being served satisfactorily — it is not performance-contingent like later moves.",
+        "**Next advisory point (M2):** £36,042 outside London (£43,713 inner London). A second-year ECT normally has a 5% reduced timetable.",
+        "Movement to M2 depends on the school's pay policy and pay review; satisfactory induction does not by itself guarantee a particular point.",
         "'NQT salary' searches refer to the old one-year induction label; the money works identically under the ECT framework.",
       ]},
       { kind: "callout", tone: "info", title: "Unqualified and salaried trainee routes pay differently", text: "If you are employed as an instructor without QTS, the [unqualified range](/unqualified-teacher-pay-scale/) applies instead (£23,732+). Salaried postgraduate apprenticeship and School Direct (salaried) trainees earn at least that range's minimum while training — but they are employees, unlike fee-funded PGCE students." },
@@ -559,7 +562,7 @@ export const salaryPages: PageContent[] = [
       { kind: "p", text: "Opting out of the pension would add roughly £210 a month now while costing about 28.68% employer contribution plus decades of inflation-linked growth — almost always a bad trade, as the [pension guide](/teacher-pension/) quantifies. The full deduction breakdown sits in the [take-home pay guide](/teacher-take-home-pay/)." },
 
       { kind: "h2", text: "How the starting salary compares" },
-      { kind: "p", text: "Against the UK median full-time salary near £37,000, an England-based ECT starts about £3,000 below it but overtakes within three years via automatic progression — something few graduate careers match. Against other public-sector entry points, teaching's start now beats nursing's Band 5 floor comfortably. The catch is geography: a £34,069 start stretches very differently in Bradford than in Camden, which is why our regional analysis matters more here than at any other career stage." },
+      { kind: "p", text: "Starting pay is only one part of a job offer. Compare the pay point, local living costs, pension, working pattern and the school's progression policy. A £34,069 start stretches differently across the country, while London rates vary by school location." },
 
       { kind: "h2", text: "Common mistakes new teachers make around first pay" },
       { kind: "ul", items: [
@@ -576,7 +579,7 @@ export const salaryPages: PageContent[] = [
         "**September:** first payslip covers fewer working days than later months; do not panic at a smaller net figure.",
         "**October onwards:** stable monthly net lands near £2,169 outside London, £2,425 outer London, £2,560 inner London.",
         "**Pension enrolment:** automatic into the Teachers' Pension Scheme; opting back in after auto-removal requires reapplication, and missed months cost accrual permanently.",
-        "**Pay review points:** progression to M2 follows satisfactory induction — raise it proactively in autumn appraisal meetings rather than assuming.",
+        "**Pay review points:** ask when the school reviews pay and how its policy determines progression to M2.",
       ]},
       { kind: "h3", text: "Questions worth asking before signing" },
       { kind: "ul", items: [
@@ -597,17 +600,17 @@ export const salaryPages: PageContent[] = [
       ]},
       { kind: "p", text: "The pattern explains why inner-London weighting, despite looking generous on paper, delivers tighter real margins than smaller northern salaries — and why rural schools struggling to recruit increasingly sweeten offers with key-worker housing rather than cash they cannot add to statutory scales." },
       { kind: "p", text: "New teachers optimising their first five years financially should weigh three variables together rather than chasing headline gross: rent-to-net ratio, progression certainty (trust pay policies differ), and tutoring-market depth in shortage subjects. A slightly lower offer in a low-cost city with guaranteed progression frequently outperforms a London premium eaten entirely by landlords. Run your specific shortlist through the calculator before signing anything." },
-{ kind: "p", text: "Finally, protect your induction-year finances with two small habits. First, screenshot every payslip into a dedicated folder — payroll errors around reduced-timetable funding and pension tiering surface months later, and contemporaneous records resolve them instantly. Second, diarise your progression conversation for each autumn term; automatic does not mean unattended, and the ECTs who mention M2 movement explicitly are never the ones who discover it was skipped." },
+{ kind: "p", text: "Keep your payslips and check your pay point, tax code and pension contributions. Ask your school when it reviews pay and what evidence or criteria its progression policy requires." },
     ],
     faq: [
       { question: "What is the starting salary for a teacher in the UK?", answer: "£34,069 in England outside London in 2026/27, rising to £41,729 in inner London. Wales starts at £34,912 on C1. Scotland pays probationers £36,159; Northern Ireland starts at £32,916. All figures are full-time gross." },
-      { question: "How much does a newly qualified teacher earn?", answer: "A newly qualified teacher earns £34,069 in England outside London in 2026/27 (M1), rising to £36,042 in year two (M2). Inner London NQTs start at £41,729. Take-home is roughly £2,169 net per month outside London." },
-      { question: "Do ECTs earn less than qualified teachers?", answer: "No. ECTs are fully qualified and paid at the standard M1 and M2 points, £34,069 then £36,042. The reduced timetable they receive is funded separately and does not reduce salary." },
+      { question: "How much does a newly qualified teacher earn?", answer: "The M1 advisory point is £34,069 in England outside London in 2026/27; M2 is £36,042. Moving to M2 depends on the school's pay policy and review. Inner London M1 is £41,729. Estimated take-home outside London is roughly £2,169 per month under the calculator's assumptions." },
+      { question: "Do ECTs earn less than qualified teachers?", answer: "ECTs are qualified teachers and are paid within the relevant qualified teacher range. M1 and M2 are advisory points, and the school determines the applicable point under its pay policy. A reduced induction timetable does not reduce a full-time teacher's salary." },
       { question: "How much does a newly qualified teacher take home per month?", answer: "Roughly £2,169 net per month outside London on M1, or about £2,560 inner London, assuming full-time work and Teachers' Pension Scheme membership." },
       { question: "Is the teacher training bursary paid on top of a salary?", answer: "No. Bursaries replace employment income during the training year for fee-funded routes. Salaried routes pay a salary instead of a bursary. You never receive both." },
       { question: "Does previous work experience raise your starting salary?", answer: "It can. Schools must consider relevant prior experience when setting the pay point, and many will start experienced career-changers above M1. Ask before accepting — this is negotiable in a way the scale itself is not." },
       { question: "What do Scottish probationer teachers earn?", answer: "£36,159 at point 0 on the SNCT Main Grade Scale from 1 August 2026. The next point is £43,383; point 5 is £54,453." },
-      { question: "When does the starting salary increase?", answer: "Movement from M1 to M2 normally happens after year one subject to satisfactory induction, and progression continues annually to M6. Every September also brings the national pay award percentage on top of point movement." },
+      { question: "When does the starting salary increase?", answer: "Schools review teacher pay annually. Movement between advisory points depends on the school's pay policy and review; national pay awards are separate and their timing and amount can vary." },
       { question: "Do supply teachers starting out earn the same?", answer: "Day-to-day supply is paid a daily rate, often 1/195th of scale or an agency rate. A newly qualified teacher doing regular long-term supply should be paid on the appropriate scale point for the role's duration." },
     ],
     updated: "2026-10-09",

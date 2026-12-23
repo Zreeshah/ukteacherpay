@@ -57,6 +57,8 @@ export interface PageContent {
   /** Optional preset passed to the calculator */
   calculatorPreset?: Record<string, string | number | boolean>;
   keyTakeaways: string[];
+  /** Concise, page-specific answers shown before the calculator. */
+  introductoryBlocks?: Block[];
   blocks: Block[];
   faq: FaqItem[];
   sources: SourceRef[];
