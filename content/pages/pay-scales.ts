@@ -36,7 +36,7 @@ export const payScalePages: PageContent[] = [
     introductoryBlocks: [
       { kind: "h2", text: "England teacher pay scales 2026/27" },
       { kind: "p", text: "Full-time annual salaries from 1 September 2026. The main and upper range minimums and maximums are statutory for maintained schools; intermediate points are advisory. Academies and free schools may set their own pay policies. Source: [NEU England pay scales](https://neu.org.uk/advice/your-rights-work/pay-advice/pay-scales/pay-scales-england)." },
-      { kind: "table", caption: "Main and upper pay points 2026/27, England", head: ["Point", "Rest of England", "London fringe", "Outer London", "Inner London"], rows: [
+      { kind: "table", wide: true, caption: "Main and upper pay points 2026/27, England", head: ["Point", "Rest of England", "London fringe", "Outer London", "Inner London"], rows: [
         ["M1", "£34,069", "£35,602", "£39,196", "£41,729"],
         ["M2", "£36,042", "£37,647", "£41,246", "£43,713"],
         ["M3", "£38,400", "£39,979", "£43,403", "£45,787"],
@@ -75,7 +75,7 @@ export const payScalePages: PageContent[] = [
 
       { kind: "h2", text: "Main Pay Range 2026/27: England and Northern Ireland" },
       { kind: "p", text: "The main pay range is where nearly every qualified teacher starts. Progression is normally automatic, one point per year based on performance management, so most teachers reach M6 within six years." },
-      { kind: "table", caption: "Main Pay Range (M1–M6) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
+      { kind: "table", wide: true, caption: "Main Pay Range (M1–M6) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
         ["M1", "£34,069", "£35,602", "£39,196", "£41,729", "—"],
         ["M2", "£36,042", "£37,647", "£41,246", "£43,713", "£32,916"],
         ["M3", "£38,400", "£39,979", "£43,403", "£45,787", "£35,185"],
@@ -87,7 +87,7 @@ export const payScalePages: PageContent[] = [
 
       { kind: "h2", text: "Upper Pay Range 2026/27" },
       { kind: "p", text: "Teachers who demonstrate sustained high-quality teaching cross the threshold onto the upper pay range. There are only three points, and movement along them is performance-based rather than automatic." },
-      { kind: "table", caption: "Upper Pay Range (U1–U3) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
+      { kind: "table", wide: true, caption: "Upper Pay Range (U1–U3) 2026/27 by region", head: ["Point", "Rest of England", "London Fringe", "Outer London", "Inner London", "N. Ireland"], rows: [
         ["U1", "£49,134", "£50,625", "£54,047", "£59,650", "£47,390"],
         ["U2", "£50,956", "£52,442", "£56,047", "£62,581", "£49,104"],
         ["U3", "£52,835", "£54,328", "£58,120", "£64,684", "£50,876"],

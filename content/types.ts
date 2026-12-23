@@ -14,7 +14,7 @@ export type Block =
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
   | { kind: "callout"; tone: "info" | "warn" | "tip"; title: string; text: string }
-  | { kind: "table"; caption?: string; head: string[]; rows: string[][] }
+  | { kind: "table"; caption?: string; head: string[]; rows: string[][]; wide?: boolean }
   | { kind: "quote"; text: string; source?: string };
 
 export type CalculatorKind =

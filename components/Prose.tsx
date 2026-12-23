@@ -127,8 +127,18 @@ export default function Prose({ blocks }: { blocks: Block[] }) {
                     {block.caption}
                   </figcaption>
                 )}
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                {block.wide && (
+                  <p className="px-4 pt-3 text-xs text-ink/70 sm:hidden">
+                    Scroll sideways to see all regions.
+                  </p>
+                )}
+                <div
+                  className="overflow-x-auto"
+                  role={block.wide ? "region" : undefined}
+                  aria-label={block.wide ? block.caption : undefined}
+                  tabIndex={block.wide ? 0 : undefined}
+                >
+                  <table className={block.wide ? "w-full min-w-[650px] text-sm" : "w-full text-sm"}>
                     <thead className="bg-paper text-left">
                       <tr>
                         {block.head.map((h) => (
