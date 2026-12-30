@@ -260,17 +260,17 @@ export const planningPages: PageContent[] = [
     ],
     calculator: "student-loan",
     intro:
-      "Student loans behave like an extra 6% to 9% tax for most working teachers, and the postgraduate loan stacks on top of the undergraduate one. What you actually pay depends entirely on your plan's threshold — not your debt size — so a mid-scale teacher on Plan 2 pays around **£87 a month** while a colleague on the same salary repaying a postgraduate loan pays about **£100**, even if the latter borrowed a fraction as much. This guide sets out every plan's 2026/27 threshold, shows the exact monthly deduction at common teacher salaries, and explains write-off rules that decide whether you ever repay it all.",
+      "Student loans behave like an extra 6% to 9% tax for most working teachers, and the postgraduate loan stacks on top of the undergraduate one. What you actually pay depends entirely on your plan's threshold — not your debt size — so a teacher on M4 and Plan 2 pays £86 on equal monthly pay while a colleague on the same salary repaying a postgraduate loan pays £99, even if the latter borrowed a fraction as much. This guide sets out every plan's 2026/27 threshold, estimates the monthly deduction at common teacher salaries, and explains write-off rules that decide whether you ever repay it all.",
     keyTakeaways: [
       "Repayment depends on income above your plan's threshold: 9% for Plans 1, 2, 4 and 5; 6% for the postgraduate loan.",
       "2026/27 thresholds: Plan 1 £26,900; Plan 2 £29,385; Plan 4 £33,795; Plan 5 £25,000; postgraduate £21,000.",
-      "A teacher on M4 (£40,941) repays roughly £87 a month on Plan 2, or £186 with a combined undergraduate plus postgraduate loan — see the [pay scale context](/teacher-pay-scale/) for where those salaries sit.",
-      "Write-off periods range from 25 years (Plan 1) to 40 years (Plan 5); many teachers never clear the balance.",
-      "Overpayments happen when salary changes go unreported — reconcile against your own calculation once a year.",
+      "A teacher on M4 (£40,941) repays £86 a month on Plan 2, or £185 with Plan 2 plus a separate postgraduate loan, assuming equal monthly pay — see the [pay scale context](/teacher-pay-scale/) for where those salaries sit.",
+      "Write-off depends on plan and when the first loan was paid; many teachers never clear the balance.",
+      "PAYE uses each pay period separately; if annual income falls below the annual threshold you may be able to request a refund.",
     ],
     blocks: [
       { kind: "h2", text: "The five plans and their 2026/27 thresholds" },
-      { kind: "p", text: "Your plan is set by where and when you studied, not by choice. English undergraduates who started from August 2023 sit on Plan 5; earlier starters are mostly on Plan 2; older or Northern Irish loans can be Plan 1; Scottish borrowers may hold Plan 4; and anyone taking a master's-funded postgraduate loan has a separate PGL running alongside." },
+      { kind: "p", text: "Your plan is set by where and when you studied, not by choice. Student Finance England undergraduate and PGCE loans for courses starting from August 2023 are generally Plan 5; from September 2012 to July 2023 they are Plan 2, and earlier loans are Plan 1. Student Finance Wales undergraduate and PGCE loans from September 2012 are Plan 2; earlier loans are Plan 1. SAAS borrowers use Plan 4 and Student Finance Northern Ireland borrowers Plan 1. A separate English or Welsh postgraduate master's or doctoral loan can be repaid alongside an undergraduate loan." },
       { kind: "table", caption: "Repayment thresholds and rates, 2026/27 tax year", head: ["Plan", "Annual threshold", "Rate above threshold"], rows: [
         ["Plan 1", "£26,900", "9%"],
         ["Plan 2", "£29,385", "9%"],
@@ -281,39 +281,39 @@ export const planningPages: PageContent[] = [
       { kind: "callout", tone: "info", title: "Thresholds move every April", text: "Thresholds usually rise annually, which quietly cuts repayments for salaries near the line. Teachers who track the April changes understand their payslip; those who do not assume payroll errors. Our figures match HMRC's published rates for the current tax year." },
 
       { kind: "h2", text: "Use the calculator" },
-      { kind: "p", text: "Select your plan or plans, enter your gross annual salary, and see the weekly, monthly and annual deduction. The tool applies the same thresholds and rates shown above, including the combined case where a postgraduate loan sits alongside your undergraduate plan." },
+      { kind: "p", text: "Select the plan for your payroll deduction and enter annual earnings liable for Class 1 National Insurance, assuming equal monthly pay. If you also repay a separate postgraduate loan, tick the additional loan box. The tool estimates each monthly deduction and the sum of 12 equal deductions. Actual payslips can differ with variable earnings." },
 
       { kind: "h2", text: "What teachers earn versus what they repay" },
-      { kind: "p", text: "Teacher salaries now start high enough (£34,069 at M1 outside London for 2026/27) that nearly everyone with an outstanding loan repays something. The table shows annual repayment at three common scale points." },
-      { kind: "table", caption: "Annual repayment by plan at teacher pay points (rest of England, 2026/27)", head: ["Pay point", "Plan 2", "Plan 5", "PGL"], rows: [
-        ["M1 £34,069", "£421.56", "£816.21", "£784.14"],
-        ["M4 £40,941", "£1,040.04", "£1,434.69", "£1,196.46"],
-        ["U3 £52,835", "£2,110.50", "£2,505.15", "£1,910.10"],
+      { kind: "p", text: "Teacher salaries now start high enough (£34,069 at M1 outside London for 2026/27) that nearly everyone with an outstanding loan repays something. The table shows 12 equal monthly PAYE deductions at three common scale points." },
+      { kind: "table", caption: "12 equal monthly PAYE deductions by plan at teacher pay points (rest of England, 2026/27)", head: ["Pay point", "Plan 2", "Plan 5", "PGL"], rows: [
+        ["M1 £34,069", "£420", "£816", "£780"],
+        ["M4 £40,941", "£1,032", "£1,428", "£1,188"],
+        ["U3 £52,835", "£2,100", "£2,496", "£1,908"],
       ]},
-      { kind: "p", text: "Notice how Plan 5 always out-bills Plan 2 at identical salaries because its threshold sits £4,385 lower. For PGCE graduates carrying both an undergraduate loan and a postgraduate loan, deductions stack without offsetting: an M4 teacher with both plans pays £2,236.50 a year, about **£186 a month** — often the single largest discretionary-looking item on a young teacher's payslip after pension contributions. The [take-home pay calculator](/teacher-take-home-pay/) folds all of this into a full net figure." },
+      { kind: "p", text: "Plan 5 has a £4,385 lower threshold than Plan 2. An M4 teacher with Plan 2 and a separate PGL pays £86 + £99 = £185 a month, or £2,220 over 12 equal deductions. Applying the annual thresholds without monthly rounding gives £2,236.50; the [take-home pay calculator](/teacher-take-home-pay/) uses annual estimates for its net-pay projections." },
 
       { kind: "h2", text: "Combined loans: the PGCE double hit" },
-      { kind: "p", text: "This is the scenario most PGCE graduates search for, and the one generic calculators handle worst. The two loans run independently: 9% above £29,385 for the degree, 6% above £21,000 for the master's component, both calculated on the same gross salary with no interaction between them." },
-      { kind: "p", text: "Career changers who completed a salaried or fee-funded PGCE frequently hold Plan 2 plus PGL simultaneously. The two run independently: 9% above £29,385 for the degree, 6% above £21,000 for the master's component, calculated on the same gross salary. Because neither threshold offsets the other, combined repayments feel punitive early in teaching careers — but they also burn balances faster, which matters given the write-off clocks discussed below. If you are weighing whether a master's pays back at all, remember the question splits in two: the qualification's salary effect versus the loan levy attached to it. For most classroom teachers the write-off clock answers the second part before retirement." },
+      { kind: "p", text: "A PGCE itself does not create a separate Postgraduate Loan plan. An English or Welsh postgraduate master's or doctoral loan is distinct from ordinary PGCE funding. Check your active plan type letter with the Student Loans Company." },
+      { kind: "p", text: "Payroll deducts at most one undergraduate plan at 9% (use the plan notified by HMRC), plus a separate PGL at 6% if applicable. For Plan 2 and PGL, the respective annual thresholds are £29,385 and £21,000. Each deduction is calculated separately on the same eligible earnings." },
 
       { kind: "h2", text: "How the repayment is actually calculated" },
-      { kind: "p", text: "Every plan uses the same three-line calculation, which explains why debt size never appears in it. Take your gross pay for the pay period, subtract that plan's annual threshold divided across the period, then apply the percentage to what remains." },
+      { kind: "p", text: "Take earnings liable for Class 1 National Insurance for the pay period, subtract the plan's annual threshold divided by the number of pay periods (rounded down to the penny), apply the percentage to positive excess, then round each loan deduction down to a whole pound." },
       { kind: "table", caption: "Worked line-by-line: Plan 2 teacher on £3,411.75 gross per month (M4 £40,941)", head: ["Step", "Arithmetic", "Result"], rows: [
         ["1. Monthly threshold allowance", "£29,385 ÷ 12", "£2,448.75"],
         ["2. Income above threshold", "£3,411.75 − £2,448.75", "£963.00"],
-        ["3. Apply 9% rate", "£963.00 × 0.09", "£86.67 this month"],
-        ["PGL line (if held)", "(£3,411.75 − £1,750) × 0.06", "£99.71 this month"],
+        ["3. Apply 9% and round down", "£963.00 × 0.09", "£86 this month"],
+        ["PGL line (if held)", "(£3,411.75 − £1,750) × 0.06", "£99 this month"],
       ]},
-      { kind: "p", text: "Two consequences follow from this structure. Repayments flex automatically with overtime, TLR changes and part-time working because each payslip is assessed independently; and no payment is ever due in a month where gross pay falls below the threshold — there is nothing to catch up later. The same arithmetic runs annually for self-assessment taxpayers." },
+      { kind: "p", text: "PAYE repayments vary with overtime, TLR changes and part-time working because each pay period is assessed independently. No deduction is due for that loan in a period below its threshold. Self Assessment uses annual income under separate rules." },
 
       { kind: "h2", text: "Write-off rules decide everything" },
       { kind: "p", text: "For most classroom teachers the interesting number is not the monthly payment but whether the balance outlives the obligation to pay it." },
       { kind: "table", caption: "When each plan is written off", head: ["Plan", "Written off"], rows: [
-        ["Plan 1", "25 years after the first April of repayment, or at 65"],
-        ["Plan 2", "30 years after the first April of repayment"],
-        ["Plan 4", "30 years after the first April of repayment"],
-        ["Plan 5", "40 years after the first April of repayment"],
-        ["Postgraduate Loan", "30 years after the first April of repayment"],
+        ["Plan 1", "First loan paid before 1 September 2006: at age 65; otherwise 25 years after the April first due to repay"],
+        ["Plan 2", "30 years after the April first due to repay"],
+        ["Plan 4", "First loan paid before 1 August 2007: age 65 or 30 years after the April first due to repay, whichever comes first; otherwise 30 years after that April"],
+        ["Plan 5", "40 years after the April first due to repay"],
+        ["Postgraduate Loan", "30 years after the April first due to repay"],
       ]},
       { kind: "p", text: "A teacher who finished a Plan 2 undergraduate degree at 22 starts the repayment clock almost immediately and reaches write-off at about 52 — meaning late-career salary growth never touches the loan. A Plan 5 borrower starting at the same age carries obligations until 62, capturing their highest-earning years instead. This asymmetry, more than interest rates, drives which plans cost a lifetime fortune versus a modest levy." },
       { kind: "callout", tone: "warn", title: "Interest still accrues", text: "Balances grow with inflation-linked interest while unpaid, so statements look worse even as payments continue. For long-horizon Plan 2 and Plan 5 borrowers this rarely changes rational behaviour — voluntary overpayment seldom beats investing elsewhere — but check our [financial planning guide](/teacher-financial-planning/) before making either commitment." },
@@ -323,7 +323,7 @@ export const planningPages: PageContent[] = [
       { kind: "p", text: "Direct Debit only appears at the margins: when a balance approaches write-off, the Student Loans Company sometimes invites borrowers onto one so they stop paying unnecessarily — genuinely useful in the final two years of any plan. Everyone else stays on PAYE deduction whether they like it or not, which is why reconciling payslips annually matters more than choosing a method ever will." },
 
       { kind: "h2", text: "Overpayments, refunds and payslip errors" },
-      { kind: "p", text: "Payroll deducts using whatever plan status HMRC holds, so new teachers commonly get deducted on the wrong plan, on two plans at once after a PGCE, or after already clearing a balance. Reconcile annually: calculate what you should have paid from the tables above, compare with payslips, and reclaim via the Student Loans Company where the difference runs the wrong way. Refunds also arise when a salary dipped below threshold part-year but cumulative PAYE deductions ignored that. If your teaching career involves supply stints between contracts, expect reconciliation to be an annual ritual rather than a one-off — agency payroll teams are the least reliable of all when plan status changes mid-year. Our [financial planning hub](/teacher-financial-planning/) slots this check into a wider annual calendar." },
+      { kind: "p", text: "Payroll deducts using whatever plan status HMRC holds, so new teachers commonly get deducted on the wrong plan, on an incorrect plan or loan combination, or after already clearing a balance. Reconcile annually: calculate what you should have paid from the tables above, compare with payslips, and reclaim via the Student Loans Company where the difference runs the wrong way. A refund may be available if annual income falls below the annual threshold despite deductions in some pay periods. If your teaching career involves supply stints between contracts, expect reconciliation to be an annual ritual rather than a one-off — agency payroll teams are the least reliable of all when plan status changes mid-year. Our [financial planning hub](/teacher-financial-planning/) slots this check into a wider annual calendar." },
 
       { kind: "h2", text: "Planning moves around student loans" },
       { kind: "ul", items: [
@@ -334,25 +334,28 @@ export const planningPages: PageContent[] = [
       ]},
     ],
     faq: [
-      { question: "How much will I repay on a postgraduate loan?", answer: "6% of everything you earn above £21,000. On the 2026/27 M4 salary of £40,941 that is £1,196.46 a year, about £99.71 a month, regardless of how much you originally borrowed." },
+      { question: "How much will I repay on a postgraduate loan?", answer: "6% of everything you earn above £21,000. On the 2026/27 M4 salary of £40,941 that is £99 per equal monthly payslip, or £1,188 over 12 such deductions, regardless of how much you originally borrowed." },
       { question: "What is the Plan 2 repayment threshold?", answer: "£29,385 for the 2026/27 tax year. You repay 9% of gross income above that figure, taken through PAYE automatically once your employer is notified." },
-      { question: "Do teachers pay both student loans after a PGCE?", answer: "Usually yes if they hold an undergraduate loan plus a postgraduate loan. The 9% and 6% deductions stack on the same salary without offsetting — an M4 teacher with both pays around £186 a month combined." },
+      { question: "Do teachers pay both student loans after a PGCE?", answer: "Only if they also hold a separate postgraduate master's or doctoral loan. Ordinary PGCE loans follow the applicable undergraduate repayment plan. An M4 teacher on Plan 2 plus PGL pays £185 on equal monthly earnings." },
       { question: "Is a student loan worth repaying early?", answer: "Often no. With 30- to 40-year write-off periods, many teachers never clear the balance, so voluntary overpayment can be money that would otherwise be forgiven. Model your specific career trajectory before overpaying." },
-      { question: "When is my student loan written off?", answer: "Plan 1 ends 25 years after first repayment, Plans 2 and 4 after 30 years, the postgraduate loan after 30 years, and Plan 5 after 40 years — counted from the first April you were due to repay." },
+      { question: "When is my student loan written off?", answer: "Plan 2 and English/Welsh postgraduate loans are written off 30 years after the April first due to repay, Plan 5 after 40 years. Plan 1 and Plan 4 depend on when the first loan was paid; see the table above for older loans and the age-65 rules." },
       { question: "What is the Plan 5 threshold?", answer: "£25,000 for 2026/27, with 9% charged above it. Plan 5 applies to English undergraduates who started their course from August 2023." },
       { question: "Do bursaries count as income for student loan repayment?", answer: "Initial teacher training bursaries are generally not treated as earned income, so they do not generate repayments during training. Tax treatment differs, so confirm with the DfE funding provider." },
       { question: "Why was I repaid on the wrong plan?", answer: "Payroll relies on HMRC notification, which lags course completion and plan changes. Compare your payslip deduction against the correct threshold calculation and reclaim misdeductions from the Student Loans Company." },
       { question: "Does my pension contribution reduce my student loan repayment?", answer: "No for ordinary Teachers’ Pensions net-pay contributions: they reduce income tax but student-loan repayment uses gross earnings. A separate genuine salary-sacrifice arrangement can work differently, so check the employer’s terms." },
       { question: "Do Scottish teachers use different plans?", answer: "Scottish-domiciled students may hold Plan 4 with its higher £33,795 threshold. Where you work later does not change the plan — a Plan 4 holder teaching in England keeps Plan 4 terms." },
-      { question: "When do I start repaying my student loan as a teacher?", answer: "From the first payslip after your course ends where gross earnings for the period exceed your plan's threshold — typically the start of your NQT/ECT year for PGCE graduates. The formal obligation begins the April after you leave the course, and deductions only apply while income sits above the line." },
+      { question: "When do I start repaying my student loan as a teacher?", answer: "Usually from April after leaving the course, once earnings for the pay period exceed your plan's threshold. Some part-time course rules differ; Plan 5 deductions could not start before April 2026. Check your repayment start date with SLC." },
     ],
     sources: [
       { label: "GOV.UK — Repaying your student loan", url: "https://www.gov.uk/repaying-your-student-loan" },
       { label: "GOV.UK — student-loan repayment thresholds", url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay" },
       { label: "HMRC — Rates and thresholds for employers 2026 to 2027", url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" },
+      { label: "HMRC — payroll software specification, loan deductions", url: "https://www.gov.uk/government/publications/payroll-technical-specifications-student-loans/collection-of-student-loans-from-6-april-2026#calculate-loan-deductions" },
+      { label: "GOV.UK — repayment plan eligibility", url: "https://www.gov.uk/repaying-your-student-loan/which-repayment-plan-you-are-on" },
+      { label: "GOV.UK — write-off rules", url: "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled" },
       { label: "Get Into Teaching — fees and financial support", url: "https://getintoteaching.education.gov.uk/funding-and-support" },
     ],
-    updated: "2026-10-19",
+    updated: "2026-12-30",
   },
 
   // ------------------------------------------------------------ leaving

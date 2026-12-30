@@ -132,6 +132,29 @@ assert.ok(
   "M1 Plan 2 take-home must include the current repayment threshold",
 );
 
+const { monthlyLoanDeduction, estimateMonthlyStudentLoans } = require(path.join(root, "lib/student-loan.ts"));
+assert.deepEqual(estimateMonthlyStudentLoans(40941, "postgrad", true),
+  { primaryMonthly: 99, pgMonthly: 0, includesAdditionalPg: false, total: 99 }, "PGL cannot be deducted twice");
+assert.deepEqual(estimateMonthlyStudentLoans(40941, "plan2", true),
+  { primaryMonthly: 86, pgMonthly: 99, includesAdditionalPg: true, total: 185 }, "100% M4 Plan 2 and PGL");
+assert.equal(estimateMonthlyStudentLoans(20470.50, "plan2", true).total, 0, "50% M4 below both thresholds");
+assert.equal(estimateMonthlyStudentLoans(20470.50, "postgrad", true).total, 0);
+assert.equal(estimateMonthlyStudentLoans(40941, "plan2", false).total, 86);
+for (const [plan, threshold, positivePay, positiveDeduction] of [
+  ["plan1", 2241.66, 2286.11, 4],
+  ["plan2", 2448.75, 2459.87, 1],
+  ["plan4", 2816.25, 2827.37, 1],
+  ["plan5", 2083.33, 2183.33, 9],
+  ["postgrad", 1750, 1766.67, 1],
+]) {
+  assert.equal(monthlyLoanDeduction(threshold, plan), 0, plan + " exact threshold");
+  assert.equal(monthlyLoanDeduction(positivePay - 0.01, plan), positiveDeduction - 1, plan + " penny below deduction boundary");
+  assert.equal(monthlyLoanDeduction(positivePay, plan), positiveDeduction, plan + " exact deduction boundary");
+}
+assert.equal(estimateMonthlyStudentLoans(27433.32, "plan1", false).total, 4);
+assert.equal(estimateMonthlyStudentLoans(26199.96, "plan5", false).total, 9);
+assert.equal(estimateMonthlyStudentLoans(38400, "plan2", false).total * 12, 804);
+
 const studentLoanPage = planningPages.find((page) => page.slug === "student-loan-repayment-calculator");
 const studentLoanThresholdTable = studentLoanPage?.blocks.find(
   (block) => block.kind === "table" && block.caption === "Repayment thresholds and rates, 2026/27 tax year",
@@ -143,6 +166,13 @@ assert.deepEqual(studentLoanThresholdTable?.rows, [
   ["Plan 5", "£25,000", "9%"],
   ["Postgraduate Loan (PGL)", "£21,000", "6%"],
 ], "student-loan guide thresholds must match the calculator data");
+const studentLoanWorkedTable = studentLoanPage?.blocks.find(
+  (block) => block.kind === "table" && block.caption.startsWith("12 equal monthly PAYE deductions"),
+);
+assert.deepEqual(studentLoanWorkedTable?.rows, [34069, 40941, 52835].map((salary, index) => [
+  ["M1 £34,069", "M4 £40,941", "U3 £52,835"][index],
+  ...["plan2", "plan5", "postgrad"].map(plan => "£" + (estimateMonthlyStudentLoans(salary, plan, false).total * 12).toLocaleString("en-GB")),
+]), "guide table must match equal monthly PAYE deductions");
 const studentLoanFaq = studentLoanPage?.faq.find((item) => item.question === "Does my pension contribution reduce my student loan repayment?");
 assert.match(studentLoanFaq?.answer ?? "", /^No for ordinary Teachers’ Pensions net-pay contributions/, "student-loan guide must not treat net-pay pension contributions as reducing repayment");
 

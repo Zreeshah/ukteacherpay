@@ -56,6 +56,16 @@ export const teacherPaySources = {
     sourceChecked: "2026-10-19",
     affectedPages: ["teacher-pay-calculator", "teacher-take-home-pay", "student-loan-repayment-calculator"],
   },
+  studentLoanMonthlyPayroll2026: {
+    label: "HMRC — collection of student loans from 6 April 2026, section 3",
+    url: "https://www.gov.uk/government/publications/payroll-technical-specifications-student-loans/collection-of-student-loans-from-6-april-2026#calculate-loan-deductions",
+    jurisdiction: "UK payroll",
+    effectiveFrom: "2026-04-06",
+    effectiveTo: "2027-04-05",
+    status: "in force",
+    sourceChecked: "2026-12-30",
+    affectedPages: ["student-loan-repayment-calculator"],
+  },
   statutorySickPay2026: {
     label: "HMRC — Statutory Sick Pay manual calculation, 2026/27",
     url: "https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments",
